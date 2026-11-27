@@ -49,6 +49,25 @@ a {
   transition: color var(--duration-fast) var(--ease-out);
 }
 
+/* A link inside a sentence. The rule above is right for the links components draw (a navbar
+   item, a footer column, a card wrapped in an anchor), where the component supplies the
+   affordance, and wrong in prose, where it paints a live link pixel-identical to the words
+   around it. 0-1-0 against that rule's 0-0-1, and unlayered like it, so it wins on
+   specificity. A Tailwind `underline` cannot: utilities sit in @layer utilities, and this
+   file's unlayered rules beat that whole layer however specific.
+
+   The hover thickens the rule rather than changing the colour: the system hovers by weight,
+   and the accent is spent on the page's one commercial action. Promo's landing page and
+   riser.events' privacy and terms pages each held a copy until v1.31.0. */
+.riser-link {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--duration-fast) var(--ease-out);
+}
+
+.riser-link:hover { text-decoration-thickness: var(--rule-heavy); }
+
 /* `font: inherit` without `color: inherit` is half a reset: the button takes the
    page's typography and then paints it in the UA's buttontext, which is pure
    black on a palette whose darkest value is #121212. RiserApp measured it on two

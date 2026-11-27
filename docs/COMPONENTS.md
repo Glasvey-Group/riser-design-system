@@ -581,3 +581,13 @@ on. `EventCard` renders its date, location and price as Facts, so a card needs n
 
 A fact whose meaning is not one of the three keeps `Icon`: a stage time inside a schedule
 is `Clock`, not a `when`. See `docs/ICONS.md`.
+
+## Inline link — `riser-link` — P landing page + E privacy and terms
+
+A class, not a component: a link inside a sentence is `<a className="riser-link">`, or the
+router's `Link` with the class. Underlined at the hairline, the rule thickening on hover; the
+colour stays the sentence's.
+
+Base sets `a { color: inherit; text-decoration: none }` for the links components draw, so a
+bare anchor in prose reads as plain text. That rule is unlayered, so no Tailwind `underline`
+or colour utility can reach it; `riser-link` wins on specificity (v1.31.0).

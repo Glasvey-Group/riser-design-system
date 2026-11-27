@@ -249,3 +249,5 @@ were audited and every one fails the rules above.
 - Red for errors, green for success. There is no red and no green.
 - A form in a dialog. Use `Expander`: it opens under the button, on the page, and the
   page grows. A dialog is a `ConfirmModal` or a `LoadingModal`, nothing else.
+- A link in a sentence without `riser-link`. Base strips every anchor to plain text, and a
+  Tailwind `underline` or colour utility cannot win against it.
