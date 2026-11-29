@@ -474,6 +474,162 @@
     </div>
   </section>
 
+  <!-- PAGE HEADER, METER, BAR CHART -->
+  <section class="spec-section">
+    <div class="riser-section-label riser-section-label--ruled"><span class="riser-section-label__index">11 —</span><span>PageHeader, Meter &amp; BarChart</span></div>
+    <p class="spec-lede">From Promo's dashboard. A page starts with its title and its own actions. A chart is ink and slate, and a series is told apart by how it is drawn: solid counts, soft is the unconfirmed part, hollow did not happen, dashed is not measured yet. The legend carries the figures, because there is no tooltip.</p>
+
+    <header class="riser-page-header" style="margin-bottom:var(--space-6)">
+      <div class="riser-page-header__bar">
+        <div class="riser-page-header__heading">
+          <span class="riser-label">Overview</span>
+          <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Campaigns</h1></div>
+          <span class="riser-label">24 campaigns</span>
+        </div>
+        <div class="riser-page-header__actions"><button class="riser-button riser-button--ink riser-button--md">New Campaign</button></div>
+      </div>
+    </header>
+
+    <div class="riser-grid-2" style="align-items:start">
+      <div class="riser-card">
+        <div class="riser-card__header"><h2 class="riser-card__title">Delivery</h2></div>
+        <div class="riser-meter">
+          <div class="riser-meter__track" role="img" aria-label="Delivery: Delivered 320, Sent 2,867, Failed 161, Pending 12">
+            <span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:320"></span>
+            <span class="riser-meter__fill riser-chart-tone--soft" style="flex-grow:2867"></span>
+            <span class="riser-meter__fill riser-chart-tone--hollow" style="flex-grow:161"></span>
+            <span class="riser-meter__fill riser-chart-tone--open" style="flex-grow:12"></span>
+          </div>
+          <ul class="riser-legend">
+            <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--solid"></span><span class="riser-legend__label">Delivered</span><span class="riser-legend__value">320</span><span class="riser-legend__note">10%</span></li>
+            <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--soft"></span><span class="riser-legend__label">Sent</span><span class="riser-legend__value">2,867</span><span class="riser-legend__note">85%</span></li>
+            <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--hollow"></span><span class="riser-legend__label">Failed</span><span class="riser-legend__value">161</span><span class="riser-legend__note">5%</span></li>
+            <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--open"></span><span class="riser-legend__label">Pending</span><span class="riser-legend__value">12</span><span class="riser-legend__note">0%</span></li>
+          </ul>
+        </div>
+        <div class="riser-meter riser-meter--sm" style="margin-top:var(--space-5)">
+          <div class="riser-meter__track"><span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:66"></span><span class="riser-meter__rest" style="flex-grow:34"></span></div>
+        </div>
+        <div class="riser-meter riser-meter--sm riser-meter--placeholder" style="margin-top:var(--space-3)"><div class="riser-meter__track"></div></div>
+        <span class="spec-caption">Segmented with its legend, a single value at <span class="riser-data">sm</span>, and the placeholder: nothing to report yet is not a zero.</span>
+      </div>
+
+      <div class="riser-card">
+        <div class="riser-card__header"><h2 class="riser-card__title">Messages</h2></div>
+        <figure class="riser-chart">
+          <div class="riser-chart__frame">
+            <div class="riser-chart__axis"><span>2k</span><span>1k</span><span>0</span></div>
+            <div class="riser-chart__body">
+              <div class="riser-chart__plot">
+                <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--soft" style="height:12%"></span></div>
+                <div class="riser-chart__column"></div>
+                <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--soft" style="height:62%"></span><span class="riser-chart__bar riser-chart-tone--hollow" style="height:5%"></span></div>
+                <div class="riser-chart__column"></div>
+                <div class="riser-chart__column riser-chart__column--active"><span class="riser-chart__bar riser-chart-tone--solid" style="height:7%"></span><span class="riser-chart__bar riser-chart-tone--soft" style="height:14%"></span></div>
+                <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--soft" style="height:30%"></span><span class="riser-chart__bar riser-chart-tone--hollow" style="height:2%"></span></div>
+                <div class="riser-chart__column"></div>
+                <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:4%"></span><span class="riser-chart__bar riser-chart-tone--soft" style="height:9%"></span><span class="riser-chart__bar riser-chart-tone--open" style="height:3%"></span></div>
+              </div>
+              <div class="riser-chart__ticks">
+                <span class="riser-chart__tick"><span class="riser-chart__tick-label">21 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span>
+                <span class="riser-chart__tick"><span class="riser-chart__tick-label">25 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="riser-chart__readout">
+            <span class="riser-label riser-label--ink">25 Nov</span>
+            <ul class="riser-legend">
+              <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--solid"></span><span class="riser-legend__label">Delivered</span><span class="riser-legend__value">140</span></li>
+              <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--soft"></span><span class="riser-legend__label">Sent</span><span class="riser-legend__value">280</span></li>
+              <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--hollow"></span><span class="riser-legend__label">Failed</span><span class="riser-legend__value">0</span></li>
+              <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--open"></span><span class="riser-legend__label">Pending</span><span class="riser-legend__value">0</span></li>
+            </ul>
+          </figcaption>
+        </figure>
+        <span class="spec-caption">The chosen column is marked by a band of ground, and the legend reads its figures.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER ITEMS, DATAGRID RECORD -->
+  <section class="spec-section">
+    <div class="riser-section-label riser-section-label--ruled"><span class="riser-section-label__index">12 —</span><span>Filter items &amp; DataGrid records</span></div>
+    <p class="spec-lede">From Promo's list screens. A channel that is coming is listed so the reader knows it exists, and says so in the label style; it is not a button, so it takes no focus and no hover. A grid given <span class="riser-data">renderRecord</span> draws each row on a phone as a record, its name first and its actions last, instead of a column of labelled cells that reads as a form.</p>
+    <div class="riser-grid-2" style="align-items:start">
+      <div>
+        <div class="spec-demo" style="align-items:flex-start">
+          <div class="riser-filter">
+            <button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="true"><span class="riser-filter__label">Channel</span><span class="riser-filter__value">All</span></button>
+            <div class="riser-filter__menu riser-filter__menu--left" role="listbox" style="position:static;margin-top:var(--space-1)">
+              <button type="button" role="option" aria-selected="true" class="riser-filter__item riser-filter__item--active">All</button>
+              <button type="button" role="option" aria-selected="false" class="riser-filter__item">SMS</button>
+              <button type="button" role="option" aria-selected="false" class="riser-filter__item">WhatsApp</button>
+              <div role="option" aria-selected="false" aria-disabled="true" class="riser-filter__item riser-filter__item--disabled"><span>Facebook</span><span class="riser-filter__note">Coming soon</span></div>
+              <div role="option" aria-selected="false" aria-disabled="true" class="riser-filter__item riser-filter__item--disabled"><span>Instagram</span><span class="riser-filter__note">Coming soon</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="spec-caption">Filter, open. The menu is drawn in flow here with an inline <span class="riser-data">position:static</span>; on a screen it drops over the content under its trigger. Two live channels, then two that are listed and cannot be chosen.</span>
+      </div>
+      <div>
+        <div class="riser-card riser-card--tight" style="max-width:var(--bp-xs)">
+          <div class="riser-grid riser-grid--records">
+            <div class="riser-grid__table" role="table">
+              <div class="riser-grid__body">
+                <div class="riser-grid__row riser-grid__row--clickable" role="row" style="flex-direction:column;align-items:stretch;padding-block:var(--space-3);padding-right:0">
+                  <div class="riser-grid__record" role="cell" style="display:block">
+                    <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+                      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)"><span style="min-width:0;font-weight:var(--weight-medium);color:var(--text-primary)">Belfast · Winter warm-up</span><span class="riser-badge riser-badge--neutral">Scheduled</span></div>
+                      <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.896 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>WhatsApp</span><span>Limelight</span><span>5 Dec 2026, 21:00 GMT</span></span>
+                      <span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">Run</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="riser-grid__row riser-grid__row--clickable" role="row" style="flex-direction:column;align-items:stretch;padding-block:var(--space-3);padding-right:0">
+                  <div class="riser-grid__record" role="cell" style="display:block">
+                    <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+                      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)"><span style="min-width:0;font-weight:var(--weight-medium);color:var(--text-primary)">Bangkok · Soft launch</span><span class="riser-badge riser-badge--live">Running</span></div>
+                      <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span><span>Riser</span><span>29 Nov 2026, 10:00 GMT</span></span>
+                      <div class="riser-meter riser-meter--sm" role="meter" aria-label="Bangkok · Soft launch progress" aria-valuemin="0" aria-valuemax="980" aria-valuenow="412" aria-valuetext="412 of 980"><div class="riser-meter__track"><span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:412"></span><span class="riser-meter__rest" style="flex-grow:568"></span></div></div>
+                      <span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="riser-grid__row riser-grid__row--clickable" role="row" style="flex-direction:column;align-items:stretch;padding-block:var(--space-3);padding-right:0">
+                  <div class="riser-grid__record" role="cell" style="display:block">
+                    <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+                      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)"><span style="min-width:0;font-weight:var(--weight-medium);color:var(--text-primary)">Re-engage · 90-day lapsed</span><span class="riser-badge riser-badge--done">Completed</span></div>
+                      <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span><span>Limelight</span><span>14 Nov 2026, 19:00 GMT</span></span>
+                      <span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="spec-caption">The phone rendering, in a 360px column: below 500px <span class="riser-data">renderRecord</span> replaces the labelled cells, and a record is still a row between hairlines, not a box. The stacked row is restated inline because its media query does not apply at this width; above 500px the same grid is the table in section 06.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATCARD ACTION -->
+  <section class="spec-section">
+    <div class="riser-section-label riser-section-label--ruled"><span class="riser-section-label__index">13 —</span><span>StatCard with an action</span></div>
+    <div class="riser-grid-4">
+      <div class="riser-stat">
+        <span class="riser-stat__label">Credits</span>
+        <span class="riser-stat__value">12,480</span>
+        <span class="riser-stat__note">About 77 days at the current rate</span>
+        <div class="riser-stat__action"><button type="button" class="riser-button riser-button--primary riser-button--lg riser-button--block">Buy Credits</button></div>
+      </div>
+      <div class="riser-stat"><span class="riser-stat__label">Messages sent</span><span class="riser-stat__value">3,187</span><span class="riser-stat__note">Last 30 days</span></div>
+      <div class="riser-stat"><span class="riser-stat__label">Delivery rate</span><span class="riser-stat__value">95%</span><span class="riser-stat__note">181 failed of 3,368</span></div>
+      <div class="riser-stat"><span class="riser-stat__label">Credits spent</span><span class="riser-stat__value">4,860</span><span class="riser-stat__note">About 162 a day</span></div>
+    </div>
+    <span class="spec-caption"><span class="riser-data">action</span> puts a Button at the foot of the card, so a row of figures stays on one line whether a card has one or not. Buy Credits is the commercial action, so it is the row's one orange and the balance above it stays ink.</span>
+  </section>
+
   <footer style="border-top:var(--rule-heavy) solid var(--ink);padding-top:var(--space-5)">
     <span class="riser-label">Riser design system · components · Events canonical, Promo folded in as props</span>
   </footer>

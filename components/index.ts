@@ -14,6 +14,10 @@ export type { FactProps, FactKind, FactSize } from './Fact';
 export { BrandMark } from './BrandMark';
 export type { BrandMarkProps, BrandName, BrandMarkSize } from './BrandMark';
 
+/* A page's title and its own actions, bare on the page ground above its panels. */
+export { PageHeader } from './PageHeader';
+export type { PageHeaderProps } from './PageHeader';
+
 export { SectionLabel } from './SectionLabel';
 export type { SectionLabelProps } from './SectionLabel';
 
@@ -27,6 +31,17 @@ export type { CardProps, CardTone, CardPadding } from './Card';
 
 export { StatCard } from './StatCard';
 export type { StatCardProps } from './StatCard';
+
+/* Charts are ink and slate, told apart by how they are drawn, and read from their
+   legend rather than a tooltip. Legend.tsx says what the four tones mean. */
+export { Legend } from './Legend';
+export type { LegendProps, LegendItem, ChartTone } from './Legend';
+
+export { Meter } from './Meter';
+export type { MeterProps, MeterSegment } from './Meter';
+
+export { BarChart } from './BarChart';
+export type { BarChartProps, BarChartSeries, BarChartDatum } from './BarChart';
 
 export {
   StatusBadge,

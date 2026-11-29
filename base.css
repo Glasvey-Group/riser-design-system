@@ -122,6 +122,7 @@ button:disabled { cursor: not-allowed; }
 .riser-stat__label,
 .riser-field__label,
 .riser-filter__label,
+.riser-filter__note,
 .riser-detail__label,
 .riser-empty__label,
 .riser-grid__head-cell,
@@ -133,6 +134,7 @@ button:disabled { cursor: not-allowed; }
 .riser-ticket__type,
 .riser-ticket__spec-label,
 .riser-dropzone__hint,
+.riser-legend__label,
 .riser-figure__caption {
   font-family: var(--font-mono);
   font-size: var(--text-label);

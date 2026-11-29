@@ -23,6 +23,9 @@ export interface StatCardProps {
   label: string;
   value: React.ReactNode;
   note?: React.ReactNode;
+  /** A Button under the figure, for the one thing the figure invites: Buy credits under
+   *  a balance. It sits at the foot of the card, so cards in a row keep one baseline. */
+  action?: React.ReactNode;
   /** Set the figure in orange. At most one per view. */
   live?: boolean;
   tone?: 'paper' | 'ink';
@@ -33,6 +36,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   label,
   value,
   note,
+  action,
   live = false,
   tone = 'paper',
   className = '',
@@ -49,6 +53,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       <span className="riser-stat__label">{label}</span>
       <span className="riser-stat__value">{value}</span>
       {note ? <span className="riser-stat__note">{note}</span> : null}
+      {action ? <div className="riser-stat__action">{action}</div> : null}
     </div>
   );
 };

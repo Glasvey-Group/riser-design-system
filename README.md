@@ -89,7 +89,7 @@ tokens/          colors · typography · spacing · motion · fonts · layout ·
 styles.css       entry point: fonts + tokens + components + base
 styles-no-fonts.css  same, minus fonts — for apps loading Archivo themselves
 base.css         element defaults, type/layout utilities, icon, motion, imagery
-components/      28 React primitives (.tsx), one stylesheet, a static gallery
+components/      32 React primitives (.tsx), one stylesheet, a static gallery
 foundations/     colour, type, spacing, motion, icons, logo, imagery, voice
 kits/            promo-dashboard · ticket-buyer · marketing-site
 assets/logo/     10 SVGs and 4 PNGs, as supplied
@@ -266,12 +266,13 @@ is not. The previous violet R monogram is retired, along with its indigo `#554CF
 
 ## Components
 
-24 primitives. Full prop contracts are in `docs/COMPONENTS.md`, and every one carries a
+32 primitives. Full prop contracts are in `docs/COMPONENTS.md`, and every one carries a
 header comment saying which file it came from and what changed.
 
-Layout and identity — `Logo` · `SectionLabel` · `Card` · `Expander` · `Navbar` · `Drawer`
+Layout and identity — `Logo` · `PageHeader` · `SectionLabel` · `Card` · `Expander` · `Navbar` · `Drawer`
 Action and status — `Button` · `StatusBadge` · `Notice` · `NotificationStack`
-Data — `DataGrid` · `Pagination` · `Filter` · `StatCard` · `DetailView` · `DetailForm`
+Data — `DataGrid` · `Pagination` · `Filter` · `StatCard` · `Meter` · `BarChart` · `Legend` ·
+`DetailView` · `DetailForm`
 Input — `Field` · `Input` · `Select` · `Textarea` · `SearchInput` · `Checkbox` · `Dropzone`
 State — `Modal` · `ConfirmModal` · `LoadingModal` · `Loader` · `LoadingScreen` ·
 `Skeleton` · `EmptyState`

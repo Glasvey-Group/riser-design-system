@@ -60,9 +60,19 @@ export interface DataGridProps {
   title: string;
   columns: ColumnConfig[];
   data: any[];
-  /** Items per page. Used only to compute page count; the parent slices the data. */
+  /** Items per page. With `showPagination` it only computes the page count and the parent
+   *  slices the data; with `paginate` the grid slices. */
   pageSize?: number;
   showPagination?: boolean;
+  /**
+   * The grid pages the rows it is given. Pass every row: search, the filter and sorting
+   * act on all of them, and the grid then shows one page and counts what matched. Use it
+   * whenever the rows are all in the browser. `showPagination` is for a list the server
+   * pages, where the grid only ever holds one page, so its search and sort can only reach
+   * that page. Promo's campaigns grid did exactly that: five rows held, the whole list
+   * counted, and a search that looked through the five.
+   */
+  paginate?: boolean;
   /** Total items in the database, not in `data`. */
   totalCount?: number;
   /**
@@ -93,6 +103,14 @@ export interface DataGridProps {
    *  768px ('md') for a grid whose rows hold controls — a time, a select, an order — that
    *  cannot share a tablet's row at a usable width. */
   stack?: 'sm' | 'md';
+  /**
+   * How a row is drawn once the grid has stacked. Without it a stacked row is its cells,
+   * one a line, each under its column's label, which reads as a form. With it the row is
+   * whatever this returns: the record's name first, its status beside it, what matters
+   * under that, its actions last. The table above the stack breakpoint is unchanged. A
+   * record is still a row between hairlines, not a box (rule 4).
+   */
+  renderRecord?: (row: any) => React.ReactNode;
   className?: string;
 }
 
@@ -127,6 +145,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
   data,
   pageSize = 10,
   showPagination = false,
+  paginate = false,
   totalCount = 0,
   countNoun = ['result', 'results'],
   activePageNumber = 1,
@@ -141,9 +160,11 @@ export const DataGrid: React.FC<DataGridProps> = ({
   onRowClick,
   notice,
   stack = 'sm',
+  renderRecord,
   className = '',
 }) => {
   const [query, setQuery] = useState('');
+  const [ownPage, setOwnPage] = useState(1);
   const [sortColumn, setSortColumn] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [selectedFilterId, setSelectedFilterId] = useState<string>(ALL);
@@ -199,16 +220,28 @@ export const DataGrid: React.FC<DataGridProps> = ({
       if (left === null || left === undefined) return 1;
       if (right === null || right === undefined) return -1;
 
-      const l = String(left).toLowerCase();
-      const r = String(right).toLowerCase();
+      // Two numbers compare as numbers: as strings, 10 sorts before 9.
+      const l = typeof left === 'number' && typeof right === 'number' ? left : String(left).toLowerCase();
+      const r = typeof left === 'number' && typeof right === 'number' ? right : String(right).toLowerCase();
       const comparison = l < r ? -1 : l > r ? 1 : 0;
       return sortDirection === 'asc' ? comparison : -comparison;
     });
   }, [filtered, sortColumn, sortDirection, visibleColumns]);
 
-  const totalPages = showPagination && pageSize > 0 ? Math.ceil(totalCount / pageSize) : 0;
-  const currentPage = showPagination ? activePageNumber : 1;
+  const paged = paginate || showPagination;
+  // Paging its own rows, the grid counts what matched; paged by the server, what it is told.
+  const count = paginate ? sorted.length : totalCount;
+  const totalPages = paged && pageSize > 0 ? Math.ceil(count / pageSize) : 0;
+  // Clamped rather than reset when the rows change: a row that updates in place (a running
+  // campaign's status) must not throw the reader back to page one.
+  const currentPage = paginate ? Math.min(ownPage, Math.max(totalPages, 1)) : showPagination ? activePageNumber : 1;
+  const rows = paginate ? sorted.slice((currentPage - 1) * pageSize, currentPage * pageSize) : sorted;
   const noResults = query.trim().length > 0 && sorted.length === 0;
+
+  // A new search, filter or order starts from its first page.
+  useEffect(() => {
+    setOwnPage(1);
+  }, [query, selectedFilterId, sortColumn, sortDirection]);
 
   const columnStyle = (column: ColumnConfig) => {
     const width = getColumnWidth(column, windowWidth);
@@ -260,17 +293,22 @@ export const DataGrid: React.FC<DataGridProps> = ({
   }, [totalPages, currentPage]);
 
   const goTo = (page: number) => {
-    if (onPageChange && page >= 1 && page <= totalPages && page !== currentPage) onPageChange(page);
+    if (page < 1 || page > totalPages || page === currentPage) return;
+    if (paginate) setOwnPage(page);
+    onPageChange?.(page);
   };
 
   return (
-    <div className={['riser-grid', stack === 'md' && 'riser-grid--stack-md', className].filter(Boolean).join(' ')}>
+    <div
+      className={['riser-grid', stack === 'md' && 'riser-grid--stack-md', renderRecord && 'riser-grid--records', className]
+        .filter(Boolean).join(' ')}
+    >
       {hasHeader ? (
       <div className="riser-grid__header">
         <div className="riser-grid__heading">
           <h2 className="riser-grid__title">{title}</h2>
-          {showPagination && totalCount > 0 ? (
-            <span className="riser-grid__count">{totalCount} {totalCount === 1 ? countNoun[0] : countNoun[1]}</span>
+          {paged && count > 0 ? (
+            <span className="riser-grid__count">{count.toLocaleString()} {count === 1 ? countNoun[0] : countNoun[1]}</span>
           ) : null}
         </div>
 
@@ -353,7 +391,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
             </div>
 
             <div className="riser-grid__body">
-              {sorted.map((row, rowIndex) => {
+              {rows.map((row, rowIndex) => {
                 const isActive = Boolean(activeId) && row.id === activeId;
                 const clickable = Boolean(onRowClick || row.baseUrl);
                 return (
@@ -379,13 +417,14 @@ export const DataGrid: React.FC<DataGridProps> = ({
                         {column.render ? column.render(row[column.key], row) : row[column.key] ?? ''}
                       </div>
                     ))}
+                    {renderRecord ? <div role="cell" className="riser-grid__record">{renderRecord(row)}</div> : null}
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {showPagination && totalPages > 1 ? (
+          {paged && totalPages > 1 ? (
             <nav className="riser-pagination" aria-label={`${title} pagination`}>
               <button
                 type="button"

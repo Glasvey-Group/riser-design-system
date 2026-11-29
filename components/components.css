@@ -256,6 +256,9 @@
 }
 
 .riser-stat__note { font-size: var(--text-small); color: var(--text-secondary); }
+/* The action sits at the foot, so a row of cards with and without one keeps its figures
+   on one line. */
+.riser-stat__action { margin-top: auto; padding-top: var(--space-2); }
 .riser-stat--live .riser-stat__value { color: var(--accent); }
 .riser-stat--ink { background: var(--surface-inverse); border-color: transparent; }
 .riser-stat--ink .riser-stat__value { color: var(--paper); }
@@ -542,6 +545,16 @@
 }
 .riser-filter__item:hover { background: var(--surface-hover); }
 .riser-filter__item--active { background: var(--surface-selected); font-weight: var(--weight-bold); }
+/* Listed, not selectable: a channel that is coming. It says so beside its name. */
+.riser-filter__item--disabled {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--text-disabled);
+  cursor: default;
+}
+.riser-filter__item--disabled:hover { background: transparent; }
 
 /* ================================================== DataGrid
    Rows separated by hairlines, no zebra fill, no cell borders. The header is a
@@ -695,6 +708,20 @@
     color: var(--text-secondary);
     flex: none;
   }
+}
+
+/* A grid given `renderRecord` draws that in place of the labelled cells once it has
+   stacked. Above the breakpoint the record is not drawn at all. */
+.riser-grid__record { display: none; min-width: 0; }
+
+@media (max-width: 500px) {
+  .riser-grid--records .riser-grid__row .riser-grid__cell { display: none; }
+  .riser-grid--records .riser-grid__record { display: block; }
+}
+
+@media (max-width: 768px) {
+  .riser-grid--records.riser-grid--stack-md .riser-grid__row .riser-grid__cell { display: none; }
+  .riser-grid--records.riser-grid--stack-md .riser-grid__record { display: block; }
 }
 
 /* ================================================== Pagination */
@@ -1829,3 +1856,171 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
   /* Two by two: Explore and Riser, then Contact and Follow. */
   .riser-footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
 }
+
+/* ================================================== PageHeader
+   A page's title and its own actions, bare on the page ground. Below 500px the actions
+   take the page's width under the title and share it, so each is a thumb's target. */
+
+.riser-page-header { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.riser-page-header__bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.riser-page-header__heading { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; }
+.riser-page-header__title-row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.riser-page-header__title { overflow-wrap: anywhere; }
+.riser-page-header__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+@media (max-width: 500px) {
+  .riser-page-header__actions { width: 100%; }
+  .riser-page-header__actions > * { flex: 1 1 0; }
+}
+
+/* ================================================== Chart tones
+   A chart is ink and slate. A series is told apart by how it is drawn, not by a hue:
+   solid is the figure that counts, soft the lesser or unconfirmed part, hollow what did
+   not happen, open what has not been measured yet. Dashed is measurement (rule 4). No
+   orange and no error red, ever: see Legend.tsx. */
+
+.riser-chart-tone--solid  { background: var(--ink); }
+.riser-chart-tone--soft   { background: var(--slate); }
+.riser-chart-tone--hollow { background: var(--surface-raised); border: var(--hairline) solid var(--ink); }
+.riser-chart-tone--open   { background: transparent; border: var(--hairline) dashed var(--border-dashed); }
+
+.riser-surface-ink .riser-chart-tone--solid  { background: var(--paper); }
+.riser-surface-ink .riser-chart-tone--hollow { background: var(--surface-inverse); border-color: var(--paper); }
+
+/* ================================================== Legend
+   The mark, its name and its figure. This is where a chart's values are read: there is
+   no tooltip (rule 12). */
+
+.riser-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.riser-legend__item { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.riser-legend__swatch { flex: none; box-sizing: border-box; width: var(--space-3); height: var(--space-3); }
+
+.riser-legend__value,
+.riser-legend__note { font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.riser-legend__value { font-family: var(--font-mono); font-weight: var(--weight-medium); color: var(--text-primary); }
+.riser-legend__note { color: var(--text-secondary); }
+
+.riser-legend--stacked { flex-direction: column; flex-wrap: nowrap; }
+.riser-legend--stacked .riser-legend__label { flex: 1; }
+
+/* ================================================== Meter
+   A rule given a length. The fills grow by flex, so the parts of a whole need no
+   arithmetic here, and a hairline of ground sits between two fills so they never merge.
+   A fill with a value is never thinner than that gap. */
+
+.riser-meter { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+
+.riser-meter__track { display: flex; gap: var(--rule-heavy); width: 100%; height: var(--space-2); }
+.riser-meter--sm .riser-meter__track { height: var(--space-1); }
+
+.riser-meter__fill,
+.riser-meter__rest { flex-basis: 0; flex-shrink: 1; box-sizing: border-box; transition: flex-grow var(--duration-base) var(--ease-out); }
+.riser-meter__fill { min-width: var(--rule-heavy); }
+.riser-meter__rest { min-width: 0; background: var(--border-hairline); }
+
+/* Nothing to report yet is not a zero: an empty dashed track, where a zero is a solid
+   track with no fill. */
+.riser-meter--placeholder .riser-meter__track { box-sizing: border-box; border: var(--hairline) dashed var(--border-dashed); }
+
+@media (prefers-reduced-motion: reduce) {
+  .riser-meter__fill,
+  .riser-meter__rest { transition: none; }
+}
+
+/* ================================================== BarChart
+   Columns on a baseline. The baseline is an ink hairline, the two gridlines are dashed
+   because they measure, and the columns are flex items so they stay square at any
+   width. The plot is one touch target (a column is far narrower than a control), and
+   it lets a vertical drag scroll the page while a horizontal one reads the columns. */
+
+.riser-chart { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.riser-chart__frame { display: flex; gap: var(--space-2); min-width: 0; }
+
+.riser-chart__axis,
+.riser-chart__tick-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.riser-chart__axis {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: calc(var(--space-8) * 3);
+}
+
+.riser-chart__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+
+.riser-chart__plot {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: var(--rule-heavy);
+  height: calc(var(--space-8) * 3);
+  border-bottom: var(--hairline) solid var(--ink);
+  touch-action: pan-y;
+}
+
+.riser-chart__plot::before,
+.riser-chart__plot::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  border-top: var(--hairline) dashed var(--border-dashed);
+  pointer-events: none;
+}
+.riser-chart__plot::before { top: 0; }
+.riser-chart__plot::after  { top: 50%; }
+
+.riser-chart__column {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+/* The chosen column is marked by a band of ground behind it, not by a colour. */
+.riser-chart__column--active { background: var(--surface-hover); }
+
+.riser-chart__bar { flex: none; box-sizing: border-box; min-height: var(--rule-heavy); }
+
+.riser-chart__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.riser-chart__ticks { display: flex; gap: var(--rule-heavy); height: var(--space-3); }
+.riser-chart__tick { position: relative; flex: 1 1 0; min-width: 0; }
+.riser-chart__tick-label { position: absolute; top: 0; left: 0; white-space: nowrap; }
+
+.riser-chart__readout { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }

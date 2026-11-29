@@ -10,6 +10,12 @@
 <link rel="stylesheet" href="kits.css">
 </head>
 <body>
+<!-- Brand marks, as BrandMark draws them (components/BrandMark.tsx). ChannelLabel puts one beside a channel's name. -->
+<svg class="riser-visually-hidden" aria-hidden="true" focusable="false">
+  <symbol id="brand-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.896 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></symbol>
+  <symbol id="brand-facebook" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol>
+  <symbol id="brand-instagram" viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.163c3.204 0 3.584.012 4.85.07 1.17.053 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm7.846-10.405a1.441 1.441 0 01-2.88 0 1.44 1.44 0 012.88 0z"/></symbol>
+</svg>
 <div class="riser-container spec-page">
 
   <header class="spec-masthead">
@@ -26,7 +32,7 @@
     </nav>
   </header>
 
-  <p class="spec-lede">Eight screens, recreated from <span class="riser-data">promo.riser.events</span> — every route, field, column, status and empty string taken from the code in <span class="riser-data">src/app/organizer/[slug]/</span>, not invented. The shell is the same on all of them: a sticky navbar with the lockup left and the organiser context right, a drawer behind the menu button, and a 1440px page.</p>
+  <p class="spec-lede">Eight screens, recreated from <span class="riser-data">promo.riser.events</span> — every route, field, column, status and empty string taken from the code in <span class="riser-data">src/app/organizer/[slug]/</span> and <span class="riser-data">components/</span>, not invented. The shell is the same on all of them: a sticky navbar with the lockup centred between the menu button and the organiser context, a drawer behind the menu button, and a 1440px page.</p>
 
   <!-- ------------------------------------------------ SHELL -->
   <section class="kit-screen">
@@ -80,111 +86,242 @@
   <section class="kit-screen">
     <div class="kit-screen__meta">
       <div class="riser-section-label" style="margin:0"><span class="riser-section-label__index">02 —</span><span>Dashboard home</span></div>
-      <span class="kit-screen__route">/organizer/[slug]/page.tsx</span>
+      <span class="kit-screen__route">/organizer/[slug]/page.tsx · components/Dashboard/</span>
     </div>
-    <p class="kit-screen__note">WelcomeBanner over the Campaigns grid, then the Manage button — exactly Promo's composition. The greeting was 3xl Anton with <span class="riser-data">0.2rem</span> tracking and centred text inside a left-aligned flex column; it is now an H1 with the credit balance as a StatCard, which is what the number actually is. The balance is the one orange thing on this screen.</p>
+    <p class="kit-screen__note">Promo's home was a greeting with the balance, a five-row campaigns grid and a Manage button under it. It now says what the organiser has, what it did in the last 30 days and what to do next: the PageHeader with New Campaign, the alerts that apply, four figures, the Messages chart, Delivery beside Spend by channel, and the five most recent campaigns. Buy Credits under the balance is the one orange, because buying is the commercial action; New Campaign is ink and the charts are ink and slate. Facebook and Instagram are listed as Coming soon over a dashed meter: nothing has been measured for them, which is not a zero.</p>
 
     <div class="kit-frame">
       <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey</span></div>
-      <div class="kit-frame__body">
+      <div class="kit-frame__body" style="background:var(--surface-page)">
         <div class="kit-stack">
 
-          <header>
-            <div class="riser-section-label"><span class="riser-section-label__index">01 —</span><span>Overview</span></div>
-            <h1 class="riser-h1">Welcome, Karim.</h1>
+          <header class="riser-page-header">
+            <div class="riser-page-header__bar">
+              <div class="riser-page-header__heading">
+                <span class="riser-label">Overview</span>
+                <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Welcome, Karim.</h1></div>
+              </div>
+              <div class="riser-page-header__actions">
+                <button type="button" class="riser-button riser-button--ink riser-button--lg"><svg class="riser-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New Campaign</button>
+              </div>
+            </div>
           </header>
 
-          <div class="riser-grid-4 riser-stagger">
+          <section style="display:flex;flex-direction:column;gap:var(--space-2)" aria-label="Needs attention">
+            <div class="riser-notice riser-notice--ink" role="status"><div class="riser-notice__text">181 messages failed in the last 30 days, 5% of those attempted. Their credits were refunded. <a class="riser-link" href="#">Review campaigns</a></div></div>
+            <div class="riser-notice" role="status"><div class="riser-notice__text">Next scheduled send: Belfast · Winter warm-up, 5 Dec 2026, 21:00 GMT. <a class="riser-link" href="#">View campaign</a></div></div>
+          </section>
+
+          <section class="riser-grid-4" aria-label="Key figures">
             <div class="riser-stat">
               <span class="riser-stat__label">Credits</span>
               <span class="riser-stat__value">12,480</span>
-              <span class="riser-stat__note">Current balance</span>
+              <span class="riser-stat__note">About 77 days at the current rate</span>
+              <div class="riser-stat__action"><button type="button" class="riser-button riser-button--primary riser-button--lg riser-button--block">Buy Credits</button></div>
             </div>
-            <div class="riser-stat"><span class="riser-stat__label">Campaigns</span><span class="riser-stat__value">24</span></div>
-            <div class="riser-stat"><span class="riser-stat__label">Audiences</span><span class="riser-stat__value">7</span></div>
-            <div class="riser-stat"><span class="riser-stat__label">Brands</span><span class="riser-stat__value">3</span></div>
-          </div>
+            <div class="riser-stat"><span class="riser-stat__label">Messages sent</span><span class="riser-stat__value">3,187</span><span class="riser-stat__note">Last 30 days</span></div>
+            <div class="riser-stat"><span class="riser-stat__label">Delivery rate</span><span class="riser-stat__value">95%</span><span class="riser-stat__note">181 failed of 3,368</span></div>
+            <div class="riser-stat"><span class="riser-stat__label">Credits spent</span><span class="riser-stat__value">4,860</span><span class="riser-stat__note">About 162 a day</span></div>
+          </section>
 
-          <div class="riser-row" style="justify-content:flex-end">
-            <button class="riser-button riser-button--primary riser-button--md">Buy credits</button>
-          </div>
-
-          <div class="riser-card">
-            <div class="riser-grid">
-              <div class="riser-grid__header">
-                <div class="riser-grid__heading"><h2 class="riser-grid__title">Campaigns</h2><span class="riser-grid__count">24</span></div>
-                <div class="riser-grid__controls">
-                  <div class="riser-filter"><button class="riser-filter__trigger" type="button"><span class="riser-filter__label">Brand</span><span class="riser-filter__value">All</span></button></div>
-                  <div class="riser-search"><input class="riser-input" type="search" placeholder="Search"></div>
-                </div>
-              </div>
-              <div class="riser-grid__table">
-                <div class="riser-grid__head-row">
-                  <div class="riser-grid__head-cell" style="width:15%">Date</div>
-                  <div class="riser-grid__head-cell" style="width:12%">Type</div>
-                  <div class="riser-grid__head-cell" style="width:12%">Status</div>
-                  <div class="riser-grid__head-cell" style="width:30%">Name</div>
-                  <div class="riser-grid__head-cell" style="width:20%">Brand</div>
-                  <div class="riser-grid__head-cell" style="width:11%">Actions</div>
-                </div>
-                <div class="riser-grid__body">
-                  <div class="riser-grid__row riser-grid__row--clickable">
-                    <div class="riser-grid__cell riser-grid__cell--data" style="width:15%" data-label="Date">2026-08-24 21:00</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Type">SMS</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Status"><span class="riser-badge riser-badge--live">Running</span></div>
-                    <div class="riser-grid__cell" style="width:30%" data-label="Name">Belfast · Autumn push</div>
-                    <div class="riser-grid__cell" style="width:20%" data-label="Brand">Limelight</div>
-                    <div class="riser-grid__cell" style="width:11%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button></span></div>
+          <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Messages">
+            <header style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2)">
+              <h2 class="riser-card__title">Messages</h2>
+              <span class="riser-label">Last 30 days</span>
+            </header>
+            <figure class="riser-chart">
+              <div class="riser-chart__frame">
+                <div class="riser-chart__axis" aria-hidden="true"><span>2k</span><span>1k</span><span>0</span></div>
+                <div class="riser-chart__body">
+                  <div class="riser-chart__plot" role="group" tabindex="0" aria-label="Messages a day over the last 30 days, by what became of them. Use the arrow keys to read each column.">
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--soft" style="height:30.5%"></span><span class="riser-chart__bar riser-chart-tone--hollow" style="height:2%"></span></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:9%"></span><span class="riser-chart__bar riser-chart-tone--soft" style="height:21%"></span><span class="riser-chart__bar riser-chart-tone--hollow" style="height:1.75%"></span></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--soft" style="height:51%"></span><span class="riser-chart__bar riser-chart-tone--hollow" style="height:3.05%"></span></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:7%"></span><span class="riser-chart__bar riser-chart-tone--soft" style="height:25.85%"></span><span class="riser-chart__bar riser-chart-tone--hollow" style="height:1.5%"></span></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--soft" style="height:15%"></span><span class="riser-chart__bar riser-chart-tone--hollow" style="height:0.75%"></span></div>
+                    <div class="riser-chart__column"></div>
+                    <div class="riser-chart__column"></div>
                   </div>
-                  <div class="riser-grid__row riser-grid__row--clickable">
-                    <div class="riser-grid__cell riser-grid__cell--data" style="width:15%" data-label="Date">2026-08-30 18:30</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Type">WhatsApp</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Status"><span class="riser-badge riser-badge--neutral">Scheduled</span></div>
-                    <div class="riser-grid__cell" style="width:30%" data-label="Name">Yangon · Warehouse series</div>
-                    <div class="riser-grid__cell" style="width:20%" data-label="Brand">Pop Alibi</div>
-                    <div class="riser-grid__cell" style="width:11%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm" title="Run">Run</button><button class="riser-button riser-button--ghost riser-button--sm">View</button></span></div>
-                  </div>
-                  <div class="riser-grid__row riser-grid__row--clickable">
-                    <div class="riser-grid__cell riser-grid__cell--data" style="width:15%" data-label="Date">2026-08-12 20:00</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Type">SMS</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Status"><span class="riser-badge riser-badge--done">Complete</span></div>
-                    <div class="riser-grid__cell" style="width:30%" data-label="Name">Re-engage · 90-day lapsed</div>
-                    <div class="riser-grid__cell" style="width:20%" data-label="Brand">Limelight</div>
-                    <div class="riser-grid__cell" style="width:11%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button></span></div>
-                  </div>
-                  <div class="riser-grid__row riser-grid__row--clickable">
-                    <div class="riser-grid__cell riser-grid__cell--data" style="width:15%" data-label="Date">2026-08-02 19:00</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Type">SMS</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Status"><span class="riser-badge riser-badge--neutral">Draft</span></div>
-                    <div class="riser-grid__cell" style="width:30%" data-label="Name">Bangkok · Soft launch</div>
-                    <div class="riser-grid__cell" style="width:20%" data-label="Brand">Riser</div>
-                    <div class="riser-grid__cell" style="width:11%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">Run</button><button class="riser-button riser-button--ghost riser-button--sm">View</button></span></div>
-                  </div>
-                  <div class="riser-grid__row riser-grid__row--clickable">
-                    <div class="riser-grid__cell riser-grid__cell--data" style="width:15%" data-label="Date">2026-07-29 12:00</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Type">SMS</div>
-                    <div class="riser-grid__cell" style="width:12%" data-label="Status"><span class="riser-badge riser-badge--stopped">Cancelled</span></div>
-                    <div class="riser-grid__cell" style="width:30%" data-label="Name">Limelight · Test send</div>
-                    <div class="riser-grid__cell" style="width:20%" data-label="Brand">Limelight</div>
-                    <div class="riser-grid__cell" style="width:11%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">Run</button><button class="riser-button riser-button--ghost riser-button--sm">View</button></span></div>
+                  <div class="riser-chart__ticks" aria-hidden="true">
+                    <span class="riser-chart__tick"><span class="riser-chart__tick-label">31 Oct</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span>
+                    <span class="riser-chart__tick"><span class="riser-chart__tick-label">6 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span>
+                    <span class="riser-chart__tick"><span class="riser-chart__tick-label">12 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span>
+                    <span class="riser-chart__tick"><span class="riser-chart__tick-label">18 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span>
+                    <span class="riser-chart__tick"><span class="riser-chart__tick-label">24 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span>
                   </div>
                 </div>
               </div>
-              <nav class="riser-pagination">
-                <button class="riser-pagination__page riser-pagination__step" disabled>Prev</button>
-                <div class="riser-pagination__pages">
-                  <button class="riser-pagination__page riser-pagination__page--active">1</button>
-                  <button class="riser-pagination__page">2</button>
-                  <button class="riser-pagination__page">3</button>
-                  <button class="riser-pagination__page">4</button>
-                  <span class="riser-pagination__ellipsis">…</span>
-                  <button class="riser-pagination__page">5</button>
+              <figcaption class="riser-chart__readout" aria-live="polite">
+                <span class="riser-label riser-label--ink">30 days</span>
+                <ul class="riser-legend">
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--solid" aria-hidden="true"></span><span class="riser-legend__label">Delivered</span><span class="riser-legend__value">320</span></li>
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--soft" aria-hidden="true"></span><span class="riser-legend__label">Sent</span><span class="riser-legend__value">2,867</span></li>
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--hollow" aria-hidden="true"></span><span class="riser-legend__label">Failed</span><span class="riser-legend__value">181</span></li>
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--open" aria-hidden="true"></span><span class="riser-legend__label">Pending</span><span class="riser-legend__value">0</span></li>
+                </ul>
+              </figcaption>
+            </figure>
+            <p class="riser-small">Each message is counted on the day its campaign ran.</p>
+          </section>
+
+          <div class="riser-grid-2">
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Delivery">
+              <header style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2)">
+                <h2 class="riser-card__title">Delivery</h2>
+                <span class="riser-label">Last 30 days</span>
+              </header>
+              <div class="riser-meter">
+                <div class="riser-meter__track" role="img" aria-label="Delivery breakdown: Delivered 320, Sent 2,867, Failed 181, Pending 0">
+                  <span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:320"></span>
+                  <span class="riser-meter__fill riser-chart-tone--soft" style="flex-grow:2867"></span>
+                  <span class="riser-meter__fill riser-chart-tone--hollow" style="flex-grow:181"></span>
                 </div>
-                <button class="riser-pagination__page riser-pagination__step">Next</button>
-              </nav>
-            </div>
-            <div class="riser-card__footer"><button class="riser-button riser-button--ink riser-button--md">Manage</button></div>
+                <ul class="riser-legend">
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--solid" aria-hidden="true"></span><span class="riser-legend__label">Delivered</span><span class="riser-legend__value">320</span><span class="riser-legend__note">10%</span></li>
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--soft" aria-hidden="true"></span><span class="riser-legend__label">Sent</span><span class="riser-legend__value">2,867</span><span class="riser-legend__note">85%</span></li>
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--hollow" aria-hidden="true"></span><span class="riser-legend__label">Failed</span><span class="riser-legend__value">181</span><span class="riser-legend__note">5%</span></li>
+                  <li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--open" aria-hidden="true"></span><span class="riser-legend__label">Pending</span><span class="riser-legend__value">0</span><span class="riser-legend__note">0%</span></li>
+                </ul>
+              </div>
+              <p class="riser-small">Sent means the provider accepted the message. Only some providers go on to confirm delivery, so Delivered can stay at zero for a campaign that sent successfully. Credits for failed messages are refunded.</p>
+            </section>
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Spend by channel">
+              <header style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2)">
+                <h2 class="riser-card__title">Spend by channel</h2>
+                <span class="riser-label">Last 30 days</span>
+              </header>
+              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3)">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span><span class="riser-data">3,420 credits</span></div>
+                  <div class="riser-meter riser-meter--sm" role="meter" aria-label="SMS share of credits spent" aria-valuemin="0" aria-valuemax="4860" aria-valuenow="3420" aria-valuetext="3,420 of 4,860"><div class="riser-meter__track"><span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:3420"></span><span class="riser-meter__rest" style="flex-grow:1440"></span></div></div>
+                  <span class="riser-small">2,046 messages · 3 campaigns</span>
+                </li>
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3);border-top:var(--hairline) solid var(--border-hairline)">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span><span class="riser-data">1,440 credits</span></div>
+                  <div class="riser-meter riser-meter--sm" role="meter" aria-label="WhatsApp share of credits spent" aria-valuemin="0" aria-valuemax="4860" aria-valuenow="1440" aria-valuetext="1,440 of 4,860"><div class="riser-meter__track"><span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:1440"></span><span class="riser-meter__rest" style="flex-grow:3420"></span></div></div>
+                  <span class="riser-small">1,322 messages · 2 campaigns</span>
+                </li>
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3);border-top:var(--hairline) solid var(--border-hairline);color:var(--text-secondary)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-facebook"/></svg>Facebook</span><span class="riser-badge riser-badge--neutral">Coming soon</span></div>
+                  <div class="riser-meter riser-meter--sm riser-meter--placeholder" role="img" aria-label="Facebook spend: nothing to report yet"><div class="riser-meter__track"></div></div>
+                </li>
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3);border-top:var(--hairline) solid var(--border-hairline);color:var(--text-secondary)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-instagram"/></svg>Instagram</span><span class="riser-badge riser-badge--neutral">Coming soon</span></div>
+                  <div class="riser-meter riser-meter--sm riser-meter--placeholder" role="img" aria-label="Instagram spend: nothing to report yet"><div class="riser-meter__track"></div></div>
+                </li>
+              </ul>
+            </section>
           </div>
+
+          <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Recent campaigns">
+            <header style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2)">
+              <h2 class="riser-card__title">Recent campaigns</h2>
+              <a class="riser-link riser-small" href="#">All campaigns</a>
+            </header>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+              <li style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:var(--space-5);padding-block:var(--space-4)">
+                <div style="grid-column:span 5;display:flex;flex-direction:column;gap:var(--space-1);min-width:0">
+                  <a href="#" style="font-weight:var(--weight-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Belfast · Winter warm-up</a>
+                  <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span><span>5 Dec 2026, 21:00 GMT</span></span>
+                </div>
+                <div style="grid-column:9 / span 4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)">
+                  <span class="riser-badge riser-badge--neutral">Scheduled</span>
+                  <span style="display:flex;align-items:center;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">Run</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                </div>
+              </li>
+              <li style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:var(--space-5);padding-block:var(--space-4);border-top:var(--hairline) solid var(--border-hairline)">
+                <div style="grid-column:span 5;display:flex;flex-direction:column;gap:var(--space-1);min-width:0">
+                  <a href="#" style="font-weight:var(--weight-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Yangon · Warehouse series</a>
+                  <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span><span>27 Nov 2026, 13:30 GMT</span></span>
+                </div>
+                <div style="grid-column:span 3;display:flex;flex-direction:column;gap:var(--space-2)">
+                  <div class="riser-meter riser-meter--sm">
+                    <div class="riser-meter__track" role="img" aria-label="Yangon · Warehouse series delivery: Delivered 0, Sent 300, Failed 15, Pending 0">
+                      <span class="riser-meter__fill riser-chart-tone--soft" style="flex-grow:300"></span>
+                      <span class="riser-meter__fill riser-chart-tone--hollow" style="flex-grow:15"></span>
+                    </div>
+                  </div>
+                  <span class="riser-small">300 of 315 reached · 15 failed</span>
+                </div>
+                <div style="grid-column:9 / span 4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)">
+                  <span class="riser-badge riser-badge--done">Completed</span>
+                  <span style="display:flex;align-items:center;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                </div>
+              </li>
+              <li style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:var(--space-5);padding-block:var(--space-4);border-top:var(--hairline) solid var(--border-hairline)">
+                <div style="grid-column:span 5;display:flex;flex-direction:column;gap:var(--space-1);min-width:0">
+                  <a href="#" style="font-weight:var(--weight-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Limelight · Test send</a>
+                  <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span><span>24 Nov 2026, 12:00 GMT</span></span>
+                </div>
+                <div style="grid-column:9 / span 4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)">
+                  <span class="riser-badge riser-badge--stopped">Cancelled</span>
+                  <span style="display:flex;align-items:center;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                </div>
+              </li>
+              <li style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:var(--space-5);padding-block:var(--space-4);border-top:var(--hairline) solid var(--border-hairline)">
+                <div style="grid-column:span 5;display:flex;flex-direction:column;gap:var(--space-1);min-width:0">
+                  <a href="#" style="font-weight:var(--weight-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Belfast · Autumn push</a>
+                  <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span><span>21 Nov 2026, 21:00 GMT</span></span>
+                </div>
+                <div style="grid-column:span 3;display:flex;flex-direction:column;gap:var(--space-2)">
+                  <div class="riser-meter riser-meter--sm">
+                    <div class="riser-meter__track" role="img" aria-label="Belfast · Autumn push delivery: Delivered 140, Sent 517, Failed 30, Pending 0">
+                      <span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:140"></span>
+                      <span class="riser-meter__fill riser-chart-tone--soft" style="flex-grow:517"></span>
+                      <span class="riser-meter__fill riser-chart-tone--hollow" style="flex-grow:30"></span>
+                    </div>
+                  </div>
+                  <span class="riser-small">657 of 687 reached · 30 failed</span>
+                </div>
+                <div style="grid-column:9 / span 4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)">
+                  <span class="riser-badge riser-badge--done">Completed</span>
+                  <span style="display:flex;align-items:center;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                </div>
+              </li>
+              <li style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:var(--space-5);padding-block:var(--space-4);border-top:var(--hairline) solid var(--border-hairline)">
+                <div style="grid-column:span 5;display:flex;flex-direction:column;gap:var(--space-1);min-width:0">
+                  <a href="#" style="font-weight:var(--weight-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Re-engage · 90-day lapsed</a>
+                  <span class="riser-small" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3)"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span><span>14 Nov 2026, 19:00 GMT</span></span>
+                </div>
+                <div style="grid-column:span 3;display:flex;flex-direction:column;gap:var(--space-2)">
+                  <div class="riser-meter riser-meter--sm">
+                    <div class="riser-meter__track" role="img" aria-label="Re-engage · 90-day lapsed delivery: Delivered 0, Sent 1,020, Failed 61, Pending 0">
+                      <span class="riser-meter__fill riser-chart-tone--soft" style="flex-grow:1020"></span>
+                      <span class="riser-meter__fill riser-chart-tone--hollow" style="flex-grow:61"></span>
+                    </div>
+                  </div>
+                  <span class="riser-small">1,020 of 1,081 reached · 61 failed</span>
+                </div>
+                <div style="grid-column:9 / span 4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)">
+                  <span class="riser-badge riser-badge--done">Completed</span>
+                  <span style="display:flex;align-items:center;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span>
+                </div>
+              </li>
+            </ul>
+          </section>
 
         </div>
       </div>
@@ -195,85 +332,169 @@
   <section class="kit-screen">
     <div class="kit-screen__meta">
       <div class="riser-section-label" style="margin:0"><span class="riser-section-label__index">03 —</span><span>Campaigns</span></div>
-      <span class="kit-screen__route">/organizer/[slug]/campaigns/page.tsx</span>
+      <span class="kit-screen__route">/organizer/[slug]/campaigns/ · CampaignList.tsx · CampaignDetail.tsx</span>
     </div>
-    <p class="kit-screen__note">The composition is Promo's, in order: DetailView (or DetailForm when <span class="riser-data">?new=true</span> / <span class="riser-data">?edit=true</span>), the Add button, the Audience Members grid when the campaign is not yet running, the Delivery Logs grid once it is, and the Campaigns grid at the bottom with the selected row marked. Copy, Edit and Delete only appear for None, Draft, Scheduled and Cancelled; Run Now is the footer action for those same four.</p>
+    <p class="kit-screen__note">One URL, one view at a time. The list is the PageHeader with its count and New Campaign, four filters in a row (Channel, Status, Brand and search) and the grid, which now holds every campaign and pages itself, so a search reaches all of them rather than the five on screen. Run appears in a row only for Saved and Scheduled. A campaign's page leads with what it did: the Delivery bar, five figures and the note on what Sent means, then its details behind Show details (drawn closed, as on a phone; from 768px it starts open), then its delivery logs. It used to be DetailView, the Add button, the audience or delivery grid and the whole list again with the row marked. A completed campaign can only be copied, so the second frame has no Run Now and no orange.</p>
 
-    <div class="kit-frame">
-      <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/campaigns?id=4f2a91</span></div>
-      <div class="kit-frame__body">
-        <div class="kit-stack">
+    <div class="kit-stack">
+      <div class="kit-frame">
+        <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/campaigns</span></div>
+        <div class="kit-frame__body" style="background:var(--surface-page)">
+          <div class="kit-stack">
 
-          <div class="riser-card">
-            <div class="riser-card__header">
-              <h2 class="riser-card__title">Belfast · Autumn push</h2>
-              <div class="riser-card__actions">
-                <button class="riser-button riser-button--secondary riser-button--sm">Copy</button>
-                <button class="riser-button riser-button--secondary riser-button--sm">Edit</button>
-                <button class="riser-button riser-button--danger riser-button--sm">Delete</button>
+            <header class="riser-page-header">
+              <div class="riser-page-header__bar">
+                <div class="riser-page-header__heading">
+                  <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Campaigns</h1></div>
+                  <span class="riser-label">24 campaigns</span>
+                </div>
+                <div class="riser-page-header__actions">
+                  <button type="button" class="riser-button riser-button--ink riser-button--lg"><svg class="riser-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New Campaign</button>
+                </div>
               </div>
-            </div>
-            <div class="riser-detail__grid">
-              <div class="riser-detail__field"><span class="riser-detail__label">Name</span><div class="riser-detail__value">Belfast · Autumn push</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Status</span><div class="riser-detail__value"><span class="riser-badge riser-badge--neutral">Draft</span></div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Owner</span><div class="riser-detail__value">Karim Ainsworth</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Audience</span><div class="riser-detail__value">Limelight regulars</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Required credits</span><div class="riser-detail__value riser-detail__value--data">4,812</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Brand</span><div class="riser-detail__value">Limelight</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Campaign type</span><div class="riser-detail__value">SMS broadcast</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Schedule date</span><div class="riser-detail__value riser-detail__value--data">2026-08-24 21:00</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Creation time</span><div class="riser-detail__value riser-detail__value--data">2026-08-19 14:32</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Message template</span><div class="riser-detail__value">Autumn · doors 9pm</div></div>
-            </div>
-            <div class="riser-card__footer"><button class="riser-button riser-button--primary riser-button--md">Run now</button></div>
+            </header>
+
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Campaigns">
+              <div style="display:grid;grid-template-columns:var(--grid-columns-4);gap:var(--space-3)">
+                <div class="riser-filter riser-filter--block"><button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="riser-filter__label">Channel</span><span class="riser-filter__value">All</span></button></div>
+                <div class="riser-filter riser-filter--block"><button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="riser-filter__label">Status</span><span class="riser-filter__value">All</span></button></div>
+                <div class="riser-filter riser-filter--block"><button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="riser-filter__label">Brand</span><span class="riser-filter__value">All</span></button></div>
+                <div class="riser-search"><input class="riser-input" type="search" placeholder="Search" aria-label="Search campaigns"></div>
+              </div>
+              <div class="riser-grid">
+                <div class="riser-grid__table" role="table">
+                  <div class="riser-grid__head-row" role="row">
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:28%">Name</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:15%">Channel</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:13%">Status</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:15%">Brand</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:17%">Scheduled</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:12%">Actions</div>
+                  </div>
+                  <div class="riser-grid__body">
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:28%" data-label="Name">Belfast · Winter warm-up</div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span></div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Status"><span class="riser-badge riser-badge--neutral">Scheduled</span></div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Brand">Limelight</div><div class="riser-grid__cell" role="cell" style="width:17%" data-label="Scheduled">5 Dec 2026, 21:00 GMT</div><div class="riser-grid__cell" role="cell" style="width:12%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">Run</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:28%" data-label="Name">Bangkok · Soft launch</div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Status"><span style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1)"><span class="riser-badge riser-badge--live">Running</span><span class="riser-small">412/980</span></span></div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Brand">Riser</div><div class="riser-grid__cell" role="cell" style="width:17%" data-label="Scheduled">29 Nov 2026, 10:00 GMT</div><div class="riser-grid__cell" role="cell" style="width:12%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:28%" data-label="Name">Yangon · Warehouse series</div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Status"><span class="riser-badge riser-badge--done">Completed</span></div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Brand">Pop Alibi</div><div class="riser-grid__cell" role="cell" style="width:17%" data-label="Scheduled">27 Nov 2026, 13:30 GMT</div><div class="riser-grid__cell" role="cell" style="width:12%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:28%" data-label="Name">Limelight · Test send</div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Status"><span class="riser-badge riser-badge--stopped">Cancelled</span></div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Brand">Limelight</div><div class="riser-grid__cell" role="cell" style="width:17%" data-label="Scheduled">24 Nov 2026, 12:00 GMT</div><div class="riser-grid__cell" role="cell" style="width:12%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:28%" data-label="Name">Belfast · Autumn push</div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span></div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Status"><span class="riser-badge riser-badge--done">Completed</span></div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Brand">Limelight</div><div class="riser-grid__cell" role="cell" style="width:17%" data-label="Scheduled">21 Nov 2026, 21:00 GMT</div><div class="riser-grid__cell" role="cell" style="width:12%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:28%" data-label="Name">Derry · Student night</div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Status"><span class="riser-badge riser-badge--neutral">Draft</span></div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Brand">Limelight</div><div class="riser-grid__cell" role="cell" style="width:17%" data-label="Scheduled">—</div><div class="riser-grid__cell" role="cell" style="width:12%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:28%" data-label="Name">Re-engage · 90-day lapsed</div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Status"><span class="riser-badge riser-badge--neutral">Saved</span></div><div class="riser-grid__cell" role="cell" style="width:15%" data-label="Brand">Limelight</div><div class="riser-grid__cell" role="cell" style="width:17%" data-label="Scheduled">—</div><div class="riser-grid__cell" role="cell" style="width:12%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">Run</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button></span></div></div>
+                  </div>
+                </div>
+                <nav class="riser-pagination">
+                  <button type="button" class="riser-pagination__page riser-pagination__step" disabled>Prev</button>
+                  <div class="riser-pagination__pages">
+                    <button type="button" class="riser-pagination__page riser-pagination__page--active" aria-current="page">1</button>
+                    <button type="button" class="riser-pagination__page">2</button>
+                    <button type="button" class="riser-pagination__page">3</button>
+                  </div>
+                  <button type="button" class="riser-pagination__page riser-pagination__step">Next</button>
+                </nav>
+              </div>
+            </section>
+
           </div>
+        </div>
+      </div>
 
-          <div class="riser-row" style="justify-content:flex-end"><button class="riser-button riser-button--ink riser-button--md">Add campaign</button></div>
+      <div class="kit-frame">
+        <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/campaigns?id=4f2a91</span></div>
+        <div class="kit-frame__body" style="background:var(--surface-page)">
+          <div class="kit-stack">
 
-          <div class="riser-card">
-            <div class="riser-grid">
-              <div class="riser-grid__header">
-                <div class="riser-grid__heading"><h2 class="riser-grid__title">Audience Members</h2></div>
-                <div class="riser-grid__controls"><div class="riser-search"><input class="riser-input" type="search" placeholder="Search"></div></div>
-              </div>
-              <div class="riser-grid__table">
-                <div class="riser-grid__head-row">
-                  <div class="riser-grid__head-cell" style="width:30%">Name</div>
-                  <div class="riser-grid__head-cell" style="width:35%">Email</div>
-                  <div class="riser-grid__head-cell" style="width:20%">Mobile</div>
-                  <div class="riser-grid__head-cell" style="width:15%">Location</div>
+            <header class="riser-page-header">
+              <div class="riser-page-header__bar">
+                <div class="riser-page-header__heading">
+                  <a class="riser-link riser-small" href="#">All campaigns</a>
+                  <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Belfast · Autumn push</h1><span class="riser-badge riser-badge--done">Completed</span></div>
                 </div>
-                <div class="riser-grid__body">
-                  <div class="riser-grid__row"><div class="riser-grid__cell" style="width:30%" data-label="Name">Aoife Donnelly</div><div class="riser-grid__cell riser-grid__cell--data" style="width:35%" data-label="Email">aoife.d@example.com</div><div class="riser-grid__cell riser-grid__cell--data" style="width:20%" data-label="Mobile">447700900412</div><div class="riser-grid__cell" style="width:15%" data-label="Location">Belfast</div></div>
-                  <div class="riser-grid__row"><div class="riser-grid__cell" style="width:30%" data-label="Name">Ciarán Boyle</div><div class="riser-grid__cell riser-grid__cell--data" style="width:35%" data-label="Email">c.boyle@example.com</div><div class="riser-grid__cell riser-grid__cell--data" style="width:20%" data-label="Mobile">447700900188</div><div class="riser-grid__cell" style="width:15%" data-label="Location">Belfast</div></div>
-                  <div class="riser-grid__row"><div class="riser-grid__cell" style="width:30%" data-label="Name">Thura Win</div><div class="riser-grid__cell riser-grid__cell--data" style="width:35%" data-label="Email">thura.w@example.com</div><div class="riser-grid__cell riser-grid__cell--data" style="width:20%" data-label="Mobile">959770112233</div><div class="riser-grid__cell" style="width:15%" data-label="Location">Yangon</div></div>
+                <div class="riser-page-header__actions">
+                  <button type="button" class="riser-button riser-button--secondary riser-button--lg">Copy</button>
                 </div>
               </div>
-            </div>
+            </header>
+
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Delivery">
+              <header style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2)">
+                <h2 class="riser-card__title">Delivery</h2>
+                <span class="riser-label">100% settled</span>
+              </header>
+              <div class="riser-meter">
+                <div class="riser-meter__track" role="img" aria-label="Delivery breakdown: Delivered 140, Sent 517, Failed 30, Pending 0">
+                  <span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:140"></span>
+                  <span class="riser-meter__fill riser-chart-tone--soft" style="flex-grow:517"></span>
+                  <span class="riser-meter__fill riser-chart-tone--hollow" style="flex-grow:30"></span>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-4)">
+                <div class="riser-stat"><span class="riser-stat__label">Progress</span><span class="riser-stat__value">687/687</span></div>
+                <div class="riser-stat"><span class="riser-stat__label">Sent</span><span class="riser-stat__value">517</span></div>
+                <div class="riser-stat"><span class="riser-stat__label">Delivered</span><span class="riser-stat__value">140</span></div>
+                <div class="riser-stat"><span class="riser-stat__label">Failed</span><span class="riser-stat__value">30</span></div>
+                <div class="riser-stat"><span class="riser-stat__label">Pending</span><span class="riser-stat__value">0</span></div>
+              </div>
+              <div class="riser-notice" role="status"><div class="riser-notice__text">Sent means the provider accepted the message. Delivered is only reported by some providers, so it may stay at zero for a campaign that sent successfully. Credits for failed messages are refunded.</div></div>
+            </section>
+
+            <section style="display:flex;flex-direction:column" aria-label="Campaign details">
+              <button type="button" class="riser-button riser-button--secondary riser-button--lg" style="align-self:flex-end" aria-expanded="false" aria-controls="campaign-details">Show details</button>
+              <div class="riser-expander" id="campaign-details">
+                <div class="riser-expander__panel" aria-hidden="true" inert>
+                  <div class="riser-expander__content">
+                    <div class="riser-card" style="margin-top:var(--space-3)">
+                      <div class="riser-card__header"><h2 class="riser-card__title">Details</h2></div>
+                      <div class="riser-detail__grid">
+                        <div class="riser-detail__field"><span class="riser-detail__label">Channel</span><div class="riser-detail__value"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span></div></div>
+                        <div class="riser-detail__field"><span class="riser-detail__label">Brand</span><div class="riser-detail__value">Limelight</div></div>
+                        <div class="riser-detail__field"><span class="riser-detail__label">Audience</span><div class="riser-detail__value">Limelight regulars</div></div>
+                        <div class="riser-detail__field"><span class="riser-detail__label">Message Template</span><div class="riser-detail__value">Autumn · WhatsApp reminder</div></div>
+                        <div class="riser-detail__field"><span class="riser-detail__label">Required Credits</span><div class="riser-detail__value riser-detail__value--data">687</div></div>
+                        <div class="riser-detail__field"><span class="riser-detail__label">Schedule Date</span><div class="riser-detail__value">21 Nov 2026, 21:00 GMT</div></div>
+                        <div class="riser-detail__field"><span class="riser-detail__label">Owner</span><div class="riser-detail__value">Glasvey Group</div></div>
+                        <div class="riser-detail__field"><span class="riser-detail__label">Creation Time</span><div class="riser-detail__value">19/11/2026, 14:32:10</div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Delivery logs">
+              <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-4)">
+                <div style="display:flex;flex-direction:column;gap:var(--space-1)"><h2 class="riser-card__title">Delivery Logs</h2><span class="riser-label">687 delivery logs</span></div>
+                <div class="riser-filter"><button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="riser-filter__label">Status</span><span class="riser-filter__value">All</span></button></div>
+              </header>
+              <div class="riser-grid">
+                <div class="riser-grid__table" role="table">
+                  <div class="riser-grid__head-row" role="row">
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:30%">Name</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:30%">Email</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:18%">Status</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:22%">Date Sent</div>
+                  </div>
+                  <div class="riser-grid__body">
+                    <div class="riser-grid__row" role="row"><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Name">Aoife Donnelly</div><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Email">aoife.d@example.com</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Status"><span class="riser-badge riser-badge--done">Delivered</span></div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:22%" data-label="Date Sent">21/11/2026, 21:00:04</div></div>
+                    <div class="riser-grid__row" role="row"><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Name">Ciarán Boyle</div><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Email">c.boyle@example.com</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Status"><span class="riser-badge riser-badge--done">Sent</span></div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:22%" data-label="Date Sent">21/11/2026, 21:00:04</div></div>
+                    <div class="riser-grid__row" role="row"><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Name">Thura Win</div><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Email">thura.w@example.com</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Status"><span class="riser-badge riser-badge--stopped">Failed</span></div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:22%" data-label="Date Sent">21/11/2026, 21:00:05</div></div>
+                    <div class="riser-grid__row" role="row"><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Name">Sean Murphy</div><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Email">sean.m@example.com</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Status"><span class="riser-badge riser-badge--stopped">Bounced</span></div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:22%" data-label="Date Sent">21/11/2026, 21:00:06</div></div>
+                  </div>
+                </div>
+                <nav class="riser-pagination">
+                  <button type="button" class="riser-pagination__page riser-pagination__step" disabled>Prev</button>
+                  <div class="riser-pagination__pages">
+                    <button type="button" class="riser-pagination__page riser-pagination__page--active" aria-current="page">1</button>
+                    <button type="button" class="riser-pagination__page">2</button>
+                    <button type="button" class="riser-pagination__page">3</button>
+                    <button type="button" class="riser-pagination__page">4</button>
+                    <span class="riser-pagination__ellipsis">…</span>
+                    <button type="button" class="riser-pagination__page">69</button>
+                  </div>
+                  <button type="button" class="riser-pagination__page riser-pagination__step">Next</button>
+                </nav>
+              </div>
+            </section>
+
           </div>
-
-          <div class="riser-card">
-            <div class="riser-grid">
-              <div class="riser-grid__header">
-                <div class="riser-grid__heading"><h2 class="riser-grid__title">Delivery Logs</h2></div>
-                <div class="riser-grid__controls"><div class="riser-search"><input class="riser-input" type="search" placeholder="Search"></div></div>
-              </div>
-              <div class="riser-grid__table">
-                <div class="riser-grid__head-row">
-                  <div class="riser-grid__head-cell" style="width:30%">Name</div>
-                  <div class="riser-grid__head-cell" style="width:30%">Email</div>
-                  <div class="riser-grid__head-cell" style="width:20%">Status</div>
-                  <div class="riser-grid__head-cell" style="width:20%">Date sent</div>
-                </div>
-                <div class="riser-grid__body">
-                  <div class="riser-grid__row"><div class="riser-grid__cell" style="width:30%" data-label="Name">Aoife Donnelly</div><div class="riser-grid__cell riser-grid__cell--data" style="width:30%" data-label="Email">aoife.d@example.com</div><div class="riser-grid__cell" style="width:20%" data-label="Status"><span class="riser-badge riser-badge--live">Opened</span></div><div class="riser-grid__cell riser-grid__cell--data" style="width:20%" data-label="Date sent">2026-08-24 21:00</div></div>
-                  <div class="riser-grid__row"><div class="riser-grid__cell" style="width:30%" data-label="Name">Ciarán Boyle</div><div class="riser-grid__cell riser-grid__cell--data" style="width:30%" data-label="Email">c.boyle@example.com</div><div class="riser-grid__cell" style="width:20%" data-label="Status"><span class="riser-badge riser-badge--done">Delivered</span></div><div class="riser-grid__cell riser-grid__cell--data" style="width:20%" data-label="Date sent">2026-08-24 21:00</div></div>
-                  <div class="riser-grid__row"><div class="riser-grid__cell" style="width:30%" data-label="Name">Thura Win</div><div class="riser-grid__cell riser-grid__cell--data" style="width:30%" data-label="Email">thura.w@example.com</div><div class="riser-grid__cell" style="width:20%" data-label="Status"><span class="riser-badge riser-badge--stopped">Bounced</span></div><div class="riser-grid__cell riser-grid__cell--data" style="width:20%" data-label="Date sent">2026-08-24 21:01</div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </div>
@@ -285,46 +506,120 @@
       <div class="riser-section-label" style="margin:0"><span class="riser-section-label__index">04 —</span><span>Audiences</span></div>
       <span class="kit-screen__route">/organizer/[slug]/audiences/page.tsx</span>
     </div>
-    <p class="kit-screen__note">Same composition, Promo's fields exactly: Audience Type, Name, Parent Audience, External Audience Reference URL, Description. Parent Audience is disabled unless the type is Derived — that predicate is Promo's, and it now lives in the screen rather than inside DetailForm. Type is disabled in edit mode. The grid is Type / Name / Actions.</p>
+    <p class="kit-screen__note">The list now says how big each audience is and when it last changed, which is what an audience is chosen by: Name, Type, Members, Updated and the row actions, with Upload only on a User Provided audience. An audience's page carries its member count under the title and Upload Members as the ink commit, then the details, then the members. It was the newest audience propped open above a Type / Name / Actions grid. Creating one is the DetailForm with Promo's five fields, alone on the page at <span class="riser-data">?new=true</span>.</p>
 
-    <div class="kit-frame">
-      <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/audiences?new=true</span></div>
-      <div class="kit-frame__body">
-        <div class="kit-stack">
-          <div class="riser-card">
-            <h2 class="riser-card__title" style="margin-bottom:var(--space-5)">Create audience</h2>
-            <div class="riser-detail__grid">
-              <div class="riser-field"><label class="riser-field__label">Audience type<span class="riser-field__required">*</span></label><select class="riser-select"><option>Select audience type</option><option selected>User provided</option><option>Derived</option></select></div>
-              <div class="riser-field"><label class="riser-field__label">Name<span class="riser-field__required">*</span></label><input class="riser-input" placeholder="Enter audience name"></div>
-              <div class="riser-field"><label class="riser-field__label">Parent audience</label><select class="riser-select" disabled><option>Select parent audience</option></select><span class="riser-field__hint">Available when the type is Derived</span></div>
-              <div class="riser-field"><label class="riser-field__label">External audience reference URL</label><input class="riser-input" placeholder="Enter external audience reference URL"></div>
-              <div class="riser-field riser-field--full"><label class="riser-field__label">Description</label><input class="riser-input" placeholder="Enter description"></div>
-            </div>
-            <div class="riser-card__footer">
-              <button class="riser-button riser-button--secondary riser-button--md">Cancel</button>
-              <button class="riser-button riser-button--primary riser-button--md">Create</button>
-            </div>
+    <div class="kit-stack">
+      <div class="kit-frame">
+        <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/audiences</span></div>
+        <div class="kit-frame__body" style="background:var(--surface-page)">
+          <div class="kit-stack">
+
+            <header class="riser-page-header">
+              <div class="riser-page-header__bar">
+                <div class="riser-page-header__heading">
+                  <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Audiences</h1></div>
+                  <span class="riser-label">7 audiences</span>
+                </div>
+                <div class="riser-page-header__actions">
+                  <button type="button" class="riser-button riser-button--ink riser-button--lg"><svg class="riser-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New Audience</button>
+                </div>
+              </div>
+            </header>
+
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Audiences">
+              <div style="display:grid;grid-template-columns:var(--grid-columns-4);gap:var(--space-3)">
+                <div class="riser-filter riser-filter--block"><button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="riser-filter__label">Type</span><span class="riser-filter__value">All</span></button></div>
+                <div class="riser-search"><input class="riser-input" type="search" placeholder="Search" aria-label="Search audiences"></div>
+              </div>
+              <div class="riser-grid">
+                <div class="riser-grid__table" role="table">
+                  <div class="riser-grid__head-row" role="row">
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:34%">Name</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:16%">Type</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:12%">Members</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:16%">Updated</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:22%">Actions</div>
+                  </div>
+                  <div class="riser-grid__body">
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:34%" data-label="Name">Limelight regulars</div><div class="riser-grid__cell" role="cell" style="width:16%" data-label="Type">User Provided</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:12%" data-label="Members">4,812</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:16%" data-label="Updated">18 Nov 2026</div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">Upload</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:34%" data-label="Name">Lapsed 90 days — from Limelight regulars</div><div class="riser-grid__cell" role="cell" style="width:16%" data-label="Type">Derived</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:12%" data-label="Members">1,936</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:16%" data-label="Updated">12 Nov 2026</div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:34%" data-label="Name">Yangon warehouse list</div><div class="riser-grid__cell" role="cell" style="width:16%" data-label="Type">User Provided</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:12%" data-label="Members">2,210</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:16%" data-label="Updated">3 Nov 2026</div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">Upload</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:34%" data-label="Name">Bangkok launch list</div><div class="riser-grid__cell" role="cell" style="width:16%" data-label="Type">User Provided</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:12%" data-label="Members">980</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:16%" data-label="Updated">28 Oct 2026</div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Actions"><span style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm">Upload</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">View</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
           </div>
+        </div>
+      </div>
 
-          <div class="riser-card">
-            <div class="riser-grid">
-              <div class="riser-grid__header">
-                <div class="riser-grid__heading"><h2 class="riser-grid__title">Audiences</h2><span class="riser-grid__count">7</span></div>
-                <div class="riser-grid__controls"><div class="riser-search"><input class="riser-input" type="search" placeholder="Search"></div></div>
+      <div class="kit-frame">
+        <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/audiences?id=8c11</span></div>
+        <div class="kit-frame__body" style="background:var(--surface-page)">
+          <div class="kit-stack">
+
+            <header class="riser-page-header">
+              <div class="riser-page-header__bar">
+                <div class="riser-page-header__heading">
+                  <a class="riser-link riser-small" href="#">All audiences</a>
+                  <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Limelight regulars</h1></div>
+                  <span class="riser-label">4,812 members</span>
+                </div>
+                <div class="riser-page-header__actions">
+                  <button type="button" class="riser-button riser-button--danger riser-button--lg">Delete</button>
+                  <button type="button" class="riser-button riser-button--secondary riser-button--lg">Copy</button>
+                  <button type="button" class="riser-button riser-button--secondary riser-button--lg">Edit</button>
+                  <button type="button" class="riser-button riser-button--ink riser-button--lg">Upload Members</button>
+                </div>
               </div>
-              <div class="riser-grid__table">
-                <div class="riser-grid__head-row">
-                  <div class="riser-grid__head-cell" style="width:30%">Type</div>
-                  <div class="riser-grid__head-cell" style="width:50%">Name</div>
-                  <div class="riser-grid__head-cell" style="width:20%">Actions</div>
-                </div>
-                <div class="riser-grid__body">
-                  <div class="riser-grid__row riser-grid__row--clickable"><div class="riser-grid__cell" style="width:30%" data-label="Type">User provided</div><div class="riser-grid__cell" style="width:50%" data-label="Name">Limelight regulars</div><div class="riser-grid__cell" style="width:20%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button><button class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
-                  <div class="riser-grid__row riser-grid__row--clickable"><div class="riser-grid__cell" style="width:30%" data-label="Type">Derived</div><div class="riser-grid__cell" style="width:50%" data-label="Name">Lapsed 90 days — from Limelight regulars</div><div class="riser-grid__cell" style="width:20%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button><button class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
-                  <div class="riser-grid__row riser-grid__row--clickable"><div class="riser-grid__cell" style="width:30%" data-label="Type">User provided</div><div class="riser-grid__cell" style="width:50%" data-label="Name">Yangon warehouse list</div><div class="riser-grid__cell" style="width:20%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button><button class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
-                </div>
+            </header>
+
+            <div class="riser-card">
+              <div class="riser-card__header"><h2 class="riser-card__title">Details</h2></div>
+              <div class="riser-detail__grid">
+                <div class="riser-detail__field"><span class="riser-detail__label">Audience Type</span><div class="riser-detail__value">User Provided</div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">Members</span><div class="riser-detail__value riser-detail__value--data">4,812</div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">Last Updated</span><div class="riser-detail__value">18 Nov 2026</div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">Description</span><div class="riser-detail__value">Opted-in attendees, 2024 onward</div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">External Audience Reference URL</span><div class="riser-detail__value"><span class="riser-detail__value--empty">—</span></div></div>
               </div>
             </div>
+
+            <section class="riser-card" aria-label="Audience members">
+              <div class="riser-grid">
+                <div class="riser-grid__header">
+                  <div class="riser-grid__heading"><h2 class="riser-grid__title">Audience Members</h2><span class="riser-grid__count">4812 members</span></div>
+                  <div class="riser-grid__controls"><div class="riser-search"><input class="riser-input" type="search" placeholder="Search" aria-label="Search Audience Members"></div></div>
+                </div>
+                <div class="riser-grid__table" role="table">
+                  <div class="riser-grid__head-row" role="row">
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:30%">Name</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:30%">Email</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:20%">Mobile</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:20%">Location</div>
+                  </div>
+                  <div class="riser-grid__body">
+                    <div class="riser-grid__row" role="row"><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Name">Aoife Donnelly</div><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Email">aoife.d@example.com</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Mobile">447700900412</div><div class="riser-grid__cell" role="cell" style="width:20%" data-label="Location">Belfast, United Kingdom</div></div>
+                    <div class="riser-grid__row" role="row"><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Name">Ciarán Boyle</div><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Email">c.boyle@example.com</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Mobile">447700900188</div><div class="riser-grid__cell" role="cell" style="width:20%" data-label="Location">Belfast, United Kingdom</div></div>
+                    <div class="riser-grid__row" role="row"><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Name">Thura Win</div><div class="riser-grid__cell" role="cell" style="width:30%" data-label="Email">thura.w@example.com</div><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Mobile">959770112233</div><div class="riser-grid__cell" role="cell" style="width:20%" data-label="Location">Yangon, Myanmar</div></div>
+                  </div>
+                </div>
+                <nav class="riser-pagination">
+                  <button type="button" class="riser-pagination__page riser-pagination__step" disabled>Prev</button>
+                  <div class="riser-pagination__pages">
+                    <button type="button" class="riser-pagination__page riser-pagination__page--active" aria-current="page">1</button>
+                    <button type="button" class="riser-pagination__page">2</button>
+                    <button type="button" class="riser-pagination__page">3</button>
+                    <button type="button" class="riser-pagination__page">4</button>
+                    <span class="riser-pagination__ellipsis">…</span>
+                    <button type="button" class="riser-pagination__page">482</button>
+                  </div>
+                  <button type="button" class="riser-pagination__page riser-pagination__step">Next</button>
+                </nav>
+              </div>
+            </section>
+
           </div>
         </div>
       </div>
@@ -425,52 +720,93 @@
       <div class="riser-section-label" style="margin:0"><span class="riser-section-label__index">06 —</span><span>Message templates</span></div>
       <span class="kit-screen__route">/organizer/[slug]/messageTemplates/page.tsx</span>
     </div>
-    <p class="kit-screen__note">Promo's six fields: Campaign Channel, Template Name, Message Subject, Message Body, Tracking Code, Tracking URL. Grid is Channel / Name / Actions. Message body is the one full-width field — it is the only one with a length worth the room.</p>
+    <p class="kit-screen__note">The list shows what a template says as well as what it is called: Name, Channel, Message, and Use, Duplicate and Edit on every row. Use opens a new campaign with the template already chosen. The Channel filter lists Facebook and Instagram after the live channels, marked Coming soon; they are there to be seen and cannot be chosen, and the frame is drawn with that menu open. A template's page is its header, with Use in Campaign as the ink commit, over its details. The old screen propped the newest template open above a Channel / Name / Actions grid, with Add message template in orange between them.</p>
 
-    <div class="kit-frame">
-      <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/messageTemplates?id=b71c</span></div>
-      <div class="kit-frame__body">
-        <div class="kit-stack">
-          <div class="riser-card">
-            <div class="riser-card__header">
-              <h2 class="riser-card__title">Autumn · doors 9pm</h2>
-              <div class="riser-card__actions">
-                <button class="riser-button riser-button--secondary riser-button--sm">Copy</button>
-                <button class="riser-button riser-button--secondary riser-button--sm">Edit</button>
-                <button class="riser-button riser-button--danger riser-button--sm">Delete</button>
+    <div class="kit-stack">
+      <div class="kit-frame">
+        <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/messageTemplates</span></div>
+        <div class="kit-frame__body" style="background:var(--surface-page)">
+          <div class="kit-stack">
+
+            <header class="riser-page-header">
+              <div class="riser-page-header__bar">
+                <div class="riser-page-header__heading">
+                  <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Message Templates</h1></div>
+                  <span class="riser-label">5 templates</span>
+                </div>
+                <div class="riser-page-header__actions">
+                  <button type="button" class="riser-button riser-button--ink riser-button--lg"><svg class="riser-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New Template</button>
+                </div>
               </div>
-            </div>
-            <div class="riser-detail__grid">
-              <div class="riser-detail__field"><span class="riser-detail__label">Campaign channel</span><div class="riser-detail__value">SMS</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Template name</span><div class="riser-detail__value">Autumn · doors 9pm</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Message subject</span><div class="riser-detail__value riser-detail__value--empty">—</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Tracking code</span><div class="riser-detail__value riser-detail__value--data">AUT26-LMNL</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Tracking URL</span><div class="riser-detail__value riser-detail__value--data">riser.events/lmnl</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Message body</span><div class="riser-detail__value">Doors 9pm Friday at the Limelight. Last 40 tickets — riser.events/lmnl</div></div>
-            </div>
+            </header>
+
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Message templates">
+              <div style="display:grid;grid-template-columns:var(--grid-columns-4);gap:var(--space-3)">
+                <div class="riser-filter riser-filter--block">
+                  <button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="true"><span class="riser-filter__label">Channel</span><span class="riser-filter__value">All</span></button>
+                  <div class="riser-filter__menu riser-filter__menu--left" role="listbox">
+                    <button type="button" role="option" aria-selected="true" class="riser-filter__item riser-filter__item--active">All</button>
+                    <button type="button" role="option" aria-selected="false" class="riser-filter__item">SMS</button>
+                    <button type="button" role="option" aria-selected="false" class="riser-filter__item">WhatsApp</button>
+                    <div role="option" aria-selected="false" aria-disabled="true" class="riser-filter__item riser-filter__item--disabled"><span>Facebook</span><span class="riser-filter__note">Coming soon</span></div>
+                    <div role="option" aria-selected="false" aria-disabled="true" class="riser-filter__item riser-filter__item--disabled"><span>Instagram</span><span class="riser-filter__note">Coming soon</span></div>
+                  </div>
+                </div>
+                <div class="riser-search"><input class="riser-input" type="search" placeholder="Search" aria-label="Search message templates"></div>
+              </div>
+              <div class="riser-grid">
+                <div class="riser-grid__table" role="table">
+                  <div class="riser-grid__head-row" role="row">
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:26%">Name</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:13%">Channel</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:37%">Message</div>
+                    <div class="riser-grid__head-cell" role="columnheader" style="width:24%">Actions</div>
+                  </div>
+                  <div class="riser-grid__body">
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:26%" data-label="Name">Autumn · doors 9pm</div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div><div class="riser-grid__cell" role="cell" style="width:37%" data-label="Message"><span title="Doors 9pm Friday at the Limelight. Last 40 tickets — riser.events/lmnl" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Doors 9pm Friday at the Limelight. Last 40 tickets — riser.events/lmnl</span></div><div class="riser-grid__cell" role="cell" style="width:24%" data-label="Actions"><span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm" aria-label="Use Autumn · doors 9pm in a campaign">Use</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Duplicate</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:26%" data-label="Name">Warehouse series · lineup drop</div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span></div><div class="riser-grid__cell" role="cell" style="width:37%" data-label="Message"><span title="The lineup for Warehouse Series 04 is out. Tickets from £12 — riser.events/ws04" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">The lineup for Warehouse Series 04 is out. Tickets from £12 — riser.events/ws04</span></div><div class="riser-grid__cell" role="cell" style="width:24%" data-label="Actions"><span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm" aria-label="Use Warehouse series · lineup drop in a campaign">Use</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Duplicate</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:26%" data-label="Name">Re-engage · we miss you</div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div><div class="riser-grid__cell" role="cell" style="width:37%" data-label="Message"><span title="It has been a while. Your next night at the Limelight is on us before 9pm — riser.events/back" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">It has been a while. Your next night at the Limelight is on us before 9pm — riser.events/back</span></div><div class="riser-grid__cell" role="cell" style="width:24%" data-label="Actions"><span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm" aria-label="Use Re-engage · we miss you in a campaign">Use</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Duplicate</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                    <div class="riser-grid__row riser-grid__row--clickable" role="row"><div class="riser-grid__cell" role="cell" style="width:26%" data-label="Name">Bangkok · first look</div><div class="riser-grid__cell" role="cell" style="width:13%" data-label="Channel"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span></div><div class="riser-grid__cell" role="cell" style="width:37%" data-label="Message"><span title="First look at the Bangkok rooftop launch. Early bird closes Sunday — riser.events/bkk" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">First look at the Bangkok rooftop launch. Early bird closes Sunday — riser.events/bkk</span></div><div class="riser-grid__cell" role="cell" style="width:24%" data-label="Actions"><span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-3)"><button type="button" class="riser-button riser-button--ghost riser-button--sm" aria-label="Use Bangkok · first look in a campaign">Use</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Duplicate</button><button type="button" class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
           </div>
+        </div>
+      </div>
 
-          <div class="riser-row" style="justify-content:flex-end"><button class="riser-button riser-button--primary riser-button--md">Add message template</button></div>
+      <div class="kit-frame">
+        <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/messageTemplates?id=b71c</span></div>
+        <div class="kit-frame__body" style="background:var(--surface-page)">
+          <div class="kit-stack">
 
-          <div class="riser-card">
-            <div class="riser-grid">
-              <div class="riser-grid__header">
-                <div class="riser-grid__heading"><h2 class="riser-grid__title">Message Templates</h2><span class="riser-grid__count">5</span></div>
-                <div class="riser-grid__controls"><div class="riser-search"><input class="riser-input" type="search" placeholder="Search"></div></div>
+            <header class="riser-page-header">
+              <div class="riser-page-header__bar">
+                <div class="riser-page-header__heading">
+                  <a class="riser-link riser-small" href="#">All templates</a>
+                  <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Autumn · doors 9pm</h1></div>
+                </div>
+                <div class="riser-page-header__actions">
+                  <button type="button" class="riser-button riser-button--danger riser-button--lg">Delete</button>
+                  <button type="button" class="riser-button riser-button--secondary riser-button--lg">Duplicate</button>
+                  <button type="button" class="riser-button riser-button--secondary riser-button--lg">Edit</button>
+                  <button type="button" class="riser-button riser-button--ink riser-button--lg">Use in Campaign</button>
+                </div>
               </div>
-              <div class="riser-grid__table">
-                <div class="riser-grid__head-row">
-                  <div class="riser-grid__head-cell" style="width:25%">Channel</div>
-                  <div class="riser-grid__head-cell" style="width:55%">Name</div>
-                  <div class="riser-grid__head-cell" style="width:20%">Actions</div>
-                </div>
-                <div class="riser-grid__body">
-                  <div class="riser-grid__row riser-grid__row--clickable riser-grid__row--active"><div class="riser-grid__cell" style="width:25%" data-label="Channel">SMS</div><div class="riser-grid__cell" style="width:55%" data-label="Name">Autumn · doors 9pm</div><div class="riser-grid__cell" style="width:20%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button><button class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
-                  <div class="riser-grid__row riser-grid__row--clickable"><div class="riser-grid__cell" style="width:25%" data-label="Channel">WhatsApp</div><div class="riser-grid__cell" style="width:55%" data-label="Name">Warehouse series · lineup drop</div><div class="riser-grid__cell" style="width:20%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button><button class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
-                  <div class="riser-grid__row riser-grid__row--clickable"><div class="riser-grid__cell" style="width:25%" data-label="Channel">SMS</div><div class="riser-grid__cell" style="width:55%" data-label="Name">Re-engage · we miss you</div><div class="riser-grid__cell" style="width:20%" data-label="Actions"><span class="riser-grid__cell-actions"><button class="riser-button riser-button--ghost riser-button--sm">View</button><button class="riser-button riser-button--ghost riser-button--sm">Edit</button></span></div></div>
-                </div>
+            </header>
+
+            <div class="riser-card">
+              <div class="riser-card__header"><h2 class="riser-card__title">Details</h2></div>
+              <div class="riser-detail__grid">
+                <div class="riser-detail__field"><span class="riser-detail__label">Campaign Channel</span><div class="riser-detail__value"><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span></div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">Message Subject</span><div class="riser-detail__value"><span class="riser-detail__value--empty">—</span></div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">Message Body</span><div class="riser-detail__value">Doors 9pm Friday at the Limelight. Last 40 tickets — riser.events/lmnl</div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">Tracking Code</span><div class="riser-detail__value riser-detail__value--data">AUT26-LMNL</div></div>
+                <div class="riser-detail__field"><span class="riser-detail__label">Tracking URL</span><div class="riser-detail__value riser-detail__value--data">riser.events/lmnl</div></div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -483,66 +819,114 @@
       <div class="riser-section-label" style="margin:0"><span class="riser-section-label__index">07 —</span><span>Credits</span></div>
       <span class="kit-screen__route">/organizer/[slug]/credit/page.tsx</span>
     </div>
-    <p class="kit-screen__note">Three stacked cards, as Promo has them: the Buy Credits form with its live GBP / USD / MMK conversion, the Credit Information card, and the Credit Transactions grid. The team-member advisory is the same Notice used above the campaigns grid. Transaction types are Promo's seven: None, Purchased, Spend, Refund, Cancelled, Complimentary, Expired.</p>
+    <p class="kit-screen__note">Three stacked cards become one page: four figures for what there is and how fast it goes, Buy Credits beside the same Spend by channel panel the dashboard draws, then the transactions. The Credit Information card is gone; the wallet's name is the balance's note. The note field waits behind Add a note, so the amount and the button stay together, and the full-width Buy Credits is the screen's one orange. Amounts are signed, so a spend reads −40 credits in secondary text and a purchase +600, and the types are the backend's words, Spent and Refunded, where the screen said Spend and Refund. A team member sees one line of small text under the header saying whose account they are acting for; it is no longer a Notice.</p>
 
     <div class="kit-frame">
       <div class="kit-frame__chrome"><span class="kit-frame__url">promo.riser.events/organizer/glasvey/credit</span></div>
-      <div class="kit-frame__body">
+      <div class="kit-frame__body" style="background:var(--surface-page)">
         <div class="kit-stack">
 
-          <div class="riser-card">
-            <div class="riser-card__header"><h2 class="riser-card__title">Buy credits</h2></div>
-            <div class="riser-notice riser-notice--attention" style="margin-bottom:var(--space-5)">
-              <div class="riser-notice__text">Operating as a <strong>Glasvey Group</strong> team member — organiser</div>
-            </div>
-            <div class="riser-detail__grid">
-              <div class="riser-field"><label class="riser-field__label">Amount (credits)<span class="riser-field__required">*</span></label><input class="riser-input riser-input--data" value="5000" inputmode="numeric"></div>
-              <div class="riser-field"><label class="riser-field__label">Notes</label><input class="riser-input" placeholder="Add notes about this transaction"></div>
-            </div>
-            <div class="riser-card__footer" style="justify-content:space-between;align-items:flex-end">
-              <div style="display:flex;gap:var(--space-6)">
-                <div><span class="riser-label">Cost GBP</span><div class="riser-data" style="font-size:var(--text-h3)">£50.00</div></div>
-                <div><span class="riser-label">Cost USD</span><div class="riser-data" style="font-size:var(--text-h3)">$63.00</div></div>
-                <div><span class="riser-label">Cost MMK</span><div class="riser-data" style="font-size:var(--text-h3)">210,000</div></div>
+          <header class="riser-page-header">
+            <div class="riser-page-header__bar">
+              <div class="riser-page-header__heading">
+                <div class="riser-page-header__title-row"><h1 class="riser-h1 riser-page-header__title">Credits</h1></div>
               </div>
-              <button class="riser-button riser-button--primary riser-button--md">Buy credits</button>
             </div>
+          </header>
+
+          <section class="riser-grid-4" aria-label="Balance">
+            <div class="riser-stat"><span class="riser-stat__label">Balance</span><span class="riser-stat__value">12,480</span><span class="riser-stat__note">Wallet: Glasvey Group — main</span></div>
+            <div class="riser-stat"><span class="riser-stat__label">Spent</span><span class="riser-stat__value">4,860</span><span class="riser-stat__note">Last 30 days, less refunds</span></div>
+            <div class="riser-stat"><span class="riser-stat__label">A day</span><span class="riser-stat__value">162</span><span class="riser-stat__note">Average over 30 days</span></div>
+            <div class="riser-stat"><span class="riser-stat__label">Runway</span><span class="riser-stat__value">77</span><span class="riser-stat__note">Days at the current rate</span></div>
+          </section>
+
+          <div class="riser-grid-2">
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Buy credits">
+              <h2 class="riser-card__title">Buy Credits</h2>
+              <form style="display:flex;flex-direction:column;gap:var(--space-4)">
+                <div class="riser-field">
+                  <label class="riser-field__label" for="k-amount">Amount (Credits)<span class="riser-field__required" aria-hidden="true">*</span><span class="riser-visually-hidden"> (required)</span></label>
+                  <input class="riser-input riser-input--data" type="number" id="k-amount" value="5000" placeholder="Enter amount" inputmode="numeric" min="1" step="1" required>
+                </div>
+                <dl style="display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin:0">
+                  <div style="display:flex;flex-direction:column;gap:var(--space-1)"><dt class="riser-label">Cost GBP</dt><dd class="riser-data" style="margin:0">£50</dd></div>
+                  <div style="display:flex;flex-direction:column;gap:var(--space-1)"><dt class="riser-label">Cost USD</dt><dd class="riser-data" style="margin:0">$63</dd></div>
+                  <div style="display:flex;flex-direction:column;gap:var(--space-1)"><dt class="riser-label">Cost MMK</dt><dd class="riser-data" style="margin:0">210,000</dd></div>
+                </dl>
+                <div style="display:flex;flex-direction:column">
+                  <button type="button" class="riser-button riser-button--ghost riser-button--lg" style="align-self:flex-start" aria-expanded="false" aria-controls="credit-purchase-notes">Add a note</button>
+                  <div class="riser-expander" id="credit-purchase-notes">
+                    <div class="riser-expander__panel" aria-hidden="true" inert>
+                      <div class="riser-expander__content"><div class="riser-field"><label class="riser-field__label" for="k-notes">Notes (Optional)</label><textarea class="riser-textarea" id="k-notes" rows="3" placeholder="Add notes about this transaction"></textarea></div></div>
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="riser-button riser-button--primary riser-button--lg riser-button--block">Buy Credits</button>
+              </form>
+              <p class="riser-small">Credits are used to create and run campaigns. You can purchase credits at any time, and they will be added to your account balance. Credits never expire and can be used for all campaign types.</p>
+            </section>
+            <section class="riser-card" style="display:flex;flex-direction:column;gap:var(--space-5)" aria-label="Spend by channel">
+              <header style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2)">
+                <h2 class="riser-card__title">Spend by channel</h2>
+                <span class="riser-label">Last 30 days</span>
+              </header>
+              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3)">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>SMS</span><span class="riser-data">3,420 credits</span></div>
+                  <div class="riser-meter riser-meter--sm" role="meter" aria-label="SMS share of credits spent" aria-valuemin="0" aria-valuemax="4860" aria-valuenow="3420" aria-valuetext="3,420 of 4,860"><div class="riser-meter__track"><span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:3420"></span><span class="riser-meter__rest" style="flex-grow:1440"></span></div></div>
+                  <span class="riser-small">2,046 messages · 3 campaigns</span>
+                </li>
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3);border-top:var(--hairline) solid var(--border-hairline)">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-whatsapp"/></svg>WhatsApp</span><span class="riser-data">1,440 credits</span></div>
+                  <div class="riser-meter riser-meter--sm" role="meter" aria-label="WhatsApp share of credits spent" aria-valuemin="0" aria-valuemax="4860" aria-valuenow="1440" aria-valuetext="1,440 of 4,860"><div class="riser-meter__track"><span class="riser-meter__fill riser-chart-tone--solid" style="flex-grow:1440"></span><span class="riser-meter__rest" style="flex-grow:3420"></span></div></div>
+                  <span class="riser-small">1,322 messages · 2 campaigns</span>
+                </li>
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3);border-top:var(--hairline) solid var(--border-hairline);color:var(--text-secondary)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-facebook"/></svg>Facebook</span><span class="riser-badge riser-badge--neutral">Coming soon</span></div>
+                  <div class="riser-meter riser-meter--sm riser-meter--placeholder" role="img" aria-label="Facebook spend: nothing to report yet"><div class="riser-meter__track"></div></div>
+                </li>
+                <li style="display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-3);border-top:var(--hairline) solid var(--border-hairline);color:var(--text-secondary)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)"><span style="display:inline-flex;align-items:center;gap:var(--space-2);font-weight:var(--weight-medium)"><svg class="riser-brand-mark riser-brand-mark--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-instagram"/></svg>Instagram</span><span class="riser-badge riser-badge--neutral">Coming soon</span></div>
+                  <div class="riser-meter riser-meter--sm riser-meter--placeholder" role="img" aria-label="Instagram spend: nothing to report yet"><div class="riser-meter__track"></div></div>
+                </li>
+              </ul>
+            </section>
           </div>
 
-          <div class="riser-card">
-            <div class="riser-card__header"><h2 class="riser-card__title">Credit information</h2></div>
-            <div class="riser-detail__grid">
-              <div class="riser-detail__field"><span class="riser-detail__label">Wallet name</span><div class="riser-detail__value">Glasvey Group — main</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Current balance</span><div class="riser-detail__value riser-detail__value--data">12,480 credits</div></div>
-              <div class="riser-detail__field"><span class="riser-detail__label">Last transaction</span><div class="riser-detail__value riser-detail__value--data">2026-08-19 14:32</div></div>
-            </div>
-            <div class="riser-card__footer" style="justify-content:flex-start">
-              <p class="riser-small" style="margin:0;max-width:64ch">Credits are used to create and run campaigns. You can purchase credits at any time, and they will be added to your account balance. Credits never expire and can be used for all campaign types.</p>
-            </div>
-          </div>
-
-          <div class="riser-card">
+          <section class="riser-card" aria-label="Credit transactions">
             <div class="riser-grid">
               <div class="riser-grid__header">
-                <div class="riser-grid__heading"><h2 class="riser-grid__title">Credit Transactions</h2><span class="riser-grid__count">18</span></div>
-                <div class="riser-grid__controls"><div class="riser-search"><input class="riser-input" type="search" placeholder="Search"></div></div>
+                <div class="riser-grid__heading"><h2 class="riser-grid__title">Credit Transactions</h2><span class="riser-grid__count">18 transactions</span></div>
+                <div class="riser-grid__controls"><div class="riser-filter"><button class="riser-filter__trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="riser-filter__label">Type</span><span class="riser-filter__value">All</span></button></div><div class="riser-search"><input class="riser-input" type="search" placeholder="Search" aria-label="Search Credit Transactions"></div></div>
               </div>
-              <div class="riser-grid__table">
-                <div class="riser-grid__head-row">
-                  <div class="riser-grid__head-cell" style="width:25%">Date</div>
-                  <div class="riser-grid__head-cell" style="width:25%">Type</div>
-                  <div class="riser-grid__head-cell" style="width:25%">Amount</div>
-                  <div class="riser-grid__head-cell" style="width:25%">Notes</div>
+              <div class="riser-grid__table" role="table">
+                <div class="riser-grid__head-row" role="row">
+                  <div class="riser-grid__head-cell" role="columnheader" style="width:20%">Date</div>
+                  <div class="riser-grid__head-cell" role="columnheader" style="width:18%">Type</div>
+                  <div class="riser-grid__head-cell" role="columnheader" style="width:22%">Campaign</div>
+                  <div class="riser-grid__head-cell" role="columnheader" style="width:18%">Amount</div>
+                  <div class="riser-grid__head-cell" role="columnheader" style="width:22%">Notes</div>
                 </div>
                 <div class="riser-grid__body">
-                  <div class="riser-grid__row"><div class="riser-grid__cell riser-grid__cell--data" style="width:25%" data-label="Date">2026-08-19 14:32</div><div class="riser-grid__cell" style="width:25%" data-label="Type">Purchased</div><div class="riser-grid__cell riser-grid__cell--data" style="width:25%" data-label="Amount">+10,000 credits</div><div class="riser-grid__cell" style="width:25%" data-label="Notes">Autumn top-up</div></div>
-                  <div class="riser-grid__row"><div class="riser-grid__cell riser-grid__cell--data" style="width:25%" data-label="Date">2026-08-12 20:04</div><div class="riser-grid__cell" style="width:25%" data-label="Type">Spend</div><div class="riser-grid__cell riser-grid__cell--data" style="width:25%;color:var(--text-secondary)" data-label="Amount">−4,690 credits</div><div class="riser-grid__cell" style="width:25%" data-label="Notes">Re-engage · 90-day lapsed</div></div>
-                  <div class="riser-grid__row"><div class="riser-grid__cell riser-grid__cell--data" style="width:25%" data-label="Date">2026-08-02 09:15</div><div class="riser-grid__cell" style="width:25%" data-label="Type">Complimentary</div><div class="riser-grid__cell riser-grid__cell--data" style="width:25%" data-label="Amount">+2,000 credits</div><div class="riser-grid__cell" style="width:25%" data-label="Notes">Beta allowance</div></div>
-                  <div class="riser-grid__row"><div class="riser-grid__cell riser-grid__cell--data" style="width:25%" data-label="Date">2026-07-29 12:10</div><div class="riser-grid__cell" style="width:25%" data-label="Type">Refund</div><div class="riser-grid__cell riser-grid__cell--data" style="width:25%" data-label="Amount">+1,200 credits</div><div class="riser-grid__cell" style="width:25%" data-label="Notes">Cancelled — Limelight test send</div></div>
+                  <div class="riser-grid__row" role="row"><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Date">Nov 27, 2026, 01:30 PM</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Type"><span style="display:flex;flex-direction:column"><span style="font-weight:var(--weight-medium);color:var(--text-primary)">Spent</span></span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Campaign"><span title="Yangon · Warehouse series" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Yangon · Warehouse series</span></div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Amount"><span class="riser-data" style="color:var(--text-secondary)">−315 credits</span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Notes"><span title="No notes" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No notes</span></div></div>
+                  <div class="riser-grid__row" role="row"><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Date">Nov 24, 2026, 10:05 AM</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Type"><span style="display:flex;flex-direction:column"><span style="font-weight:var(--weight-medium);color:var(--text-primary)">Purchased</span></span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Campaign"><span title="" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</span></div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Amount"><span class="riser-data">+600 credits</span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Notes"><span title="Winter top-up" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Winter top-up</span></div></div>
+                  <div class="riser-grid__row" role="row"><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Date">Nov 21, 2026, 09:14 PM</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Type"><span style="display:flex;flex-direction:column"><span style="font-weight:var(--weight-medium);color:var(--text-primary)">Refunded</span><span class="riser-small">Reverses Nov 21, 2026, 09:00 PM</span></span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Campaign"><span title="Belfast · Autumn push" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Belfast · Autumn push</span></div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Amount"><span class="riser-data">+30 credits</span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Notes"><span title="No notes" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No notes</span></div></div>
+                  <div class="riser-grid__row" role="row"><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Date">Nov 21, 2026, 09:00 PM</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Type"><span style="display:flex;flex-direction:column"><span style="font-weight:var(--weight-medium);color:var(--text-primary)">Spent</span></span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Campaign"><span title="Belfast · Autumn push" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Belfast · Autumn push</span></div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Amount"><span class="riser-data" style="color:var(--text-secondary)">−687 credits</span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Notes"><span title="No notes" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No notes</span></div></div>
+                  <div class="riser-grid__row" role="row"><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Date">Nov 18, 2026, 12:00 PM</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Type"><span style="display:flex;flex-direction:column"><span style="font-weight:var(--weight-medium);color:var(--text-primary)">Spent</span></span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Campaign"><span title="Belfast · Doors reminder" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Belfast · Doors reminder</span></div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Amount"><span class="riser-data" style="color:var(--text-secondary)">−40 credits</span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Notes"><span title="No notes" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No notes</span></div></div>
+                  <div class="riser-grid__row" role="row"><div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:20%" data-label="Date">Nov 2, 2026, 09:15 AM</div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Type"><span style="display:flex;flex-direction:column"><span style="font-weight:var(--weight-medium);color:var(--text-primary)">Complimentary</span></span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Campaign"><span title="" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</span></div><div class="riser-grid__cell" role="cell" style="width:18%" data-label="Amount"><span class="riser-data">+2,000 credits</span></div><div class="riser-grid__cell" role="cell" style="width:22%" data-label="Notes"><span title="Beta allowance" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Beta allowance</span></div></div>
                 </div>
               </div>
+              <nav class="riser-pagination">
+                <button type="button" class="riser-pagination__page riser-pagination__step" disabled>Prev</button>
+                <div class="riser-pagination__pages">
+                  <button type="button" class="riser-pagination__page riser-pagination__page--active" aria-current="page">1</button>
+                  <button type="button" class="riser-pagination__page">2</button>
+                </div>
+                <button type="button" class="riser-pagination__page riser-pagination__step">Next</button>
+              </nav>
             </div>
-          </div>
+          </section>
 
         </div>
       </div>

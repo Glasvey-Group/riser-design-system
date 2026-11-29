@@ -14,6 +14,10 @@ import React, { useEffect, useRef, useState } from 'react';
 export interface FilterItem {
   id: string;
   value: string;
+  /** Listed but not selectable: something that exists and cannot be filtered by yet. */
+  disabled?: boolean;
+  /** Why, in a word or two, beside a disabled item: "Coming soon". */
+  note?: string;
 }
 
 export interface FilterProps {
@@ -96,7 +100,20 @@ export const Filter: React.FC<FilterProps> = ({
               {allLabel}
             </button>
           ) : null}
-          {items.map((item) => (
+          {items.map((item) => item.disabled ? (
+            /* Not a button: it does nothing, so it takes no focus and no hover. It is in
+               the list so the reader sees it exists. */
+            <div
+              key={item.id}
+              role="option"
+              aria-selected={false}
+              aria-disabled="true"
+              className="riser-filter__item riser-filter__item--disabled"
+            >
+              <span>{item.value}</span>
+              {item.note ? <span className="riser-filter__note">{item.note}</span> : null}
+            </div>
+          ) : (
             <button
               key={item.id}
               type="button"

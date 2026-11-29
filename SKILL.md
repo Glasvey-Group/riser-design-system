@@ -178,7 +178,8 @@ Never: slate as body text (3.9:1) · white on orange (2.6:1) · orange as text o
 
 ```tsx
 import {
-  Button, Card, CardHeader, CardFooter, SectionLabel, StatCard, StatusBadge,
+  Button, Card, CardHeader, CardFooter, PageHeader, SectionLabel, StatCard, StatusBadge,
+  Meter, BarChart, Legend,
   Field, Input, Textarea, Select, SearchInput, Checkbox, Dropzone,
   DataGrid, Pagination, Filter, DetailView, DetailForm, Expander,
   Modal, ConfirmModal, LoadingModal, Loader, LoadingScreen, Skeleton,
@@ -199,10 +200,34 @@ backend's words, and a screen that restates them drifts.
 
 ## Screen composition, as the Promo Dashboard does it
 
-DetailView (or DetailForm when creating or editing) → the Add button → any contextual
-grids → the main DataGrid with the selected row marked. Page container is
-`.riser-container` at 1440px with a 48px gutter. Sections are introduced by a
-`SectionLabel` — `01 — CORE`.
+A page starts with a `PageHeader`: its title, what it holds, and the page's own actions,
+the create action among them (`ink`, with a leading Plus). Under it the page shows one
+thing at a time. A list screen is its filters and its `DataGrid`. A record's screen is the
+header (a link back to the list, the title, a `StatusBadge`, the record's actions), then
+what the record did, then what it is: figures and a `Meter` before the `DetailView`, and
+any contextual grid last. Creating or editing is a `DetailForm` in the same place. The
+list is not repeated under an open record, and a create button never sits between two
+panels.
+
+Until v1.32.0 this read DetailView, then the Add button, then the contextual grids, then
+the main DataGrid with the selected row marked: every screen was its list with a record
+propped open above it, so on a phone the list began two screens down and Add sat in the
+middle of the page.
+
+A dashboard is the header, then at most one row of four `StatCard`s, then panels: a
+full-width panel is a block on the page stack, and two that belong together share a row
+from 768px.
+
+## Charts
+
+A chart is ink and slate. A series is told apart by how it is drawn, never by a hue:
+`solid` is the figure that counts, `soft` the lesser or unconfirmed part, `hollow` what
+did not happen, `open` (dashed) what has not been measured yet. No orange, no error red,
+no gradient, no curve, no animation. `Meter` is one bar, for progress or the parts of a
+whole; `BarChart` is columns over time. Figures are read from the `Legend` under the
+chart, which a `BarChart` updates as a column is pointed at, touched or reached with the
+arrow keys. There is no tooltip: nothing opens over the page (rule 12). Do not add a
+chart library; it brings a palette, a radius and a tooltip the system does not have.
 
 ## Icons
 

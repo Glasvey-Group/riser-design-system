@@ -115,6 +115,80 @@ Events put every figure beside a 40px icon in a tinted rounded tile, which the b
 out twice — icons are never boxed in a tinted tile, and never decorative beside a heading.
 The label carries the meaning.
 
+`action` (v1.32.0) is a Button under the figure, for the one thing the figure invites: Buy
+credits under a balance. It sits at the foot of the card, so a row of cards with and
+without one keeps its figures on one line.
+
+## PageHeader — P dashboard (v1.32.0)
+
+```ts
+title: ReactNode
+back?: ReactNode        // a link to where the page came from, above the title
+label?: string          // mono caps above the title: "Overview"
+status?: ReactNode      // a StatusBadge beside the title, on a page about one record
+count?: string          // "8 campaigns", under the title (rule 6)
+actions?: ReactNode     // Buttons, the one that commits last
+children?: ReactNode    // said once under the header: a Notice
+```
+
+Promo's screens had no header. A page began with whichever panel came first, and the
+button that creates a record sat in a row of its own between two panels: on the campaigns
+screen, below a detail card, five figures and a ten-row grid. A page's own action is where
+the page starts.
+
+Bare on the page ground, on the measure: `className="riser-measure riser-page"` when it
+is the first block. Not a Card. Below 500px the actions take the page's width under the
+title and share it.
+
+## Meter / BarChart / Legend — P dashboard (v1.32.0)
+
+```ts
+type ChartTone = 'solid' | 'soft' | 'hollow' | 'open'
+
+// Meter
+label: string                 // the accessible name, never drawn
+value?: number; max?: number  // one solid fill; max defaults to 100
+segments?: {label, value, tone?}[]   // the parts of a whole, side by side
+size?: 'sm' | 'md'            // 4px in a list row, 8px otherwise
+legend?: boolean              // each segment's figure and share under the bar
+placeholder?: boolean         // an empty dashed track: nothing to report yet
+formatValue?: (n) => string
+
+// BarChart
+title: string                 // the accessible name; draw the visible heading yourself
+series: {key, label, tone?}[]
+data: {label, values: Record<key, number>}[]
+periodLabel?: string          // the readout's heading until a column is chosen
+tickEvery?: number            // defaults to five axis labels at most
+formatValue?: (n) => string
+emptyMessage?: string
+
+// Legend
+items: {label, tone?, value?, note?}[]
+stacked?: boolean             // one a line, figures right
+```
+
+Neither codebase had a chart or a chart library, and these are not one. They are the
+system's own hairlines, mono labels and two fills, given a length. Promo showed a
+campaign's deliveries as five bare figures, which gives the numbers and leaves the
+proportion to arithmetic.
+
+The four tones are how a series is told apart, because the identity has one signal colour
+and a chart does not get to spend it: `solid` is an ink fill, `soft` a slate fill,
+`hollow` an ink outline, `open` a dashed outline (dashed marks measurement, rule 4, and
+something still to be measured is that). A failed delivery is `hollow`, not the error red:
+it is a count, not a broken field.
+
+A `BarChart` has no tooltip (rule 12). The legend under the plot is the readout: the
+period's totals, then a column's figures once it is pointed at, touched or reached with
+the arrow keys. A column is far narrower than a 44px control, so the plot is the touch
+target and the nearest column answers. The figures are also a table for assistive
+technology. Its columns are flex items, not SVG, so thirty of them stay crisp on a 375px
+phone at about 8px each.
+
+A `Meter` segment with a value is never thinner than 2px, so one failure in ten thousand
+is still drawn. `placeholder` is not a zero: a zero is a solid track with no fill.
+
 ## Field / Input / Textarea / Select / SearchInput / Checkbox — E `CreateUpdateFormComponents`
 
 ```ts
@@ -141,7 +215,7 @@ error whatever went wrong. The `theme: '1' | '2'` prop on `CUFPhoneNumberInputGr
 ## Filter — E `components/Filter.tsx`
 
 ```ts
-items: {id, value}[]
+items: {id, value, disabled?, note?}[]
 selectedId: string
 onChange: (id: string) => void
 label?: string
@@ -152,14 +226,19 @@ block?: boolean              // fill the width it is given, like Button's block
 
 Promo built the same control inline inside DataGrid. DataGrid now renders this one.
 
+An item with `disabled` (v1.32.0) is listed and cannot be chosen, with `note` beside it in
+the label style: a channel that is "Coming soon". It is not a button, so it takes no focus
+and no hover; it is there so the reader sees it exists.
+
 ## DataGrid — E `components/ui/DataGrid/DataGrid.tsx` (canonical)
 
 ```ts
 title: string                // '' with searchable={false} and no filter: no header (a form section titles it)
 columns: ColumnConfig[]
 data: any[]
-pageSize?: number            // default 10 — page count only; the parent slices
-showPagination?: boolean
+pageSize?: number            // default 10
+showPagination?: boolean     // the server pages: the parent holds one page and slices
+paginate?: boolean           // the grid pages the rows it is given (v1.32.0)
 totalCount?: number          // total in the database, not in `data`
 countNoun?: [string, string] // ['campaign', 'campaigns'] → "24 CAMPAIGNS" under the title; default results
 activePageNumber?: number    // 1-indexed
@@ -174,6 +253,7 @@ activeId?: string
 onRowClick?: (row: any) => void      // falls back to row.baseUrl
 notice?: ReactNode                   // ← the Promo difference
 stack?: 'sm' | 'md'                  // stacked records below 500px (default) or 768px (rows of controls)
+renderRecord?: (row) => ReactNode    // how a row is drawn once stacked (v1.32.0)
 ```
 
 ```ts
@@ -198,6 +278,20 @@ is now `notice`, and the fetching belongs to the screen.
 
 Below 500px the grid becomes stacked records, each cell labelled by its column through
 `data-label`.
+
+`renderRecord` (v1.32.0) replaces those labelled cells with whatever it returns: the
+record's name first, its status beside it, what matters under that, its actions last. A
+column of label and value pairs reads as a form, and Promo's campaign row on a phone was a
+name and a View button with everything else hidden. The table above the breakpoint is
+unchanged, and a record is still a row between hairlines, not a box.
+
+`paginate` (v1.32.0) is for rows that are all in the browser. Pass every row: search, the
+filter and sorting act on all of them, then the grid shows one page and counts what
+matched. `showPagination` is for a list the server pages, where the grid only ever holds
+one page, so its search and sort can only reach that page. Promo's campaigns grid did
+exactly that: five rows held, the whole list counted, and a search that looked through the
+five. A sortable column on a server-paged grid has the same fault; leave it unsortable.
+Two numbers now sort as numbers.
 
 With `showPagination` the count sits on its own line under the title as a label with its
 noun, "24 CAMPAIGNS", never a bare number beside the title (v1.29.10). Pass `countNoun`;
