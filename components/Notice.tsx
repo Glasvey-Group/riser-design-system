@@ -27,7 +27,12 @@ export const Notice: React.FC<NoticeProps> = ({
   className = '',
 }) => (
   <div
-    className={['riser-notice', `riser-notice--${tone}`, className].filter(Boolean).join(' ')}
+    className={[
+      'riser-notice',
+      // Neutral is the base treatment, so it carries no modifier.
+      tone !== 'neutral' && `riser-notice--${tone}`,
+      className,
+    ].filter(Boolean).join(' ')}
     role="status"
   >
     {icon}
