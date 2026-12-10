@@ -61,7 +61,8 @@ export interface DetailFormProps {
   fields: FormField[];
   onSubmit: (data: any) => void;
   onCancel: () => void;
-  /** Called on every field change, with the whole next form state. */
+  /** Called once per field change, with the whole next form state, after the form has
+   *  set it. The screen may set its own state here. */
   onChangeField?: (key: string, value: any, next: any) => void;
   submitLabel?: string;
   cancelLabel?: string;
@@ -85,12 +86,14 @@ export const DetailForm: React.FC<DetailFormProps> = ({
 
   useEffect(() => { setFormData(data ?? {}); }, [data]);
 
+  /* onChangeField is called here, never inside a state updater. React may run an updater
+     while it renders, and twice under StrictMode: a screen that set its own state in
+     onChangeField was warned for updating during another component's render, and heard
+     each change more than once. */
   const change = (key: string, value: any) => {
-    setFormData((previous: any) => {
-      const next = { ...previous, [key]: value };
-      onChangeField?.(key, value, next);
-      return next;
-    });
+    const next = { ...formData, [key]: value };
+    setFormData(next);
+    onChangeField?.(key, value, next);
   };
 
   const renderControl = (field: FormField) => {

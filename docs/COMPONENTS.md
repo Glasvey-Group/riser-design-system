@@ -364,6 +364,14 @@ which key (`audienceId → __ADD_AUDIENCE__`) and called `router.push` itself; t
 `audienceType` changed away from `DERIVED` — audience-model logic inside a form renderer;
 use `onChangeField`.
 
+`onChangeField` is called once per change, from the change handler, after the form has set
+its own state (v1.32.1), so the screen may set state in it: a name that follows the chosen
+item until someone types in it, a field cleared when another changes. It used to run inside
+the form's state updater, which React may call while it renders and twice under StrictMode:
+a screen that set state there got "Cannot update a component while rendering a different
+component" and heard each change more than once. A screen that deferred its handler to get
+round that (RiserEvents' `/subdomains` used `queueMicrotask`) can call it directly.
+
 ## Expander — E user dashboard (profile form, change password, a row's tickets)
 
 ```ts
