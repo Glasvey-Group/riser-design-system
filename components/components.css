@@ -99,8 +99,8 @@
   border-color: var(--border-dashed);
 }
 .riser-button--secondary:hover:not(:disabled) {
-  background: var(--surface-hover);
-  border-color: var(--ink);
+  background: var(--on-surface-hover, var(--surface-hover));
+  border-color: var(--text-primary);
 }
 
 /* Ghost — no rule at all, for dense rows and table actions. */
@@ -109,7 +109,7 @@
   color: var(--text-primary);
   padding-inline: var(--space-2);
 }
-.riser-button--ghost:hover:not(:disabled) { background: var(--surface-hover); }
+.riser-button--ghost:hover:not(:disabled) { background: var(--on-surface-hover, var(--surface-hover)); }
 
 /* Danger. This was an ink outline on the reasoning that the palette had no red and the
    copy could carry the consequence. The palette has one now, and it is the same red the
@@ -139,11 +139,11 @@
 .riser-button--loading { cursor: default; }
 .riser-button__loader { display: inline-flex; align-items: center; }
 
-/* On an ink surface the secondary and ghost rules invert. */
-.riser-surface-ink .riser-button--secondary { color: var(--paper); border-color: var(--line-on-ink-strong); }
-.riser-surface-ink .riser-button--secondary:hover:not(:disabled) { background: var(--surface-hover-on-ink); border-color: var(--paper); }
-.riser-surface-ink .riser-button--ghost { color: var(--paper); }
-.riser-surface-ink .riser-button--ghost:hover:not(:disabled) { background: var(--surface-hover-on-ink); }
+/* On an ink surface the secondary and ghost buttons invert, and they do it through what
+   the surface sets (base.css, Surfaces): their text and rule are --text-primary and
+   --border-dashed, their hover wash is --on-surface-hover. There were four rules here
+   that named .riser-surface-ink instead. They reached every button under an ink surface,
+   so a button on a paper Card inside one was drawn paper on paper. */
 
 /* ================================================== Card */
 
@@ -329,6 +329,10 @@
 
 .riser-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .riser-field--full { grid-column: 1 / -1; }
+
+/* Positioned, so a required field's hidden "(required)" is laid out in its label and a
+   box that scrolls or clips the form holds it (base.css, .riser-visually-hidden). */
+.riser-field__label { position: relative; }
 
 /* The asterisk is part of the label, so it is the colour of the label. It used to be
    --accent, which meant a form with eight required fields had eight orange marks on it
@@ -848,7 +852,9 @@
    as the region opens. Closed, the panel is hidden from assistive technology (the
    component also makes it inert) but stays mounted, so a form keeps its state across a
    "not now". While moving, overflow is hidden; once settled it is released, so a
-   dropdown inside the panel can open past its edge. */
+   dropdown inside the panel can open past its edge. One that is open when it is first
+   drawn is settled from the start: it has not moved, so nothing in it is clipped and
+   nothing rises. */
 
 .riser-expander {
   display: grid;
@@ -864,6 +870,13 @@
   visibility: hidden;
   transition: visibility 0s var(--duration-base);
 }
+
+/* Closed, the panel is positioned, so what it clips it also holds: the hidden labels of
+   the icons and fields inside are absolutely positioned (base.css, .riser-visually-hidden)
+   and were laid out against the page, which grew as long as the form the closed panel
+   hid. Only while it is not open: an open panel stays unpositioned, so its content is
+   painted in the page's own order, under a dropdown that opens over it. */
+.riser-expander:not(.riser-expander--open) > .riser-expander__panel { position: relative; }
 
 /* Child combinators, not descendants: an Expander nests (Change password sits inside
    the profile form), and an open outer one must not show or animate a closed inner one. */
@@ -1328,10 +1341,14 @@
    4.25. A replaced element takes its baseline from the bottom of its *box*, so
    without this the ticket — a wide capsule centred in its box — floats 3.5px
    above a line the calendar sits on. The drop scales to whichever icon size is
-   in use, and it is a transform, so the row box itself does not move. */
+   in use, and it is a transform, so the row box itself does not move.
+
+   Positioned, so the fact's hidden name ("Venue: ") is laid out in the fact and a
+   row of cards that scrolls sideways holds it (base.css, .riser-visually-hidden). */
 
 .riser-fact {
   --fact-icon: var(--icon-md);
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-2);
@@ -1370,6 +1387,14 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 
 .riser-event-card__media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-disabled); }
 .riser-event-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* media="flyer". A photograph is cropped to fill its 3:2 frame; a flyer is artwork with
+   words on it and is drawn whole, in a 4:5 frame, the shape flyers are made in. One of
+   any other shape sits inside the frame on the frame's own ground. riser.events reached
+   into the card from its dashboard's stylesheet for these two rules, and for the
+   skeleton's below. */
+.riser-event-card--flyer .riser-event-card__media { aspect-ratio: 4 / 5; }
+.riser-event-card--flyer .riser-event-card__media img { object-fit: contain; }
 
 .riser-event-card__badge { position: absolute; top: 0; left: 0; }
 
@@ -1421,6 +1446,7 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 .riser-skeleton--text { height: 12px; }
 .riser-skeleton--title { height: 20px; }
 .riser-skeleton--media { aspect-ratio: 3 / 2; }
+.riser-skeleton--flyer { aspect-ratio: 4 / 5; }
 
 /* ================================================== TicketCard */
 
@@ -1892,13 +1918,13 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
    not happen, open what has not been measured yet. Dashed is measurement (rule 4). No
    orange and no error red, ever: see Legend.tsx. */
 
-.riser-chart-tone--solid  { background: var(--ink); }
+/* Solid and hollow are drawn in the surface's own text colour, and hollow is cut from the
+   surface's ground (base.css, Surfaces): ink on paper, paper on ink, and ink again on a
+   paper Card inside an ink one. */
+.riser-chart-tone--solid  { background: var(--text-primary); }
 .riser-chart-tone--soft   { background: var(--slate); }
-.riser-chart-tone--hollow { background: var(--surface-raised); border: var(--hairline) solid var(--ink); }
+.riser-chart-tone--hollow { background: var(--on-surface-ground, var(--surface-raised)); border: var(--hairline) solid var(--text-primary); }
 .riser-chart-tone--open   { background: transparent; border: var(--hairline) dashed var(--border-dashed); }
-
-.riser-surface-ink .riser-chart-tone--solid  { background: var(--paper); }
-.riser-surface-ink .riser-chart-tone--hollow { background: var(--surface-inverse); border-color: var(--paper); }
 
 /* ================================================== Legend
    The mark, its name and its figure. This is where a chart's values are read: there is
@@ -1952,9 +1978,11 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
    Columns on a baseline. The baseline is an ink hairline, the two gridlines are dashed
    because they measure, and the columns are flex items so they stay square at any
    width. The plot is one touch target (a column is far narrower than a control), and
-   it lets a vertical drag scroll the page while a horizontal one reads the columns. */
+   it lets a vertical drag scroll the page while a horizontal one reads the columns.
+   The figure is positioned, so the hidden table of its figures is laid out in it
+   (base.css, .riser-visually-hidden). */
 
-.riser-chart { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.riser-chart { position: relative; margin: 0; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .riser-chart__frame { display: flex; gap: var(--space-2); min-width: 0; }
 
 .riser-chart__axis,

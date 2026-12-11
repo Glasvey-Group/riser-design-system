@@ -65,6 +65,27 @@ takes the whole card on a phone. The blocks of a page sit in
 them, such as riser.events' order bar, a `CardFooter` that stays in view while its list
 scrolls (v1.30.0).
 
+**A Card on ink.** `tone` paints the ground. What is drawn on it (headings, labels, rules,
+secondary and ghost buttons, focus rings) reads the surface, and the surface is a class:
+an ink Card that holds more than body text also takes `riser-surface-ink`, and an accent
+one `riser-surface-accent`. Without it an ink Card draws its headings in ink.
+
+```tsx
+<Card tone="ink" className="riser-surface-ink">
+  <h2 className="riser-h2">Your next event</h2>
+  <Card>…a ticket, on paper…</Card>
+</Card>
+```
+
+A default Card inside an ink or accent one is paper again (v1.34.0): its text, labels,
+rules, inputs, buttons and focus rings are the ones it has on the page. It used to keep
+the ink surface's and drew them on its own paper ground: paper text on paper, an input
+with no visible edge. riser.events' dashboard kept its ticket view off a Card for that.
+The same holds for what sits on an accent Card inside an ink one, which drew a secondary
+button in paper on the orange. A surface now sets every value it draws with, so one sits
+inside another without either reading the other's. `base.css` holds the three, under
+"Surfaces".
+
 ## SectionLabel
 
 ```ts
@@ -408,6 +429,18 @@ reaching for a dialog. A dropdown inside the panel is clipped while the panel is
 and free once it has settled. The content carries its own spacing above (a margin-top
 on the Card, say); the region adds none, so a closed one takes no room.
 
+One that is open when it is first drawn is the same as one that was opened (v1.34.0):
+settled, so nothing rises, the page does not scroll to it and nothing is clipped. It used
+to stay as if it were still opening. The panel is released when its transition ends, and
+a first draw runs none, so the panel kept `overflow: hidden` for good and cut off a focus
+ring at its edge or a dropdown opening past it, until it had been closed and opened once.
+
+A closed one holds what it hides (v1.34.0). The hidden text inside it, a required field's
+"(required)" or an icon's name, was laid out against the page, so a closed Expander at
+the foot of a page made the page as long as the form inside it. With thirty required
+fields in it, that measured 2189px of page on a 740px phone, for a panel that drew
+nothing.
+
 ## Modal / ConfirmModal / LoadingModal — E `ConfirmationModal` + P `ConfirmModal`
 
 Rule 12: a Modal is a `ConfirmModal`, for an action that destroys or cannot be undone, or
@@ -452,7 +485,7 @@ confirmed is itself the commercial action. One orange serving both "Yes, Publish
 //               onInk?: boolean      // maps to the loader's 'on-ink' variant
 //               size?: number
 //               overlay?: boolean    // cover the viewport; centred, no logo
-// Skeleton      variant?: 'text' | 'title' | 'media'; width?: string
+// Skeleton      variant?: 'text' | 'title' | 'media' | 'flyer'; width?: string
 ```
 
 Four bars rising in sequence on the mark's 10-unit shear, the last one orange, over the
@@ -475,6 +508,9 @@ Motion is the brand's: each bar travels `--rise-distance` upward, `--stagger-ste
 siblings, on `--ease-out`. The animation is dropped under `prefers-reduced-motion` and the
 bars rest at full height. Skeletons pulse in opacity — Promo's 1000px shimmer sweep is
 gone, since nothing travels across a surface.
+
+A skeleton is the shape of what replaces it: `media` is a photograph's 3:2 frame and
+`flyer` a flyer's 4:5 one (v1.34.0), as `EventCard` frames them.
 
 ## Notice — P (DataGrid banner + credit screen, deduplicated)
 
@@ -510,12 +546,35 @@ menuIcon?: ReactNode
 context?: ReactNode        // Promo's "as {organizer}" — mono caps, hidden below 768px
 children?: ReactNode
 tone?: 'paper' | 'ink'
+variant?: 'bar' | 'floating'   // default 'bar': stuck to the top. 'floating' is fixed from 960px, a bar below
 ```
 
 Both shipped a floating pill: `position: fixed`, `calc(100% − 6rem)` wide, 4px radius,
 `backdrop-filter: blur(10px)`, `box-shadow: 0 4px 30px rgba(0,0,0,0.1)`. Flat, square and
 hairline-ruled means a bar that sits on the page. The logo moves centre to left, because
 left-aligned is the layout rule.
+
+**A jump stops under the navbar** (v1.34.0). The navbar covers the top of the page at
+every width, fixed when it floats and stuck to the top when it is a bar, so the package
+pads the page's scrolling for whichever navbar the page has. An in-page link
+(`<a href="#tickets">`), `scrollIntoView` and the browser's own scroll to a focused field
+all stop their target one gap, `--space-5`, under the bar, where they used to stop it at
+the top of the screen, behind the bar. `scrollIntoView({ block: 'center' })` centres in
+the room under the bar. A page with no navbar is not padded.
+
+So nothing in an app clears the navbar for a jump: no `scroll-margin-top`, and no
+measuring the bar in JavaScript. An app could not write the first from the navbar's
+height, since the checker reports `var(--navbar-height)` outside the package (rule 14),
+so riser.events guessed it (`6rem` on its home page's anchors) and did the second twice,
+for its forms' checks and for the links at the top of its dashboard. **An app that has
+either deletes it when it takes this version**: a `scroll-margin-top` is counted on top
+of the package's padding, and the target stops that much too low. The checker reports a
+`scroll-margin` or `scroll-padding` at the top under rule 14; one that clears something
+else is waived with `riser-check-allow jump — <reason>`.
+
+The padding is off while the focus is inside a stuck bar, or the browser would scroll
+the page each time a control in the bar took the focus. An in-page link therefore
+belongs in the page: one in a stuck bar stops its target behind the bar.
 
 ## Drawer / DrawerSection / DrawerLink — E `SidebarShell` + `SidebarSection` + `SidebarLink`
 
@@ -534,6 +593,7 @@ stays in the app. Active links carry a 2px orange rule on the leading edge.
 id: string
 title: string
 image?: string | null        // resolved URL
+media?: 'photo' | 'flyer'    // what the image is; default 'photo'. EventCardSkeleton takes it too
 date?: string                // already formatted
 location?: string            // already resolved
 price?: string               // already formatted
@@ -562,6 +622,23 @@ card joined itself in three `useEffect`s — a presentational component doing da
 every render. It takes resolved strings now; do the joins in the screen or the loader.
 `cardType`, `isDashboard`, `status`, `showDetails` and `showSharing` collapse into
 `variant`, `status` and `detail`.
+
+**`media` says what the image is, and the card frames it** (v1.34.0). A `photo`, the
+default, is cropped to fill a 3:2 frame. A `flyer` is artwork with words on it, so it is
+drawn whole in a 4:5 frame, the shape flyers are made in; one of another shape sits
+inside the frame on the frame's ground. `EventCardSkeleton` takes the same prop, so a
+loading grid is the shape of the cards that replace it.
+
+```tsx
+<EventCard media="flyer" id={event.id} title={event.title} image={event.flyer} />
+<EventCardSkeleton media="flyer" />
+```
+
+riser.events draws every flyer whole. Its dashboard did it from a page stylesheet that
+reached into the card and the skeleton by their class names, which is the package's
+markup and not the app's to style.
+
+A row of cards that scrolls sideways needs nothing from the app (v1.34.0). See `Fact`.
 
 ## TicketCard — E `OrganizerTicketCard` + `TicketsList`
 
@@ -662,6 +739,13 @@ tone?: 'default' | 'secondary' | 'accent' | 'on-ink'
 label?: string          // omit for decorative; those are hidden from assistive tech
 ```
 
+A labelled icon is the glyph and its name as hidden text, side by side, with no box of
+its own. `BrandMark` is the same. Hidden text is laid out against the nearest positioned
+box above it, so inside a box you write that scrolls or clips (`overflow`) and is not
+positioned, the names are laid out against the page and can widen it. Give that box
+`position: relative`. `Fact`, `Field`, `BarChart` and a closed `Expander` hold their own
+hidden text (v1.34.0); an icon cannot, having no box to do it with.
+
 ## Fact
 
 ```ts
@@ -687,6 +771,13 @@ baseline` plus a per-glyph optical drop: Lucide leaves a different amount of roo
 each drawing inside its 24-unit box, and a replaced element's baseline is the bottom of
 its box, so aligning the boxes leaves the ticket floating above a line the calendar sits
 on. `EventCard` renders its date, location and price as Facts, so a card needs nothing.
+
+Each fact carries its name as hidden text ("Venue: "), and holds it (v1.34.0): the fact
+is positioned, so the name is laid out inside it. It used to be laid out against the
+page. A row of event cards that scrolled sideways clipped the cards and not their facts'
+names, which widened the page instead: 896px of page on a 360px phone in riser.events'
+dashboard, until the row was given `position: relative` by hand. A `Field`'s
+"(required)" and `BarChart`'s table of figures are held the same way.
 
 A fact whose meaning is not one of the three keeps `Icon`: a stage time inside a schedule
 is `Clock`, not a `when`. See `docs/ICONS.md`.

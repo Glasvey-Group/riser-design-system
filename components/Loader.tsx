@@ -91,9 +91,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
   </div>
 );
 
-/** Skeleton block. Pulses in opacity; nothing travels across it. */
+/** Skeleton block. Pulses in opacity; nothing travels across it. `media` is a photograph's
+ *  3:2 frame and `flyer` a flyer's 4:5 one, as EventCard frames them. */
 export const Skeleton: React.FC<{
-  variant?: 'text' | 'title' | 'media';
+  variant?: 'text' | 'title' | 'media' | 'flyer';
   width?: string;
   className?: string;
 }> = ({ variant = 'text', width, className = '' }) => (

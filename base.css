@@ -78,14 +78,14 @@ button { cursor: pointer; font: inherit; color: inherit; }
 button:disabled { cursor: not-allowed; }
 
 /* One focus treatment everywhere: a square 2px offset ring in ink, or paper on
-   dark. No glow, no radius. */
+   dark. No glow, no radius. A surface says which for what is on it: see
+   .riser-surface-ink below. */
 :focus-visible {
   outline: var(--rule-heavy) solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: 0;
 }
-.on-ink :focus-visible,
-.riser-surface-ink :focus-visible { outline-color: var(--focus-ring-on-ink); }
+.on-ink :focus-visible { outline-color: var(--focus-ring-on-ink); }
 
 ::selection { background: var(--orange); color: var(--ink); }
 
@@ -260,6 +260,50 @@ button:disabled { cursor: not-allowed; }
   }
 }
 
+/* Where a jump stops. An in-page link (<a href="#tickets">), scrollIntoView and the
+   browser's own scroll to a focused field all stop their target one gap, --space-5, under
+   the navbar, at every width.
+
+   The navbar covers the top of the page at every width. The floating one is fixed,
+   --space-4 down, from --bp-lg; below that, and the plain bar at every width, it is stuck
+   to the top (position: sticky). The browser allows for neither, so a jump stopped its
+   target at the very top of the screen: 82px under the floating bar, 65px under a stuck
+   one. Under the floating bar the padding is the clearance .riser-page uses, so a jump
+   lands a block where the page's first block starts. Under a stuck bar it is the bar and
+   its rule, then the gap. A page with no navbar has none.
+
+   It is set here because an app cannot set it: rule 14's checker reports
+   var(--navbar-height) outside this package, rightly. riser.events measured the bar in
+   JavaScript and scrolled by hand instead, once for its forms' checks and once for the
+   links at the top of its dashboard. With this, neither is needed, and nothing writes a
+   scroll-margin-top to clear the navbar.
+
+   While the focus is inside a stuck bar the padding is off. A stuck bar is in the page's
+   flow and always above the padding, so to the browser a control in it is never in view:
+   each time one took the focus, by Tab or from a script, the page was scrolled to bring
+   it there, 417px on a phone. A fixed bar is not scrolled for, so the floating one needs
+   this only below --bp-lg. The cost is one case: an in-page link that sits in a stuck bar
+   stops its target under the bar, as every jump did before.
+
+   All of it is asked with :has(), so a browser without it (before 2023) is left as it
+   was, target under the bar, and never with the padding on and no way to turn it off. */
+html:has(.riser-navbar--floating) {
+  scroll-padding-top: calc(var(--space-4) + var(--navbar-height) + var(--hairline) * 2 + var(--space-5));
+}
+
+html:has(.riser-navbar:not(.riser-navbar--floating)) {
+  scroll-padding-top: calc(var(--navbar-height) + var(--hairline) + var(--space-5));
+}
+
+html:has(.riser-navbar:not(.riser-navbar--floating):focus-within) { scroll-padding-top: 0; }
+
+@media (max-width: 960px) {
+  html:has(.riser-navbar) {
+    scroll-padding-top: calc(var(--navbar-height) + var(--hairline) + var(--space-5));
+  }
+  html:has(.riser-navbar:focus-within) { scroll-padding-top: 0; }
+}
+
 /* A band spans the viewport so its background can run edge to edge, and holds a
    .riser-measure inside for the content. It has no horizontal padding, ever: that padding
    is the gutter spelled differently, and with a measure inside it the gutter gets applied
@@ -310,6 +354,41 @@ button:disabled { cursor: not-allowed; }
 .riser-rule--heavy { border-top-width: var(--rule-heavy); border-top-color: var(--ink); }
 .riser-rule--dashed{ border-top-style: dashed; border-top-color: var(--border-dashed); }
 
+/* Surfaces. A surface is a ground and what the things on it are drawn in: its text, its
+   rules, the wash under a hovered button, the ground a hollow mark is cut from and the
+   focus ring. Each surface sets all of them and inherits none, so one sits inside
+   another and both read right.
+
+   Paper is the page's own surface and needs no class, until a paper Card sits on ink or
+   on the accent: there it takes paper's values back. It used to take none, so a default
+   Card inside an ink one drew paper text, labels, rules, inputs and focus rings on its
+   own paper ground. riser.events' dashboard kept its ticket view off a Card for it.
+
+   --on-surface-hover and --on-surface-ground are not tokens: a surface sets them, Button
+   and the chart tones read them with the paper value as the fallback, and nothing else
+   should. The ring is the one value set on a surface's children and not on the surface:
+   a ring is drawn outside its element, on the ground that element sits on, so the
+   surface's own ring belongs to the surface around it.
+
+   The paper rule comes first and is no more specific than the two under it, so an
+   element that is a Card and carries a surface class is that surface. */
+:where(.riser-surface-ink, .riser-surface-accent, .riser-card--ink, .riser-card--accent)
+  .riser-card:where(:not(.riser-card--ink, .riser-card--accent)) {
+  color: var(--text-body);
+  --border-hairline: var(--line);
+  --border-dashed: var(--line-strong);
+  --text-primary: var(--ink);
+  --text-body: var(--ink-soft);
+  --text-secondary: var(--slate-text);
+  --on-surface-hover: initial;
+  --on-surface-ground: initial;
+}
+
+:where(.riser-surface-ink, .riser-surface-accent, .riser-card--ink, .riser-card--accent)
+  .riser-card:where(:not(.riser-card--ink, .riser-card--accent)) > * {
+  --focus-ring: var(--ink);
+}
+
 .riser-surface-ink {
   background: var(--surface-inverse);
   color: var(--text-on-ink);
@@ -318,15 +397,25 @@ button:disabled { cursor: not-allowed; }
   --text-primary: var(--paper);
   --text-body: var(--paper);
   --text-secondary: var(--paper-on-ink);
+  --on-surface-hover: var(--surface-hover-on-ink);
+  --on-surface-ground: var(--surface-inverse);
 }
+
+.riser-surface-ink > * { --focus-ring: var(--focus-ring-on-ink); }
 
 .riser-surface-accent {
   background: var(--surface-accent);
   color: var(--text-on-accent);
+  --border-hairline: var(--line);
+  --border-dashed: var(--line-strong);
   --text-primary: var(--ink);
   --text-body: var(--ink);
   --text-secondary: var(--ink);
+  --on-surface-hover: initial;
+  --on-surface-ground: var(--surface-accent);
 }
+
+.riser-surface-accent > * { --focus-ring: var(--ink); }
 
 /* --------------------------------------------------------------- icons */
 
@@ -437,6 +526,19 @@ button:disabled { cursor: not-allowed; }
 
 .riser-figure__caption { margin-top: var(--space-2); }
 
+/* Text for assistive technology only. It is absolutely positioned, so it is laid out
+   against the nearest positioned box above it, and where there is none, against the
+   page. A box that scrolls or clips (overflow) and is not positioned neither clips it nor
+   counts it: the page does. riser.events put its event cards in a sideways row on a
+   phone and the page grew to 896px in a 360px screen, from the cards' Fact labels. A
+   closed Expander at the foot of a page makes the page as long as the form inside it,
+   from its fields' "(required)".
+
+   So whatever draws one holds it: Fact, a Field's label and BarChart are positioned, and
+   a closed Expander's panel is. Icon and BrandMark have no box of their own to position
+   (each is an svg and its label, side by side), so a scrolling box you write that holds
+   labelled icons takes position: relative. A new component that uses this class is
+   positioned, or its parent is. */
 .riser-visually-hidden {
   position: absolute;
   width: 1px; height: 1px;

@@ -22,6 +22,12 @@ import React, { useEffect, useRef, useState } from 'react';
  * than spilling; once it has settled the overflow is released, so a dropdown inside can
  * open past the panel's edge. On open it scrolls itself into view if it is not, which on
  * a phone is the difference between a form that appeared and one that seems not to have.
+ *
+ * One that is open when it is first drawn has not moved, so it is settled from the start:
+ * nothing is clipped, nothing rises and the page does not scroll to it. It used to be left
+ * as if it were still opening, because the settling waited for a transition that a first
+ * draw never runs: its panel kept `overflow: hidden` for good, and a focus ring or a
+ * dropdown at its edge was cut off.
  */
 export interface ExpanderProps {
   open: boolean;
@@ -44,10 +50,19 @@ export const Expander: React.FC<ExpanderProps> = ({
   className = '',
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
+  // Settled: the last change of `open` has finished moving. One drawn open starts
+  // settled, and it is unsettled only when `open` changes, in the same render, so no
+  // frame is drawn settled and already moving. An effect did this before, and it also
+  // ran on the first draw, where nothing had changed: that is what left a panel drawn
+  // open unsettled for good.
   const [settled, setSettled] = useState(open);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    setSettled(false);
+  }
 
   useEffect(() => {
-    setSettled(false);
     const panel = panelRef.current;
     if (!panel) return;
     // `inert` is missing from older React prop types, so it goes on the node.

@@ -125,7 +125,12 @@ changing an existing Riser codebase, read `docs/MIGRATION.md` first — the old 
    came for. Never pick a margin by hand to clear the navbar. The checker reports a
    screen-tall box that centres its content, a hand-written navbar clearance, and a top
    margin on anything that carries `.riser-page`. Loaders and overlays are exempt: they
-   cover the page rather than sit in it.
+   cover the page rather than sit in it. A jump lands the same way: an in-page link
+   (`<a href="#tickets">`), `scrollIntoView` and the browser's scroll to a focused field
+   stop their target one gap under the navbar at every width, because the package pads
+   the page's scrolling for the navbar it has. Never write a `scroll-margin-top`, and
+   never measure the bar in JavaScript, to clear the navbar for a jump: the first is
+   counted on top of the package's padding, and the checker reports it.
 15. **A page is one stack, with one gap and one edge.** Its blocks sit in
    `.riser-stack .riser-stack--page`: a column with `--space-5` between blocks and
    `--space-8` before the footer, at every width, and no block carries a vertical margin
@@ -276,3 +281,12 @@ were audited and every one fails the rules above.
   page grows. A dialog is a `ConfirmModal` or a `LoadingModal`, nothing else.
 - A link in a sentence without `riser-link`. Base strips every anchor to plain text, and a
   Tailwind `underline` or colour utility cannot win against it.
+- Scrolling by hand to clear the navbar. An in-page link or `scrollIntoView` already stops
+  one gap under the bar (rule 14).
+- An ink `Card` with headings or buttons and no `riser-surface-ink`. `tone` paints the
+  ground; the class tells what is on it which ground that is. A default `Card` inside
+  takes paper back by itself.
+- Page CSS that reaches into `EventCard` to change its image. A flyer is `media="flyer"`,
+  on the card and on its skeleton.
+- A box that scrolls or clips and is not positioned, holding labelled icons. Their hidden
+  names are laid out against the page and widen it: give the box `position: relative`.

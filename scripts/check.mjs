@@ -776,16 +776,29 @@ for (const file of tsx) {
  *
  *   - A top margin on an element that carries riser-page. `margin: 0 auto` beats the class
  *     at equal specificity once the app's stylesheet loads, and quietly puts the page back
- *     under the navbar. */
+ *     under the navbar.
+ *
+ * And a fourth since v1.34.0, when the package began padding the page's scrolling for the
+ * navbar (base.css, "Where a jump stops"):
+ *
+ *   - A jump's clearance written by hand: a scroll-margin or scroll-padding at the top.
+ *     riser.events gave four anchors on its home page `scroll-margin-top: 6rem` to clear
+ *     the floating navbar. With the package's padding that is counted twice, and the
+ *     target stops 96px lower than it should. One that clears something else, a bar
+ *     stuck to the top of a panel that scrolls, say, is waived in its stylesheet:
+ *
+ *       /* riser-check-allow jump — the reason * /  */
 const pageCarriers = carriersOf('riser-page');
 const SCREEN_TALL = /(?:^|[;{\s])(?:min-)?height\s*:\s*(\d+(?:\.\d+)?)[dsl]?vh\b/;
 const OVERLAY = /position\s*:\s*(?:fixed|absolute)/;
 const HAND_CLEARANCE = /var\(\s*--navbar-height\s*\)/;
 const TOP_MARGIN = /(?:^|[;{\s])margin(?:-top|-block|-block-start)?\s*:/;
+const JUMP_CLEARANCE = /(?:^|[;{\s])scroll-(?:margin|padding)(?:-top|-block|-block-start)?\s*:/;
 
 for (const file of css) {
   const src = readFileSync(file, 'utf8');
   const waived = /riser-check-allow\s+centred\b/.test(src);
+  const jumpWaived = /riser-check-allow\s+jump\b/.test(src);
   for (const { index, selector, body } of cssRules(src)) {
     const clean = body.replace(/\/\*[\s\S]*?\*\//g, '');
     const name = selector.trim().replace(/\s+/g, ' ').slice(0, 44);
@@ -807,6 +820,12 @@ for (const file of css) {
       report(14, file, lineOf(src, index),
         `navbar clearance written by hand in "${name}"`,
         'put riser-page on the first block on the page and drop this');
+    }
+
+    if (!jumpWaived && JUMP_CLEARANCE.test(clean)) {
+      report(14, file, lineOf(src, index),
+        `a jump's clearance written by hand in "${name}"`,
+        'the package stops a jump one gap under the navbar: drop this, or waive it (riser-check-allow jump) where it clears something else');
     }
 
     if (TOP_MARGIN.test(clean)) {

@@ -108,7 +108,7 @@ export { LogoLockup, LogoMark, LogoAppIcon } from './Logo';
 export type { LogoProps, LogoVariant } from './Logo';
 
 export { EventCard, EventCardSkeleton } from './EventCard';
-export type { EventCardProps, EventCardVariant } from './EventCard';
+export type { EventCardProps, EventCardVariant, EventCardMedia } from './EventCard';
 
 export { TicketCard } from './TicketCard';
 export type { TicketCardProps, TicketSpec } from './TicketCard';

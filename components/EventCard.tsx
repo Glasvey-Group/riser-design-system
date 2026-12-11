@@ -19,6 +19,13 @@ import { Fact } from './Fact';
  * The status badge sits on the image over an ink block — the one place a badge
  * gets a fill, because an underline will not read over a photograph.
  *
+ * `media` says what the image is, and the card frames it. A `photo` is cropped to
+ * fill a 3:2 frame. A `flyer` is artwork with words on it, so it is drawn whole in
+ * a 4:5 frame, and one of another shape sits inside that frame on its ground.
+ * riser.events draws every flyer whole and had to reach into the card from a page
+ * stylesheet to do it. `EventCardSkeleton` takes the same prop, so a loading card
+ * is the shape of the card that replaces it.
+ *
  * A card given `onClick` is a control, and is focusable and operable from the
  * keyboard. It did not used to be: this rendered an <article> with a click
  * handler, so a list whose whole interaction is tapping a card was reachable by
@@ -34,11 +41,16 @@ import { Fact } from './Fact';
 
 export type EventCardVariant = 'event' | 'organizer' | 'brand';
 
+/** What the image is: a `photo` fills a 3:2 frame, a `flyer` is drawn whole in a 4:5 one. */
+export type EventCardMedia = 'photo' | 'flyer';
+
 export interface EventCardProps {
   id: string;
   title: string;
   /** Resolved image URL. */
   image?: string | null;
+  /** What `image` is. Default `photo`. */
+  media?: EventCardMedia;
   /** Already formatted, e.g. "Fri 12 Sep, 9:00 PM". */
   date?: string;
   /** Already resolved, e.g. "Limelight, Belfast". */
@@ -68,6 +80,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   id,
   title,
   image,
+  media = 'photo',
   date,
   location,
   price,
@@ -97,7 +110,7 @@ export const EventCard: React.FC<EventCardProps> = ({
 
   return (
     <article
-      className={`riser-event-card ${className}`.trim()}
+      className={['riser-event-card', media === 'flyer' && 'riser-event-card--flyer', className].filter(Boolean).join(' ')}
       onClick={onClick ? () => onClick(id) : undefined}
       onKeyDown={activate}
       role={onClick ? 'button' : undefined}
@@ -153,10 +166,10 @@ export const EventCard: React.FC<EventCardProps> = ({
   );
 };
 
-/** Placeholder card for a loading grid. Matches EventCard's shape exactly. */
-export const EventCardSkeleton: React.FC = () => (
+/** Placeholder card for a loading grid. Matches EventCard's shape exactly: pass the `media` the cards will have. */
+export const EventCardSkeleton: React.FC<{ media?: EventCardMedia }> = ({ media = 'photo' }) => (
   <div className="riser-event-card" aria-hidden>
-    <div className="riser-skeleton riser-skeleton--media" />
+    <div className={`riser-skeleton riser-skeleton--${media === 'flyer' ? 'flyer' : 'media'}`} />
     <div className="riser-event-card__body">
       <span className="riser-skeleton riser-skeleton--title" style={{ width: '70%' }} />
       <span className="riser-skeleton riser-skeleton--text" style={{ width: '50%' }} />
