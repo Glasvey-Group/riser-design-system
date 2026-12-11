@@ -789,6 +789,11 @@
 
 @media (max-width: 768px) { .riser-detail__grid { grid-template-columns: 1fr; } }
 
+/* DetailForm's notice: what stops a save, above the buttons. A notice that draws nothing
+   leaves no gap. */
+.riser-detail__notice { margin-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.riser-detail__notice:empty { display: none; }
+
 .riser-detail__field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 
 .riser-detail__value { font-size: var(--text-body-size); color: var(--text-primary); overflow-wrap: anywhere; }

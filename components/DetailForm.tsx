@@ -67,6 +67,9 @@ export interface DetailFormProps {
   submitLabel?: string;
   cancelLabel?: string;
   errors?: Record<string, string>;
+  /** Shown above the buttons, for what stops a save: the fields to fix, a save that failed.
+   *  Nothing is drawn while it renders nothing. */
+  notice?: React.ReactNode;
   className?: string;
 }
 
@@ -80,6 +83,7 @@ export const DetailForm: React.FC<DetailFormProps> = ({
   submitLabel = 'Save',
   cancelLabel = 'Cancel',
   errors = {},
+  notice,
   className = '',
 }) => {
   const [formData, setFormData] = useState<any>(data ?? {});
@@ -183,6 +187,8 @@ export const DetailForm: React.FC<DetailFormProps> = ({
             </Field>
           ))}
         </div>
+
+        {notice ? <div className="riser-detail__notice">{notice}</div> : null}
 
         <CardFooter>
           <Button variant="secondary" onClick={onCancel}>{cancelLabel}</Button>

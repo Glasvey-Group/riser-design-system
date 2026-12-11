@@ -339,6 +339,7 @@ onChangeField?: (key: string, value: any, next: any) => void
 submitLabel?: string        // default 'Save'
 cancelLabel?: string        // default 'Cancel'
 errors?: Record<string, string>
+notice?: ReactNode          // above the buttons (v1.33.0)
 ```
 
 ```ts
@@ -371,6 +372,12 @@ the form's state updater, which React may call while it renders and twice under 
 a screen that set state there got "Cannot update a component while rendering a different
 component" and heard each change more than once. A screen that deferred its handler to get
 round that (RiserEvents' `/subdomains` used `queueMicrotask`) can call it directly.
+
+`notice` is drawn above the buttons, for what stops a save (v1.33.0): a screen's list of the
+fields to fix, as links to them, and a save that failed, each an error `Notice`. A field's
+own message still goes through `errors`. A notice that renders nothing leaves no gap, so a
+screen can pass its list whether or not anything is wrong. RiserEvents' `/subdomains` was the
+one form there with nowhere above its buttons for either.
 
 ## Expander — E user dashboard (profile form, change password, a row's tickets)
 
