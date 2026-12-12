@@ -781,6 +781,81 @@
   .riser-pagination__step { min-width: 96px; }
 }
 
+/* ================================================== Segmented
+   A row of two or three links or buttons, one of them current: the home page's Find
+   events and Sell tickets, a dashboard's views. The items touch: each after the first is
+   pulled back one hairline, so two neighbours share one rule rather than drawing a double
+   one. The current item is Button's `ink` on paper and its `paper` on ink, the others are
+   its `secondary`, hover included. No orange: choosing where to look is not the action. */
+
+.riser-segmented { display: inline-flex; align-items: stretch; }
+
+.riser-segmented__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height-lg);
+  min-width: 168px;
+  padding: 0 var(--space-5);
+  background: transparent;
+  color: var(--text-primary);
+  border: var(--hairline) solid var(--border-dashed);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  font-family: var(--font-ui);
+  font-size: var(--text-body-size);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.riser-segmented__item + .riser-segmented__item { margin-left: calc(var(--hairline) * -1); }
+
+/* A raised item draws its whole rule over its neighbour's: the hovered one its ink rule,
+   the current one its fill to the edge. The focused one is above both, so its ring, which
+   is drawn outside it, is not covered by the item beside it. */
+.riser-segmented__item:hover { z-index: 1; }
+.riser-segmented__item:not(.riser-segmented__item--current):hover {
+  background: var(--on-surface-hover, var(--surface-hover));
+  border-color: var(--text-primary);
+}
+
+.riser-segmented__item--current {
+  z-index: 1;
+  background: var(--surface-inverse);
+  color: var(--text-on-ink);
+  border-color: var(--surface-inverse);
+}
+.riser-segmented__item--current:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+
+.riser-segmented__item:focus-visible { z-index: 2; }
+
+/* On ink. The block sets the on-ink values itself, so it reads right whether or not it
+   stands in a .riser-surface-ink. */
+.riser-segmented--ink {
+  --text-primary: var(--paper);
+  --border-dashed: var(--line-on-ink-strong);
+  --on-surface-hover: var(--surface-hover-on-ink);
+  --focus-ring: var(--focus-ring-on-ink);
+}
+.riser-segmented--ink .riser-segmented__item--current {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  border-color: var(--paper);
+}
+.riser-segmented--ink .riser-segmented__item--current:hover { background: var(--paper-hover); border-color: var(--paper-hover); }
+
+/* Fill: the row is as wide as its container and the items share it equally, however long
+   their words. */
+.riser-segmented--fill { display: flex; width: 100%; }
+.riser-segmented--fill .riser-segmented__item { flex: 1 1 0; min-width: 0; }
+
 /* ================================================== DetailView / DetailForm
    Both are a titled card over a two-column field grid, with actions in the
    header and a ruled footer. Labels mono caps, values in body or mono. */

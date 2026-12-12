@@ -630,6 +630,34 @@
     <span class="spec-caption"><span class="riser-data">action</span> puts a Button at the foot of the card, so a row of figures stays on one line whether a card has one or not. Buy Credits is the commercial action, so it is the row's one orange and the balance above it stays ink.</span>
   </section>
 
+  <!-- SEGMENTED -->
+  <section class="spec-section">
+    <div class="riser-section-label riser-section-label--ruled"><span class="riser-section-label__index">14 —</span><span>Segmented</span></div>
+    <p class="spec-lede">Two or three choices in view, one current. Links where each is a page, so the row is a <span class="riser-data">nav</span> and the current one is <span class="riser-data">aria-current</span>; buttons where it is not, <span class="riser-data">aria-pressed</span>. The current item is Button's ink on paper and its paper on ink; the others are secondary. No orange.</p>
+    <div class="spec-demo">
+      <nav class="riser-segmented" aria-label="Riser">
+        <a class="riser-segmented__item riser-segmented__item--current" href="#find" aria-current="page">Find events</a>
+        <a class="riser-segmented__item" href="#sell">Sell tickets</a>
+      </nav>
+    </div>
+    <span class="spec-caption">On paper — each item as wide as its words, 168px at least</span>
+    <div class="spec-demo" style="margin-top:var(--space-4)">
+      <div class="riser-segmented riser-segmented--fill" role="group" aria-label="View">
+        <button type="button" class="riser-segmented__item" aria-pressed="false">Upcoming</button>
+        <button type="button" class="riser-segmented__item riser-segmented__item--current" aria-pressed="true">Past</button>
+        <button type="button" class="riser-segmented__item" aria-pressed="false">Drafts</button>
+      </div>
+    </div>
+    <span class="spec-caption"><span class="riser-data">fill</span> — the items share the row's width equally; buttons, so a group</span>
+    <div class="spec-demo spec-demo--ink riser-surface-ink" style="margin-top:var(--space-4)">
+      <nav class="riser-segmented riser-segmented--ink" aria-label="Riser">
+        <a class="riser-segmented__item riser-segmented__item--current" href="#find" aria-current="page">Find events</a>
+        <a class="riser-segmented__item" href="#sell">Sell tickets</a>
+      </nav>
+    </div>
+    <span class="spec-caption"><span class="riser-data">tone="ink"</span> — the current item takes paper's fill</span>
+  </section>
+
   <footer style="border-top:var(--rule-heavy) solid var(--ink);padding-top:var(--space-5)">
     <span class="riser-label">Riser design system · components · Events canonical, Promo folded in as props</span>
   </footer>

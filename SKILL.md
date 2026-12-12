@@ -186,7 +186,7 @@ import {
   Button, Card, CardHeader, CardFooter, PageHeader, SectionLabel, StatCard, StatusBadge,
   Meter, BarChart, Legend,
   Field, Input, Textarea, Select, SearchInput, Checkbox, Dropzone,
-  DataGrid, Pagination, Filter, DetailView, DetailForm, Expander,
+  DataGrid, Pagination, Filter, DetailView, DetailForm, Expander, Segmented,
   Modal, ConfirmModal, LoadingModal, Loader, LoadingScreen, Skeleton,
   Notice, NotificationStack, Navbar, Drawer, DrawerSection, DrawerLink,
   EventCard, EventCardSkeleton, TicketCard, EmptyState, Icon, Fact,

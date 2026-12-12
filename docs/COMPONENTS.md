@@ -332,6 +332,43 @@ For paginated card lists. Grids use DataGrid's own pagination. The row is right-
 under the list, since it has no Prev and Next to spread between as DataGrid's does; on a
 phone it centres (v1.29.9).
 
+## Segmented — E home page switch, dashboard (v1.35.0)
+
+```ts
+label: string                  // what the row chooses between, for a screen reader
+items: { label: ReactNode; href?: string; current?: boolean; onSelect?: () => void }[]
+tone?: 'paper' | 'ink'         // default 'paper'
+fill?: boolean                 // items share the row's width equally — default false
+as?: ElementType               // your router's Link, for items with an href — default 'a'
+className?: string
+```
+
+Two or three choices that should all be in view, one of them current: the home page's
+Find events and Sell tickets, a dashboard's views. Not `Filter`, which folds a long list
+into a menu, and not tabs: an item may be a page of its own. An item with `href` is a
+link and one without is a button that calls `onSelect`. When every item is a link the
+row is a `nav` and the current one carries `aria-current="page"`; otherwise it is a
+labelled group and the current button is `aria-pressed`. It holds no state, so a server
+component can draw it.
+
+```tsx
+<Segmented
+  as={Link}
+  label="Riser"
+  items={[
+    { label: 'Find events', href: '/', current: true },
+    { label: 'Sell tickets', href: '/sell' },
+  ]}
+/>
+```
+
+The items touch and share their rules, 44px tall. Without `fill` each is as wide as its
+words and 168px at least; with it the row takes its container's width and the items split
+it. The current item is filled, ink on paper and paper on ink, as Button's `ink` and
+`paper`; the others are `secondary`'s hairline box. `tone="ink"` sets the on-ink values on
+the row itself, so it reads right with or without a `riser-surface-ink` around it. No
+orange.
+
 ## DetailView — E+P (identical contracts)
 
 ```ts

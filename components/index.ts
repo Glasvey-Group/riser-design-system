@@ -68,6 +68,11 @@ export type { DataGridProps, ColumnConfig, ResponsiveBreakpoint, FilterOption } 
 export { Pagination } from './Pagination';
 export type { PaginationProps } from './Pagination';
 
+/* Two or three choices in view, one current: links where each is a page, buttons where
+   it is not. Not Filter, which folds its choices into a menu, and not tabs. */
+export { Segmented } from './Segmented';
+export type { SegmentedProps, SegmentedItem, SegmentedTone } from './Segmented';
+
 export { DetailView } from './DetailView';
 export type { DetailViewProps, DetailField } from './DetailView';
 
