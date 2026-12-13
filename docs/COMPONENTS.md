@@ -642,6 +642,8 @@ detail?: boolean             // was showDetails
 action?: ReactNode           // footer; no interactive element when onClick is set
 onClick?: (id: string) => void   // makes the card a control: focusable, Enter/Space
 label?: string               // accessible name for that control; defaults to title
+save?: { saved: boolean; onToggle: () => void; label: string }   // a save toggle on the image's corner
+className?: string           // on the outermost element: the wrapper when save is set
 ```
 
 **A card with `onClick` is a control.** It carries `role="button"`, `tabIndex={0}` and
@@ -676,6 +678,26 @@ reached into the card and the skeleton by their class names, which is the packag
 markup and not the app's to style.
 
 A row of cards that scrolls sideways needs nothing from the app (v1.34.0). See `Fact`.
+
+**`save` puts a save toggle beside the card, never in it** (v1.36.0). riser.events' picks
+are cards that open their event and needed a Save as well, and a card that is a control
+cannot hold another. With `save`, the card is drawn in a wrapper: the article as before,
+then the toggle as its sibling, a 44px square on the image's top-right corner, as the
+badge sits on its top-left. Tab reaches the card and then its toggle; pressing the toggle
+never opens the card. It is paper with Lucide `Bookmark`, and ink with `BookmarkCheck`
+once saved: icons are never filled, so the ground changes, not the glyph. It says its
+state with `aria-pressed`, so `label` is the same words either way, and nothing moves
+when it changes. The wrapper is what a grid or a row places, so `className` goes on it;
+a page rule that named the card as its row's child (`.row > .riser-event-card`) names
+the wrapper's child once the card takes `save`.
+
+```tsx
+<EventCard
+  media="flyer" id={event.id} title={event.title} image={event.flyer}
+  onClick={open}
+  save={{ saved, onToggle: toggleSaved, label: `Save ${event.title}` }}
+/>
+```
 
 ## TicketCard — E `OrganizerTicketCard` + `TicketsList`
 

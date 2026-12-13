@@ -1,6 +1,9 @@
 import React from 'react';
+import { Bookmark, BookmarkCheck } from 'lucide-react';
 import { StatusBadge, StatusTone } from './StatusBadge';
 import { Fact } from './Fact';
+import { Button } from './Button';
+import { Icon } from './Icon';
 
 /**
  * EventCard.
@@ -37,6 +40,16 @@ import { Fact } from './Fact';
  * documented as the footer for a card that is *not* itself the link. Do not put
  * an interactive element in `action` on a card that also takes `onClick`: that
  * nests a control inside a control. Non-interactive footer content is fine.
+ *
+ * `save` adds a toggle over the image's top-right corner, and it is never inside
+ * the card: a card that is a control cannot hold another. The card is drawn in a
+ * wrapper, the article first and the toggle after it as its sibling, so Tab reaches
+ * the card and then its toggle, and pressing the toggle never opens the card. The
+ * wrapper is then the element the caller places, so `className` goes on it. The
+ * toggle says its state with `aria-pressed`, so its `label` is the same words either
+ * way ("Save Warehouse Series 04"). Its glyph is Bookmark, then BookmarkCheck once
+ * saved, on a paper square that turns ink: icons are never filled, so the ground
+ * changes, not the glyph's fill. Both are 44px, so nothing moves when it changes.
  */
 
 export type EventCardVariant = 'event' | 'organizer' | 'brand';
@@ -73,7 +86,19 @@ export interface EventCardProps {
   onClick?: (id: string) => void;
   /** Accessible name for the card as a control. Defaults to `title`. */
   label?: string;
+  /**
+   * A save toggle over the image's corner, beside the card rather than inside it.
+   * `label` names the toggle and stays the same whether saved or not.
+   */
+  save?: EventCardSave;
+  /** On the outermost element: the article, or the wrapper when `save` is set. */
   className?: string;
+}
+
+export interface EventCardSave {
+  saved: boolean;
+  onToggle: () => void;
+  label: string;
 }
 
 export const EventCard: React.FC<EventCardProps> = ({
@@ -92,6 +117,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   action,
   onClick,
   label,
+  save,
   className = '',
 }) => {
   const hasImage = Boolean(image && image !== 'null');
@@ -108,9 +134,9 @@ export const EventCard: React.FC<EventCardProps> = ({
       }
     : undefined;
 
-  return (
+  const card = (
     <article
-      className={['riser-event-card', media === 'flyer' && 'riser-event-card--flyer', className].filter(Boolean).join(' ')}
+      className={['riser-event-card', media === 'flyer' && 'riser-event-card--flyer', !save && className].filter(Boolean).join(' ')}
       onClick={onClick ? () => onClick(id) : undefined}
       onKeyDown={activate}
       role={onClick ? 'button' : undefined}
@@ -163,6 +189,22 @@ export const EventCard: React.FC<EventCardProps> = ({
 
       {action ? <div className="riser-event-card__footer">{action}</div> : null}
     </article>
+  );
+
+  if (!save) return card;
+
+  return (
+    <div className={['riser-event-card-wrap', className].filter(Boolean).join(' ')}>
+      {card}
+      <Button
+        variant={save.saved ? 'ink' : 'paper'}
+        className="riser-event-card__save"
+        aria-pressed={save.saved}
+        aria-label={save.label}
+        onClick={save.onToggle}
+        icon={<Icon as={save.saved ? BookmarkCheck : Bookmark} />}
+      />
+    </div>
   );
 };
 

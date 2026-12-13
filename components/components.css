@@ -1514,6 +1514,25 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 .riser-event-card__features { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .riser-event-card__footer { margin-top: auto; padding: 0 var(--space-5) var(--space-5); }
 
+/* save. The toggle is the card's sibling, not its child, since a card can be a control
+   and a control holds no other; the wrapper is what a grid or a row places, and the card
+   fills it. The toggle sits inside the card's frame on the image's top-right corner, as
+   the badge sits on its top-left: a 44px square (rule 8), paper, then ink once saved.
+   Its focus ring is drawn inside it, where it reads on any image and a row that clips
+   its cards cannot cut it off; on the ink square the ring is paper. */
+.riser-event-card-wrap { position: relative; display: flex; flex-direction: column; }
+.riser-event-card-wrap > .riser-event-card { flex: 1 1 auto; }
+.riser-event-card-wrap:hover > .riser-event-card { border-color: var(--ink); }
+.riser-event-card__save {
+  position: absolute;
+  top: var(--hairline);
+  right: var(--hairline);
+  width: var(--control-height-lg);
+  padding: 0;
+}
+.riser-event-card__save.riser-button--ink { --focus-ring: var(--focus-ring-on-ink); }
+.riser-event-card__save:focus-visible { outline-offset: calc(-2 * var(--rule-heavy)); }
+
 /* Skeleton. A hairline block that pulses in opacity — it does not shimmer, and
    nothing travels across it. */
 .riser-skeleton { background: var(--surface-disabled); animation: riser-pulse 1.4s var(--ease-in-out) infinite; }
