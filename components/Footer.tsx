@@ -59,6 +59,11 @@ const DEFAULT_SOCIAL: FooterSocial[] = [
   { name: 'instagram', href: 'https://instagram.com/riserevents' },
 ];
 
+/* The registered company behind the name, under the copyright on every site. The bank looks
+   for it there, so it is not a prop: an app cannot drop or reword it. */
+const COMPANY =
+  'Riser is a trading name of RISER DIGITAL LTD, registered in Northern Ireland (Company No. NI743704)';
+
 export interface FooterProps {
   /**
    * The lockup, wrapped in whatever the app uses for links. Defaults to a knockout
@@ -172,6 +177,8 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="riser-footer__bottom">
           <p className="riser-footer__copyright">
             © {year} Riser. All rights reserved.
+            <br />
+            {COMPANY}
           </p>
           {legal ? <nav className="riser-footer__legal">{legal}</nav> : null}
         </div>
