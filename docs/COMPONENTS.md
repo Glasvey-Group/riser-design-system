@@ -689,7 +689,8 @@ once saved: icons are never filled, so the ground changes, not the glyph. It say
 state with `aria-pressed`, so `label` is the same words either way, and nothing moves
 when it changes. The wrapper is what a grid or a row places, so `className` goes on it;
 a page rule that named the card as its row's child (`.row > .riser-event-card`) names
-the wrapper's child once the card takes `save`.
+the wrapper's child once the card takes `save`. A long badge wraps, and stops at the
+toggle (v1.36.1).
 
 ```tsx
 <EventCard
