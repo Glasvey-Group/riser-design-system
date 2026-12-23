@@ -701,11 +701,13 @@
   }
 }
 
+/* These two reach only the grid's own rows: one drawn inside an opened row stacks by its own
+   props. `:where` keeps each rule's weight at what it was. */
 @media (max-width: 768px) {
-  .riser-grid--stack-md .riser-grid__head-row { display: none; }
-  .riser-grid--stack-md .riser-grid__row { flex-direction: column; align-items: stretch; padding-block: var(--space-3); padding-right: 0; }
-  .riser-grid--stack-md .riser-grid__cell { width: 100% !important; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-1) 0; overflow: visible; }
-  .riser-grid--stack-md .riser-grid__cell::before {
+  .riser-grid--stack-md > :where(.riser-grid__table) > .riser-grid__head-row { display: none; }
+  .riser-grid--stack-md > :where(.riser-grid__table) > :where(.riser-grid__body) > .riser-grid__row { flex-direction: column; align-items: stretch; padding-block: var(--space-3); padding-right: 0; }
+  .riser-grid--stack-md > :where(.riser-grid__table) > :where(.riser-grid__body) > :where(.riser-grid__row) > .riser-grid__cell { width: 100% !important; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-1) 0; overflow: visible; }
+  .riser-grid--stack-md > :where(.riser-grid__table) > :where(.riser-grid__body) > :where(.riser-grid__row) > .riser-grid__cell::before {
     content: attr(data-label);
     font-family: var(--font-mono);
     font-size: var(--text-label);
@@ -721,30 +723,35 @@
 .riser-grid__record { display: none; min-width: 0; }
 
 @media (max-width: 500px) {
-  .riser-grid--records .riser-grid__row .riser-grid__cell { display: none; }
-  .riser-grid--records .riser-grid__record { display: block; }
+  .riser-grid--records > :where(.riser-grid__table) > :where(.riser-grid__body) > .riser-grid__row > .riser-grid__cell { display: none; }
+  .riser-grid--records > :where(.riser-grid__table) > :where(.riser-grid__body) > :where(.riser-grid__row) > .riser-grid__record { display: block; }
 }
 
 @media (max-width: 768px) {
-  .riser-grid--records.riser-grid--stack-md .riser-grid__row .riser-grid__cell { display: none; }
-  .riser-grid--records.riser-grid--stack-md .riser-grid__record { display: block; }
+  .riser-grid--records.riser-grid--stack-md > :where(.riser-grid__table) > :where(.riser-grid__body) > .riser-grid__row > .riser-grid__cell { display: none; }
+  .riser-grid--records.riser-grid--stack-md > :where(.riser-grid__table) > :where(.riser-grid__body) > :where(.riser-grid__row) > .riser-grid__record { display: block; }
 }
 
 /* A row that opens (`renderOpen`). Its button sits in a strip kept clear at the row's end,
    outside the width the columns are a percentage of, so the header still lines up with the
    cells. In a table row it is a grid row's control, 28px; once the rows have stacked it is
-   44px (rule 8), at the top right of its record. */
-.riser-grid--openable { --grid-toggle: var(--control-height-sm); }
+   44px (rule 8), at the top right of its record. The rows carry the class and each grid sets
+   its own values, so a grid drawn inside an opened row keeps its own layout. */
+.riser-grid--openable {
+  --grid-toggle: var(--control-height-sm);
+  --grid-toggle-bottom: 0;
+  --grid-open-end: var(--space-3);
+}
 
-.riser-grid--openable .riser-grid__head-row,
-.riser-grid--openable .riser-grid__row {
+.riser-grid .riser-grid__openable {
   position: relative;
+  min-height: var(--grid-toggle);
   padding-right: calc(var(--grid-toggle) + var(--space-2));
 }
 
 .riser-grid__toggle-cell {
   position: absolute;
-  inset-block: 0;
+  inset-block: 0 var(--grid-toggle-bottom);
   right: 0;
   display: flex;
   align-items: center;
@@ -765,27 +772,21 @@
 .riser-grid__toggle:hover { color: var(--text-primary); }
 
 /* An open row and its panel are one record, so the hairline goes under the panel. */
-.riser-grid--openable .riser-grid__row--open { border-bottom-color: transparent; }
+.riser-grid__row--open { border-bottom-color: transparent; }
 
 /* An email address is one long word, and it wraps rather than widening a phone's page. */
 .riser-grid__open {
-  padding: var(--space-2) var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--grid-open-end) var(--space-5) var(--space-3);
   border-bottom: var(--hairline) solid var(--border-hairline);
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 500px) {
-  .riser-grid--openable { --grid-toggle: var(--control-height-lg); }
-  .riser-grid--openable .riser-grid__row { min-height: var(--grid-toggle); }
-  .riser-grid__toggle-cell { inset-block: 0 auto; }
-  .riser-grid__open { padding-right: 0; }
+  .riser-grid--openable { --grid-toggle: var(--control-height-lg); --grid-toggle-bottom: auto; --grid-open-end: 0; }
 }
 
 @media (max-width: 768px) {
-  .riser-grid--openable.riser-grid--stack-md { --grid-toggle: var(--control-height-lg); }
-  .riser-grid--openable.riser-grid--stack-md .riser-grid__row { min-height: var(--grid-toggle); }
-  .riser-grid--stack-md .riser-grid__toggle-cell { inset-block: 0 auto; }
-  .riser-grid--stack-md .riser-grid__open { padding-right: 0; }
+  .riser-grid--openable.riser-grid--stack-md { --grid-toggle: var(--control-height-lg); --grid-toggle-bottom: auto; --grid-open-end: 0; }
 }
 
 /* ================================================== Pagination */

@@ -333,7 +333,7 @@ renderRecord?: (row) => ReactNode    // how a row is drawn once stacked (v1.32.0
 onQueryChange?: (query: DataGridQuery) => void   // the caller's server answers search, filter and sort
 defaultSort?: { key: string; direction: 'asc' | 'desc' }   // in force before a header is pressed
 controls?: ReactNode                 // the caller's own, before the filter and the search field
-busy?: boolean                       // aria-busy on the rows while a page loads; they stay drawn
+busy?: boolean                       // aria-busy while a page loads; the rows stay drawn
 openId?: string | null               // the open row's id; the caller holds it
 onOpenChange?: (id: string | null) => void
 renderOpen?: (row) => ReactNode      // what a row opens to show, under itself
@@ -392,17 +392,23 @@ a grid without one counts results.
 
 `onQueryChange` (v1.37.0) hands search, the filter and sorting to the caller's server. The
 grid then draws `data` as given and reports what was asked: a search 300ms after the last
-key, a filter or a sort at once, taking a search still waiting with it. It does not report on
-mount, nor the same query twice. Use it with `showPagination`, not `paginate`. Going back to
-page one on a new query is the caller's, because the caller holds the page: the grid does not
-call `onPageChange` for it. With `data` empty the grid says `No results for "…"` while
-something is typed, and `emptyMessage` otherwise.
+key, a filter or a sort at once, taking a search still waiting with it. It does not report
+on mount, nor the same query twice. Use it with `showPagination`, not `paginate`. Going
+back to page one on a new query is the caller's, because the caller holds the page: the
+grid does not call `onPageChange` for it. With `data` empty the grid says `No results for
+"…"` while something is typed, and `emptyMessage` otherwise. While a new search is waiting
+for its answer that text can name a search the server has not answered yet. `busy` marks
+an empty grid as busy too but keeps its message, so show a loading state of your own
+before the first answer. Answers can arrive out of order: ignore one older than the latest
+query.
 
-`defaultSort` only says which order is in force; with `onQueryChange` the first page must
-already come in it. A third press on a header sorts by nothing (`sortKey: null`), and the
-server chooses that order. Give the default's column a `sortFirst` of the same direction, or
-its first press goes straight to unsorted. A stacked grid has no headers, so a phone sorts
-only if `controls` offers it.
+`defaultSort` is read once, when the grid mounts. It only says which order is in force;
+with `onQueryChange` the first page must already come in it. A third press on a header
+sorts by nothing (`sortKey: null`), and the server chooses that order. Give the default's
+column a `sortFirst` of the same direction, or its first press goes straight to unsorted.
+A stacked grid has no headers, so a phone sorts only if `controls` offers it. The grid
+keeps its own search and sort, so a page that swaps its columns for another view gives the
+grid a `key` per view.
 
 `renderOpen` (v1.37.0) opens a row in place under itself (rule 12). Each row ends in a button
 named by `openLabel`: 28px in a table row, 44px at the record's top right once the rows have

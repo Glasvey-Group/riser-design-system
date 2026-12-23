@@ -145,7 +145,7 @@ export interface DataGridProps {
   defaultSort?: { key: string; direction: 'asc' | 'desc' };
   /** The caller's own controls, drawn before the filter and the search field. */
   controls?: React.ReactNode;
-  /** A page is loading. The rows stay drawn. */
+  /** A page is loading. The rows stay drawn; an empty grid still shows its message. */
   busy?: boolean;
   /** The id of the row that is open. The caller holds it, so each row needs an `id`. */
   openId?: string | null;
@@ -195,12 +195,14 @@ const sameQuery = (a: DataGridQuery, b: DataGridQuery) =>
 interface OpenableRowProps extends React.HTMLAttributes<HTMLDivElement> {
   open: boolean;
   label: string;
+  /** How many cells the row has, for the panel's one cell to span. */
+  span: number;
   onToggle: () => void;
   renderPanel: () => React.ReactNode;
 }
 
 /** A row, the button at its end and the panel under it. */
-const OpenableRow: React.FC<OpenableRowProps> = ({ open, label, onToggle, renderPanel, children, ...row }) => {
+const OpenableRow: React.FC<OpenableRowProps> = ({ open, label, span, onToggle, renderPanel, children, ...row }) => {
   const panelId = useId();
   // A closed panel draws nothing, so a page of rows does not ask for every row's detail.
   // What it held stays until it has finished closing.
@@ -227,7 +229,7 @@ const OpenableRow: React.FC<OpenableRowProps> = ({ open, label, onToggle, render
       {/* A row of its own, because a table holds only rows. Closed, it is not there to be
           counted as one. */}
       <div role="row" aria-hidden={!open || undefined}>
-        <div role="cell">
+        <div role="cell" aria-colspan={span}>
           <Expander id={panelId} open={open} onClosed={() => setDrawn(false)}>
             {drawn ? <div className="riser-grid__open">{renderPanel()}</div> : null}
           </Expander>
@@ -319,6 +321,11 @@ export const DataGrid: React.FC<DataGridProps> = ({
       return width !== null && width > 0;
     });
   }, [columns, windowWidth]);
+
+  // A row's cells, its button's among them. Stacked with `renderRecord`, the record is the
+  // only other one drawn.
+  const isStacked = windowWidth > 0 && windowWidth <= (stack === 'md' ? 768 : 500);
+  const rowSpan = isStacked && renderRecord ? 2 : visibleColumns.length + 1;
 
   const filtered = useMemo(() => {
     if (serverAnswers) return data;
@@ -481,17 +488,17 @@ export const DataGrid: React.FC<DataGridProps> = ({
       {notice}
 
       {isEmpty ? (
-        <div className="riser-grid__empty">
+        <div className="riser-grid__empty" aria-busy={busy || undefined}>
           <p className="riser-label">{emptyMessage}</p>
         </div>
       ) : noResults ? (
-        <div className="riser-grid__empty">
+        <div className="riser-grid__empty" aria-busy={busy || undefined}>
           <p className="riser-label">No results for “{query}”</p>
         </div>
       ) : (
         <>
           <div className="riser-grid__table" role="table">
-            <div className="riser-grid__head-row" role="row">
+            <div className={['riser-grid__head-row', renderOpen && 'riser-grid__openable'].filter(Boolean).join(' ')} role="row">
               {visibleColumns.map((column) => (
                 <div
                   key={column.key}
@@ -547,6 +554,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
                     'riser-grid__row',
                     clickable && 'riser-grid__row--clickable',
                     isActive && 'riser-grid__row--active',
+                    renderOpen && 'riser-grid__openable',
                     isOpen && 'riser-grid__row--open',
                   ].filter(Boolean).join(' '),
                   onClick: (event: React.MouseEvent) => handleRowClick(row, event),
@@ -574,6 +582,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
                     {...rowProps}
                     open={isOpen}
                     label={openLabel?.(row) ?? 'Details'}
+                    span={rowSpan}
                     onToggle={() => onOpenChange?.(isOpen ? null : String(row.id))}
                     renderPanel={() => renderOpen(row)}
                   >
