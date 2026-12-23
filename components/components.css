@@ -2142,20 +2142,11 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 }
 .riser-chart__column:last-of-type { --chart-column-width: 100%; min-width: var(--hairline); }
 
-/* Browsers round every column to a 64th of a pixel, and over a few hundred that adds up to
-   as much as three pixels past the plot. From ninety columns, about where a phone runs out
-   of pixels for them, the plot is clipped. The last column is then at least a few pixels
-   wide, a hairline and ground after it where its neighbours are narrower than that, so the
-   clip never takes the whole of the latest day. LineChart's plot has no columns and is not
-   clipped: its squares may hang over the edge. The ticks are clipped from thirty, where
-   the last of them no longer holds a label. */
-.riser-chart__plot:has(> .riser-chart__column:nth-child(90)),
+/* Browsers round every tick to a 64th of a pixel, and over a few hundred that adds up to
+   pixels past the plot. They are clipped from thirty, where the last tick no longer holds
+   a label. The plot is not: the clip would take the latest days, and making room for them
+   would move every column from under its point in a stack. */
 .riser-chart__ticks:has(> .riser-chart__tick:nth-child(30)) { overflow-x: clip; }
-.riser-chart__column:last-of-type:nth-child(n + 90) {
-  /* The whole column where it is wider than that ground, a hairline where it is not. */
-  --chart-column-width: min(100%, max(var(--hairline), (100% - var(--space-1)) * 99));
-  min-width: var(--space-1);
-}
 
 /* The chosen column is marked by a band of ground behind it, not by a colour. */
 .riser-chart__column::before {
