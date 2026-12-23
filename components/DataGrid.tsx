@@ -103,6 +103,12 @@ export interface DataGridProps {
    * reads "24 CAMPAIGNS". Without it the count is of results.
    */
   countNoun?: [string, string];
+  /**
+   * How the count is written. Without it the count is in the locale of whatever draws it,
+   * and a server and a browser can differ, which fails hydration. A grid drawn on the
+   * server passes one that does not depend on the runtime's locale.
+   */
+  formatCount?: (count: number) => string;
   /** 1-indexed. */
   activePageNumber?: number;
   onPageChange?: (pageIndex: number) => void;
@@ -147,6 +153,12 @@ export interface DataGridProps {
   controls?: React.ReactNode;
   /** A page is loading. The rows stay drawn; an empty grid still shows its message. */
   busy?: boolean;
+  /**
+   * The caller's read for the current query failed, and the caller says so itself, in
+   * `notice`. An empty grid then draws neither "No results for …" nor `emptyMessage`, since
+   * neither is known to be true. Rows it is given are drawn as ever.
+   */
+  failed?: boolean;
   /** The id of the row that is open. The caller holds it, so each row needs an `id`. */
   openId?: string | null;
   /** The row to open, or null when the open one is closed. */
@@ -248,6 +260,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
   paginate = false,
   totalCount = 0,
   countNoun = ['result', 'results'],
+  formatCount,
   activePageNumber = 1,
   onPageChange,
   emptyMessage = 'No data available',
@@ -265,6 +278,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
   defaultSort,
   controls,
   busy,
+  failed = false,
   openId,
   onOpenChange,
   renderOpen,
@@ -456,7 +470,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
         <div className="riser-grid__heading">
           <h2 className="riser-grid__title">{title}</h2>
           {paged && count > 0 ? (
-            <span className="riser-grid__count">{count.toLocaleString()} {count === 1 ? countNoun[0] : countNoun[1]}</span>
+            <span className="riser-grid__count">{formatCount ? formatCount(count) : count.toLocaleString()} {count === 1 ? countNoun[0] : countNoun[1]}</span>
           ) : null}
         </div>
 
@@ -487,7 +501,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
 
       {notice}
 
-      {isEmpty ? (
+      {failed && (isEmpty || noResults) ? null : isEmpty ? (
         <div className="riser-grid__empty" aria-busy={busy || undefined}>
           <p className="riser-label">{emptyMessage}</p>
         </div>

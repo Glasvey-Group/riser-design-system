@@ -759,6 +759,19 @@
       </div>
       <span class="spec-caption">A row that opens in place (<span class="riser-data">renderOpen</span>), the first one open. The button at its end is 28px here and 44px once the rows have stacked. The list is the server's: it answers the search and the sort through <span class="riser-data">onQueryChange</span>, and Export is the screen's own, passed as <span class="riser-data">controls</span>.</span>
     </div>
+
+    <div class="riser-card" style="margin-top:var(--space-5)">
+      <div class="riser-grid">
+        <div class="riser-grid__header">
+          <div class="riser-grid__heading"><h2 class="riser-grid__title">Orders</h2></div>
+          <div class="riser-grid__controls">
+            <div class="riser-search"><input type="search" class="riser-input" value="aye" placeholder="Name or email" aria-label="Search Orders"></div>
+          </div>
+        </div>
+        <div class="riser-notice riser-notice--error" role="status"><div class="riser-notice__text">The orders couldn't be loaded. <button type="button" class="riser-button riser-button--secondary riser-button--lg">Try again</button></div></div>
+      </div>
+      <span class="spec-caption">A read that failed (<span class="riser-data">failed</span>). The screen says so in <span class="riser-data">notice</span>, and the grid adds no "No results" line under it, because nobody knows that yet.</span>
+    </div>
   </section>
 
   <!-- STATCARD ACTION -->

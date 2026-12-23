@@ -340,6 +340,8 @@ onQueryChange?: (query: DataGridQuery) => void   // the caller's server answers 
 defaultSort?: { key: string; direction: 'asc' | 'desc' }   // in force before a header is pressed
 controls?: ReactNode                 // the caller's own, before the filter and the search field
 busy?: boolean                       // aria-busy while a page loads; the rows stay drawn
+failed?: boolean                     // the read for the current query failed, and `notice` says so
+formatCount?: (count: number) => string   // how the count is written; default count.toLocaleString()
 openId?: string | null               // the open row's id; the caller holds it
 onOpenChange?: (id: string | null) => void
 renderOpen?: (row) => ReactNode      // what a row opens to show, under itself
@@ -407,6 +409,16 @@ for its answer that text can name a search the server has not answered yet. `bus
 an empty grid as busy too but keeps its message, so show a loading state of your own
 before the first answer. Answers can arrive out of order: ignore one older than the latest
 query.
+
+`failed` (v1.37.0) is for a read that did not come back. The page says so itself, in `notice`
+with its own Try again, and passes `failed` until a read succeeds. With `data` empty the
+grid then draws neither `No results for "…"` nor `emptyMessage`, which nobody knows to be
+true, and nothing in their place. The title, the controls and the search field stay, and
+rows it is given are drawn as ever.
+
+A grid drawn on the server passes `formatCount` (v1.37.0), a formatter that does not depend
+on the runtime's locale. Without one the count is `count.toLocaleString()`: the server writes
+"1,234", a browser in German "1.234", and React fails to hydrate the page.
 
 `defaultSort` is read once, when the grid mounts. It only says which order is in force;
 with `onQueryChange` the first page must already come in it. A third press on a header
