@@ -2142,6 +2142,21 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 }
 .riser-chart__column:last-of-type { --chart-column-width: 100%; min-width: var(--hairline); }
 
+/* Browsers round every column to a 64th of a pixel, and over a few hundred that adds up to
+   as much as three pixels past the plot. From ninety columns, about where a phone runs out
+   of pixels for them, the plot is clipped. The last column is then at least a few pixels
+   wide, a hairline and ground after it where its neighbours are narrower than that, so the
+   clip never takes the whole of the latest day. LineChart's plot has no columns and is not
+   clipped: its squares may hang over the edge. The ticks are clipped from thirty, where
+   the last of them no longer holds a label. */
+.riser-chart__plot:has(> .riser-chart__column:nth-child(90)),
+.riser-chart__ticks:has(> .riser-chart__tick:nth-child(30)) { overflow-x: clip; }
+.riser-chart__column:last-of-type:nth-child(n + 90) {
+  /* The whole column where it is wider than that ground, a hairline where it is not. */
+  --chart-column-width: min(100%, max(var(--hairline), (100% - var(--space-1)) * 99));
+  min-width: var(--space-1);
+}
+
 /* The chosen column is marked by a band of ground behind it, not by a colour. */
 .riser-chart__column::before {
   content: "";
@@ -2200,24 +2215,28 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 .riser-chart__mark { top: 100%; width: var(--rule-heavy); height: var(--space-2); background: var(--text-primary); }
 
 /* A label sits under its point where there is room, and starts at its tick, as a
-   column's does, where there is not. */
-.riser-chart--line .riser-chart__tick { display: flex; justify-content: safe center; }
-.riser-chart--line .riser-chart__tick-label { position: static; }
+   column's does, where there is not. In a stack a column's label does the same, so a day
+   is named at one place in both charts. */
+.riser-chart--line .riser-chart__tick,
+.riser-chart-stack > .riser-chart .riser-chart__tick { display: flex; justify-content: safe center; }
+.riser-chart--line .riser-chart__tick-label,
+.riser-chart-stack > .riser-chart .riser-chart__tick-label { position: static; }
 
 /* ================================================== Chart stack
    Charts of the same days, one above another. Each chart's axis is as wide as its own
    labels, so on its own the plot under "100" starts further in than the plot under "4",
    and a day's column sits under another day's point. In a stack every axis is as wide as
-   the widest. Without subgrid the charts are drawn as they are outside one. */
+   the widest. Only a chart that is the stack's own child takes part: one wrapped in
+   something else, and any chart without subgrid, keeps its own axis. */
 
 .riser-chart-stack { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
 
 @supports (grid-template-columns: subgrid) {
   .riser-chart-stack { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5) var(--space-2); }
   .riser-chart-stack > *,
-  .riser-chart-stack .riser-chart__frame,
-  .riser-chart-stack .riser-chart__readout { grid-column: 1 / -1; min-width: 0; }
+  .riser-chart-stack > .riser-chart > .riser-chart__frame,
+  .riser-chart-stack > .riser-chart > .riser-chart__readout { grid-column: 1 / -1; min-width: 0; }
   .riser-chart-stack > .riser-chart,
-  .riser-chart-stack .riser-chart__frame { display: grid; grid-template-columns: subgrid; }
+  .riser-chart-stack > .riser-chart > .riser-chart__frame { display: grid; grid-template-columns: subgrid; }
   .riser-chart-stack > .riser-chart { gap: var(--space-4) var(--space-2); }
 }

@@ -51,7 +51,8 @@ export interface LineChartProps {
   marks?: LineChartMark[];
   /** The readout's heading while no point is chosen: "So far". */
   periodLabel?: string;
-  /** Label every nth point on the axis. Defaults to five labels at most. */
+  /** Label every nth point on the axis. Defaults to five labels at most. A last label
+      with less than a full interval after it is left out. */
   tickEvery?: number;
   formatValue?: (value: number) => string;
   /** Shown in the plot when there is no value above zero. */
@@ -59,8 +60,15 @@ export interface LineChartProps {
   className?: string;
 }
 
-/** What the readout and the table say where a series has no value. */
-const NO_VALUE = '–';
+/** Where a series has no value the readout draws a dash, which many screen readers skip, so
+    the words are there to be read. The hidden table holds the words alone. */
+const NO_VALUE = 'No value';
+const noValueDrawn = (
+  <>
+    <span aria-hidden="true">–</span>
+    <span className="riser-visually-hidden">{NO_VALUE}</span>
+  </>
+);
 
 const percent = (ratio: number) => Number((ratio * 100).toFixed(2));
 
@@ -113,7 +121,7 @@ export const LineChart: React.FC<LineChartProps> = ({
   }, [data, series]);
 
   const left = (index: number) => `${percent((index + 0.5) / data.length)}%`;
-  const format = (value: number | null) => (value == null ? NO_VALUE : formatValue(value));
+  const format = <T,>(value: number | null, missing: T) => (value == null ? missing : formatValue(value));
   const marksAt = (index: number) =>
     marks.filter((mark) => mark.index === index).map((mark) => mark.label).join(', ');
 
@@ -134,10 +142,10 @@ export const LineChart: React.FC<LineChartProps> = ({
       legend={lines.map((line) => ({
         label: line.label,
         tone: line.dashed ? 'open' : line.tone,
-        value: format(chosen != null ? line.values[chosen] : line.last),
+        value: format(chosen != null ? line.values[chosen] : line.last, noValueDrawn),
       }))}
       columns={[
-        ...lines.map((line) => ({ label: line.label, cell: (index: number) => format(line.values[index]) })),
+        ...lines.map((line) => ({ label: line.label, cell: (index: number) => format(line.values[index], NO_VALUE) })),
         ...(marks.length > 0 ? [{ label: 'Marks', cell: marksAt }] : []),
       ]}
       className={['riser-chart--line', className].filter(Boolean).join(' ')}

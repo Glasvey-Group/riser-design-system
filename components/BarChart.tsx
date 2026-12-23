@@ -45,7 +45,8 @@ export interface BarChartProps {
   data: BarChartDatum[];
   /** The readout's heading while no column is chosen: "30 days". */
   periodLabel?: string;
-  /** Label every nth column on the axis. Defaults to five labels at most. */
+  /** Label every nth column on the axis. Defaults to five labels at most. A last label
+      with less than a full interval after it is left out. */
   tickEvery?: number;
   formatValue?: (value: number) => string;
   /** Shown in the plot when every value is zero. */

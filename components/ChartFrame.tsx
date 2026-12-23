@@ -133,7 +133,8 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
         </div>
       </div>
 
-      <figcaption className="riser-chart__readout" aria-live="polite">
+      {/* Atomic: a figure that repeats from one day to the next is still read with its day. */}
+      <figcaption className="riser-chart__readout" aria-live="polite" aria-atomic="true">
         <span className="riser-label riser-label--ink">{readoutLabel}</span>
         <Legend items={legend} />
         {readoutNote ? <span className="riser-chart__note">{readoutNote}</span> : null}
