@@ -2238,7 +2238,14 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 .riser-chart__tick-label { position: absolute; top: 0; left: 0; white-space: nowrap; }
 
 .riser-chart__readout { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
-.riser-chart__note { font-size: var(--text-small); color: var(--text-secondary); }
+.riser-chart__note { font-size: var(--text-small); color: var(--text-secondary);overflow-wrap: anywhere; }
+
+/* A LineChart with marks. Every reading that decides the readout's height lies in one cell,
+   so it is always as tall as the tallest at this width, and choosing a point moves nothing
+   under the chart. Only the first is seen. */
+.riser-chart__readout--holds { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.riser-chart__reading { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+.riser-chart__reading--held { visibility: hidden; }
 
 /* ================================================== LineChart
    BarChart's frame with a line in the plot. Everything in the plot is placed over it, so

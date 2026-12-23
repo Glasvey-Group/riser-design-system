@@ -29,6 +29,14 @@ export interface ChartTableColumn {
   cell: (index: number) => string;
 }
 
+/** What the readout says for one place along the plot, or for none. */
+export interface ChartReading {
+  label: string;
+  legend: LegendItem[];
+  /** A line after the figures. */
+  note?: string;
+}
+
 export interface ChartFrameProps {
   title: string;
   /** What the arrow keys move along, for the plot's accessible name. */
@@ -42,16 +50,24 @@ export interface ChartFrameProps {
   onActiveChange: React.Dispatch<React.SetStateAction<number | null>>;
   /** Drawn over the plot when set. */
   emptyMessage?: string;
-  readoutLabel: string;
-  legend: LegendItem[];
-  /** A line after the figures. */
-  readoutNote?: string;
+  reading: ChartReading;
+  /** Readings the readout keeps room for, so choosing a place never moves the page under
+      the chart. Without any, the readout is as tall as what it says. */
+  heldReadings?: ChartReading[];
   /** The hidden table's columns, after the period. */
   columns: ChartTableColumn[];
   className?: string;
   /** The marks. */
   children?: React.ReactNode;
 }
+
+const ReadingParts: React.FC<{ reading: ChartReading }> = ({ reading }) => (
+  <>
+    <span className="riser-label riser-label--ink">{reading.label}</span>
+    <Legend items={reading.legend} />
+    {reading.note ? <span className="riser-chart__note">{reading.note}</span> : null}
+  </>
+);
 
 export const ChartFrame: React.FC<ChartFrameProps> = ({
   title,
@@ -61,14 +77,14 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
   tickEvery,
   onActiveChange,
   emptyMessage,
-  readoutLabel,
-  legend,
-  readoutNote,
+  reading,
+  heldReadings = [],
   columns,
   className = '',
   children,
 }) => {
   const count = labels.length;
+  const holds = heldReadings.length > 0;
   const every = tickEvery ?? Math.max(1, Math.ceil(count / 5));
   /* A label takes the room up to the next one, so one that starts too near the end for
      that is left out: at 320px it ran off the page. */
@@ -134,10 +150,22 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
       </div>
 
       {/* Atomic: a figure that repeats from one day to the next is still read with its day. */}
-      <figcaption className="riser-chart__readout" aria-live="polite" aria-atomic="true">
-        <span className="riser-label riser-label--ink">{readoutLabel}</span>
-        <Legend items={legend} />
-        {readoutNote ? <span className="riser-chart__note">{readoutNote}</span> : null}
+      <figcaption
+        className={holds ? 'riser-chart__readout riser-chart__readout--holds' : 'riser-chart__readout'}
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {holds ? (
+          <>
+            <div className="riser-chart__reading"><ReadingParts reading={reading} /></div>
+            {/* Neither seen nor read out. */}
+            {heldReadings.map((held, at) => (
+              <div key={at} className="riser-chart__reading riser-chart__reading--held" aria-hidden="true">
+                <ReadingParts reading={held} />
+              </div>
+            ))}
+          </>
+        ) : <ReadingParts reading={reading} />}
       </figcaption>
 
       {/* The wrapper is what hides it: a table sizes itself to its content whatever width

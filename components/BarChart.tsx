@@ -93,12 +93,14 @@ export const BarChart: React.FC<BarChartProps> = ({
       tickEvery={tickEvery}
       onActiveChange={setActive}
       emptyMessage={isEmpty ? emptyMessage : undefined}
-      readoutLabel={chosen ? chosen.label : periodLabel}
-      legend={series.map((s) => ({
-        label: s.label,
-        tone: s.tone,
-        value: formatValue(chosen ? chosen.values[s.key] ?? 0 : seriesTotals[s.key] ?? 0),
-      }))}
+      reading={{
+        label: chosen ? chosen.label : periodLabel,
+        legend: series.map((s) => ({
+          label: s.label,
+          tone: s.tone,
+          value: formatValue(chosen ? chosen.values[s.key] ?? 0 : seriesTotals[s.key] ?? 0),
+        })),
+      }}
       columns={series.map((s) => ({
         label: s.label,
         cell: (index) => formatValue(data[index].values[s.key] ?? 0),

@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ChartFrame, defaultFormat, niceMax } from './ChartFrame';
+import type { ChartReading } from './ChartFrame';
 
 /**
  * LineChart — a running figure over time: tickets sold so far, day by day.
@@ -70,6 +71,27 @@ const noValueDrawn = (
   </>
 );
 
+const lengthOf = (value: React.ReactNode) => (typeof value === 'string' ? value.length : 1);
+
+/**
+ * The readings that decide how tall the readout can get: the one at rest; one made of the
+ * widest label and the widest figures, which stands for every point without a mark, as both
+ * are mono and as wide as they are long; and each one with a mark, because a mark's name is
+ * set in a proportional face and only the browser knows where it wraps.
+ */
+const tallestReadings = (rest: ChartReading, points: ChartReading[]): ChartReading[] => {
+  const widest = points.reduce<ChartReading>(
+    (most, point) => ({
+      label: point.label.length > most.label.length ? point.label : most.label,
+      legend: most.legend.map((item, at) =>
+        lengthOf(point.legend[at].value) > lengthOf(item.value) ? point.legend[at] : item
+      ),
+    }),
+    rest
+  );
+  return [rest, widest, ...points.filter((point) => point.note)];
+};
+
 const percent = (ratio: number) => Number((ratio * 100).toFixed(2));
 
 export const LineChart: React.FC<LineChartProps> = ({
@@ -128,6 +150,16 @@ export const LineChart: React.FC<LineChartProps> = ({
   /* Data can shrink under a chosen point when a page refreshes. */
   const chosen = active != null && active < data.length ? active : null;
 
+  const readingAt = (index: number | null): ChartReading => ({
+    label: index != null ? data[index].label : periodLabel,
+    note: index != null ? marksAt(index) : undefined,
+    legend: lines.map((line) => ({
+      label: line.label,
+      tone: line.dashed ? 'open' : line.tone,
+      value: format(index != null ? line.values[index] : line.last, noValueDrawn),
+    })),
+  });
+
   return (
     <ChartFrame
       title={title}
@@ -137,13 +169,8 @@ export const LineChart: React.FC<LineChartProps> = ({
       tickEvery={tickEvery}
       onActiveChange={setActive}
       emptyMessage={isEmpty ? emptyMessage : undefined}
-      readoutLabel={chosen != null ? data[chosen].label : periodLabel}
-      readoutNote={chosen != null ? marksAt(chosen) : undefined}
-      legend={lines.map((line) => ({
-        label: line.label,
-        tone: line.dashed ? 'open' : line.tone,
-        value: format(chosen != null ? line.values[chosen] : line.last, noValueDrawn),
-      }))}
+      reading={readingAt(chosen)}
+      heldReadings={marks.length > 0 ? tallestReadings(readingAt(null), data.map((_, index) => readingAt(index))) : undefined}
       columns={[
         ...lines.map((line) => ({ label: line.label, cell: (index: number) => format(line.values[index], NO_VALUE) })),
         ...(marks.length > 0 ? [{ label: 'Marks', cell: marksAt }] : []),

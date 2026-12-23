@@ -240,9 +240,10 @@ plots share both edges, so a day's point is over that day's column:
 Each chart is a direct child, with the same number of points and the same `tickEvery`. One
 wrapped in a `div` keeps its own axis, so put a heading in the stack beside the charts, not
 around one; any other child takes the full width. Add no margin between them. A browser
-without subgrid gives each chart its own axis. Up to 200 days a point is within 1.5px of the
-middle of its column; at 400 it can be about 3px off at the far end, because browsers round
-each column's width.
+without subgrid gives each chart its own axis. Measured from 320 to 1280px wide, a point is
+within 2px of the middle of its column up to 120 days (1.1px up to 30; the worst, 1.89px, is
+120 days at 959px). At 400 days it can be about 3px off, at 320 and 1280px, because browsers
+round each column's width.
 
 **The labels under a plot** follow one rule in both charts (v1.37.0): every nth place is
 labelled, the first always, and a label with less than a full interval after it is left out.
@@ -257,6 +258,11 @@ first. At 320px it starts to close past about 90 columns and is gone by about 26
 columns read as one shape. A column is at least 1px wide. Up to 400 is tested. The box needs
 padding of its own, as `Card` gives: in a scrolling box with none, a `BarChart` of 200 columns
 or more can add 2 to 3px of scroll, and one of 66 or more can add 1px at some widths.
+
+**Choosing a point never changes the height of a `LineChart` with marks** (v1.37.0). Its readout
+is always as tall as its tallest reading at that width, so where a mark's name wraps, as on a
+phone, there is room held under the figures at rest, and none where every reading fits one
+line. No name is cut. A chart with no marks is as tall as what it says.
 
 A chart's readout is announced whole when the chosen place changes (v1.37.0), so a figure
 that repeats from one day to the next is still read with its day.
