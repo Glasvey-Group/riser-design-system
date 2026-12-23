@@ -2156,3 +2156,37 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 .riser-chart__tick-label { position: absolute; top: 0; left: 0; white-space: nowrap; }
 
 .riser-chart__readout { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+.riser-chart__note { font-size: var(--text-small); color: var(--text-secondary); }
+
+/* ================================================== LineChart
+   BarChart's frame with a line in the plot. Everything in the plot is placed over it, so
+   nothing here is sized by the row it sits in: Safari gives an svg with a percentage
+   height in an auto row its own height, not the row's. The svg stretches with the plot
+   and the stroke does not. */
+
+.riser-chart__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* Bevel, not miter: a miter runs past a sharp peak and draws a value that is not there. */
+.riser-chart__line { fill: none; stroke-width: var(--rule-heavy); stroke-linejoin: bevel; vector-effect: non-scaling-stroke; }
+.riser-chart__line--solid  { stroke: var(--text-primary); }
+.riser-chart__line--soft   { stroke: var(--slate); }
+.riser-chart__line--dashed { stroke-dasharray: var(--space-2) var(--space-1); }
+
+.riser-chart__chosen,
+.riser-chart__point,
+.riser-chart__mark { position: absolute; transform: translateX(-50%); pointer-events: none; }
+
+/* The chosen point is a rule down to its day. A band of ground, as a column has, is under
+   a pixel wide once there are a few hundred points. */
+.riser-chart__chosen { inset-block: 0; width: var(--hairline); background: var(--text-secondary); }
+.riser-chart__point { width: var(--space-2); height: var(--space-2); transform: translate(-50%, 50%); }
+
+/* Under the baseline, in the gap above the axis labels. */
+.riser-chart__mark { top: 100%; width: var(--rule-heavy); height: var(--space-2); background: var(--text-primary); }
+
+/* No gaps: the ticks are places along a line, not columns, and the gaps between four
+   hundred of them are wider than a phone. A label sits under its point where there is
+   room, and starts at its tick, as a column's does, where there is not. */
+.riser-chart--line .riser-chart__ticks { gap: 0; }
+.riser-chart--line .riser-chart__tick { display: flex; justify-content: safe center; }
+.riser-chart--line .riser-chart__tick-label { position: static; }

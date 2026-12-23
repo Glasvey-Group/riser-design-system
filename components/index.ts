@@ -43,6 +43,9 @@ export type { MeterProps, MeterSegment } from './Meter';
 export { BarChart } from './BarChart';
 export type { BarChartProps, BarChartSeries, BarChartDatum } from './BarChart';
 
+export { LineChart } from './LineChart';
+export type { LineChartProps, LineChartSeries, LineChartPoint, LineChartMark } from './LineChart';
+
 export {
   StatusBadge,
   CAMPAIGN_STATUS,
