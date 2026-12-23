@@ -70,11 +70,9 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
 }) => {
   const count = labels.length;
   const every = tickEvery ?? Math.max(1, Math.ceil(count / 5));
-  /* A label takes the room up to the next one. On a line chart one that starts too near
-     the end for that is left out: at 320px it ran off the page. A BarChart still draws it,
-     as it always has. */
-  const isLabelled = (index: number) =>
-    index % every === 0 && (part === 'column' || index === 0 || index + every <= count);
+  /* A label takes the room up to the next one, so one that starts too near the end for
+     that is left out: at 320px it ran off the page. */
+  const isLabelled = (index: number) => index % every === 0 && (index === 0 || index + every <= count);
 
   const pick = (event: React.PointerEvent<HTMLDivElement>) => {
     if (count === 0) return;

@@ -600,6 +600,39 @@
         <span class="spec-caption">Two series: ink counts, slate is compared with it, and dashed is a projection. The second starts where the first ends. Until a point is chosen the legend reads each line's last value.</span>
       </div>
     </div>
+
+    <div class="riser-card" style="margin-top:var(--space-5)">
+      <div class="riser-card__header"><h2 class="riser-card__title">Sales over time</h2></div>
+        <div class="riser-chart-stack">
+          <figure class="riser-chart riser-chart--line">
+            <div class="riser-chart__frame">
+              <div class="riser-chart__axis"><span>200</span><span>100</span><span>0</span></div>
+              <div class="riser-chart__body">
+                <div class="riser-chart__plot"><svg class="riser-chart__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="riser-chart__line riser-chart__line--solid" d="M6.25 69L18.75 67.5L31.25 65.5L43.75 65.5L56.25 63L68.75 59.5L81.25 55L93.75 49"/></svg></div>
+                <div class="riser-chart__ticks"><span class="riser-chart__tick"><span class="riser-chart__tick-label">21 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"><span class="riser-chart__tick-label">25 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span></div>
+              </div>
+            </div>
+            <figcaption class="riser-chart__readout">
+              <span class="riser-label riser-label--ink">Latest</span>
+              <ul class="riser-legend"><li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--solid"></span><span class="riser-legend__label">Tickets sold</span><span class="riser-legend__value">102</span></li></ul>
+            </figcaption>
+          </figure>
+          <figure class="riser-chart">
+            <div class="riser-chart__frame">
+              <div class="riser-chart__axis"><span>20</span><span>10</span><span>0</span></div>
+              <div class="riser-chart__body">
+                <div class="riser-chart__plot"><div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:10%"></span></div><div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:15%"></span></div><div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:20%"></span></div><div class="riser-chart__column"></div><div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:25%"></span></div><div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:35%"></span></div><div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:45%"></span></div><div class="riser-chart__column"><span class="riser-chart__bar riser-chart-tone--solid" style="height:60%"></span></div></div>
+                <div class="riser-chart__ticks"><span class="riser-chart__tick"><span class="riser-chart__tick-label">21 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"><span class="riser-chart__tick-label">25 Nov</span></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span><span class="riser-chart__tick"></span></div>
+              </div>
+            </div>
+            <figcaption class="riser-chart__readout">
+              <span class="riser-label riser-label--ink">8 days</span>
+              <ul class="riser-legend"><li class="riser-legend__item"><span class="riser-legend__swatch riser-chart-tone--solid"></span><span class="riser-legend__label">Tickets a day</span><span class="riser-legend__value">42</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      <span class="spec-caption">Two charts of the same days in a <span class="riser-data">riser-chart-stack</span>. Both axes are as wide as the wider one, so each day's point is over that day's column.</span>
+    </div>
   </section>
 
   <!-- FILTER ITEMS, DATAGRID RECORD -->

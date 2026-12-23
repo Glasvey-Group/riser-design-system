@@ -2108,7 +2108,6 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
   position: relative;
   display: flex;
   align-items: stretch;
-  gap: var(--rule-heavy);
   height: calc(var(--space-8) * 3);
   border-bottom: var(--hairline) solid var(--ink);
   touch-action: pan-y;
@@ -2125,20 +2124,37 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 .riser-chart__plot::before { top: 0; }
 .riser-chart__plot::after  { top: 50%; }
 
+/* A column's basis is the gap after it, and the last has none. A flex gap never shrinks:
+   at two hundred columns the gaps alone were wider than a phone, and the page grew. */
+.riser-chart__column,
+.riser-chart__tick { position: relative; flex: 1 1 var(--rule-heavy); min-width: 0; }
+.riser-chart__column:last-of-type,
+.riser-chart__tick:last-of-type { flex-basis: 0; }
+
+/* What is drawn stops short of the gap. Once that would leave under a pixel the gap gives
+   way instead, and there is none left when a whole column is a pixel or less. */
 .riser-chart__column {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
+  --chart-column-width: max(100% - var(--rule-heavy), min(100%, var(--hairline)));
+  z-index: 0;
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-start;
-  transition: background-color var(--duration-fast) var(--ease-out);
 }
+.riser-chart__column:last-of-type { --chart-column-width: 100%; min-width: var(--hairline); }
 
 /* The chosen column is marked by a band of ground behind it, not by a colour. */
-.riser-chart__column--active { background: var(--surface-hover); }
+.riser-chart__column::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 0;
+  width: var(--chart-column-width);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.riser-chart__column--active::before { background: var(--surface-hover); }
 
-.riser-chart__bar { flex: none; box-sizing: border-box; min-height: var(--rule-heavy); }
+.riser-chart__bar { flex: none; box-sizing: border-box; width: var(--chart-column-width); min-height: var(--rule-heavy); }
 
 .riser-chart__empty {
   position: absolute;
@@ -2151,8 +2167,7 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
   pointer-events: none;
 }
 
-.riser-chart__ticks { display: flex; gap: var(--rule-heavy); height: var(--space-3); }
-.riser-chart__tick { position: relative; flex: 1 1 0; min-width: 0; }
+.riser-chart__ticks { display: flex; height: var(--space-3); }
 .riser-chart__tick-label { position: absolute; top: 0; left: 0; white-space: nowrap; }
 
 .riser-chart__readout { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
@@ -2184,9 +2199,25 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 /* Under the baseline, in the gap above the axis labels. */
 .riser-chart__mark { top: 100%; width: var(--rule-heavy); height: var(--space-2); background: var(--text-primary); }
 
-/* No gaps: the ticks are places along a line, not columns, and the gaps between four
-   hundred of them are wider than a phone. A label sits under its point where there is
-   room, and starts at its tick, as a column's does, where there is not. */
-.riser-chart--line .riser-chart__ticks { gap: 0; }
+/* A label sits under its point where there is room, and starts at its tick, as a
+   column's does, where there is not. */
 .riser-chart--line .riser-chart__tick { display: flex; justify-content: safe center; }
 .riser-chart--line .riser-chart__tick-label { position: static; }
+
+/* ================================================== Chart stack
+   Charts of the same days, one above another. Each chart's axis is as wide as its own
+   labels, so on its own the plot under "100" starts further in than the plot under "4",
+   and a day's column sits under another day's point. In a stack every axis is as wide as
+   the widest. Without subgrid the charts are drawn as they are outside one. */
+
+.riser-chart-stack { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+
+@supports (grid-template-columns: subgrid) {
+  .riser-chart-stack { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5) var(--space-2); }
+  .riser-chart-stack > *,
+  .riser-chart-stack .riser-chart__frame,
+  .riser-chart-stack .riser-chart__readout { grid-column: 1 / -1; min-width: 0; }
+  .riser-chart-stack > .riser-chart,
+  .riser-chart-stack .riser-chart__frame { display: grid; grid-template-columns: subgrid; }
+  .riser-chart-stack > .riser-chart { gap: var(--space-4) var(--space-2); }
+}
