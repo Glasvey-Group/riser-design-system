@@ -1,8 +1,11 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Expander } from './Expander';
 import { Filter, FilterItem, ALL } from './Filter';
 import { SearchInput } from './Field';
+import { Icon } from './Icon';
 
 /**
  * DataGrid.
@@ -29,6 +32,11 @@ import { SearchInput } from './Field';
  *     the view's one orange thing when a grid row is selected.
  *   - Below 500px the grid becomes stacked records, each cell labelled by its
  *     column via `data-label`.
+ *
+ * Since v1.37.0 a list the server pages can be searched, filtered and sorted by the server
+ * too (`onQueryChange`), and a row can open in place under itself (`renderOpen`, rule 12).
+ * Both came from the organiser's Sales page, whose orders are too many to hold in a browser
+ * and too long to read in a row. A grid given neither is what it was.
  */
 
 export interface ResponsiveBreakpoint {
@@ -43,6 +51,10 @@ export interface ColumnConfig {
   key: string;
   render?: (value: any, row: any) => React.ReactNode;
   sortable?: boolean;
+  /** The direction the header's first press gives; the second gives the other, the third
+   *  none. Default 'asc'. 'desc' suits a figure or a date, where the biggest or the newest
+   *  is what the reader is after. */
+  sortFirst?: 'asc' | 'desc';
   /** Set in mono with tabular figures. For counts, money, dates, IDs. */
   data?: boolean;
   /**
@@ -55,6 +67,17 @@ export interface ColumnConfig {
 }
 
 export interface FilterOption extends FilterItem {}
+
+/** What the reader has asked the grid for. */
+export interface DataGridQuery {
+  /** Trimmed. Empty when nothing is searched for. */
+  search: string;
+  /** The chosen filter's id, or `ALL`. */
+  filterId: string;
+  /** Null, with the direction, when no column is sorted. */
+  sortKey: string | null;
+  sortDirection: 'asc' | 'desc' | null;
+}
 
 export interface DataGridProps {
   title: string;
@@ -111,6 +134,30 @@ export interface DataGridProps {
    * record is still a row between hairlines, not a box (rule 4).
    */
   renderRecord?: (row: any) => React.ReactNode;
+  /**
+   * The caller's server answers search, the filter and sorting: the grid draws `data` as it
+   * is given and only reports what was asked. A search is reported 300ms after the last
+   * key, a filter or a sort at once, and the same query never twice. Going back to page one
+   * is the caller's, since it holds the page. Use it with `showPagination`, not `paginate`.
+   */
+  onQueryChange?: (query: DataGridQuery) => void;
+  /** The sort in force before anyone presses a header. */
+  defaultSort?: { key: string; direction: 'asc' | 'desc' };
+  /** The caller's own controls, drawn before the filter and the search field. */
+  controls?: React.ReactNode;
+  /** A page is loading. The rows stay drawn. */
+  busy?: boolean;
+  /** The id of the row that is open. The caller holds it, so each row needs an `id`. */
+  openId?: string | null;
+  /** The row to open, or null when the open one is closed. */
+  onOpenChange?: (id: string | null) => void;
+  /**
+   * What a row opens to show, in place under itself (rule 12). Each row then ends in a
+   * button that opens it. Called only for the open row, and for one still closing.
+   */
+  renderOpen?: (row: any) => React.ReactNode;
+  /** The name of the row's button: "Order R-1042". Without it every one is "Details". */
+  openLabel?: (row: any) => string;
   className?: string;
 }
 
@@ -139,6 +186,57 @@ export const getColumnWidth = (column: ColumnConfig, currentWidth: number): numb
   return smallest.width === 0 ? null : smallest.width;
 };
 
+const SEARCH_DELAY = 300;
+
+const sameQuery = (a: DataGridQuery, b: DataGridQuery) =>
+  a.search === b.search && a.filterId === b.filterId
+  && a.sortKey === b.sortKey && a.sortDirection === b.sortDirection;
+
+interface OpenableRowProps extends React.HTMLAttributes<HTMLDivElement> {
+  open: boolean;
+  label: string;
+  onToggle: () => void;
+  renderPanel: () => React.ReactNode;
+}
+
+/** A row, the button at its end and the panel under it. */
+const OpenableRow: React.FC<OpenableRowProps> = ({ open, label, onToggle, renderPanel, children, ...row }) => {
+  const panelId = useId();
+  // A closed panel draws nothing, so a page of rows does not ask for every row's detail.
+  // What it held stays until it has finished closing.
+  const [drawn, setDrawn] = useState(open);
+  if (open && !drawn) setDrawn(true);
+
+  return (
+    <>
+      <div {...row}>
+        {children}
+        <div role="cell" className="riser-grid__toggle-cell">
+          <button
+            type="button"
+            className="riser-grid__toggle"
+            aria-label={label}
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={onToggle}
+          >
+            <Icon as={open ? ChevronUp : ChevronDown} size={16} />
+          </button>
+        </div>
+      </div>
+      {/* A row of its own, because a table holds only rows. Closed, it is not there to be
+          counted as one. */}
+      <div role="row" aria-hidden={!open || undefined}>
+        <div role="cell">
+          <Expander id={panelId} open={open} onClosed={() => setDrawn(false)}>
+            {drawn ? <div className="riser-grid__open">{renderPanel()}</div> : null}
+          </Expander>
+        </div>
+      </div>
+    </>
+  );
+};
+
 export const DataGrid: React.FC<DataGridProps> = ({
   title,
   columns,
@@ -161,19 +259,58 @@ export const DataGrid: React.FC<DataGridProps> = ({
   notice,
   stack = 'sm',
   renderRecord,
+  onQueryChange,
+  defaultSort,
+  controls,
+  busy,
+  openId,
+  onOpenChange,
+  renderOpen,
+  openLabel,
   className = '',
 }) => {
   const [query, setQuery] = useState('');
   const [ownPage, setOwnPage] = useState(1);
-  const [sortColumn, setSortColumn] = useState<string | null>(null);
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [sortColumn, setSortColumn] = useState<string | null>(defaultSort?.key ?? null);
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>(defaultSort?.direction ?? 'asc');
   const [selectedFilterId, setSelectedFilterId] = useState<string>(ALL);
   const windowWidth = useWindowWidth();
 
   const hasFilter = filterOptions.length > 0;
+  const serverAnswers = Boolean(onQueryChange);
+
+  const asked: DataGridQuery = {
+    search: query.trim(),
+    filterId: selectedFilterId,
+    sortKey: sortColumn,
+    sortDirection: sortColumn ? sortDirection : null,
+  };
+  const reported = useRef(asked);
+  const pendingReport = useRef<number | undefined>(undefined);
+  // The latest handler, so a report made after a wait does not call one from an old render.
+  const onQueryChangeRef = useRef(onQueryChange);
+  useEffect(() => {
+    onQueryChangeRef.current = onQueryChange;
+  });
+  useEffect(() => () => window.clearTimeout(pendingReport.current), []);
+
+  /* A filter or a sort takes a search still waiting along with it. */
+  const report = (change: Partial<DataGridQuery>, delay = 0) => {
+    if (!serverAnswers) return;
+    window.clearTimeout(pendingReport.current);
+    const next = { ...asked, ...change };
+    const send = () => {
+      if (sameQuery(next, reported.current)) return;
+      reported.current = next;
+      onQueryChangeRef.current?.(next);
+    };
+    if (delay > 0) pendingReport.current = window.setTimeout(send, delay);
+    else send();
+  };
+
   /* A grid inside a form section is titled by the section: with no title, search or
      filter of its own it draws no header, rather than an empty heading and 16px under it. */
-  const hasHeader = Boolean(title) || searchable || hasFilter;
+  const hasHeader = Boolean(title) || searchable || hasFilter || Boolean(controls);
 
   const visibleColumns = useMemo(() => {
     if (windowWidth === 0) return columns;
@@ -184,6 +321,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
   }, [columns, windowWidth]);
 
   const filtered = useMemo(() => {
+    if (serverAnswers) return data;
     let result = data;
 
     if (hasFilter && selectedFilterId !== ALL) {
@@ -208,10 +346,10 @@ export const DataGrid: React.FC<DataGridProps> = ({
     }
 
     return result;
-  }, [data, query, visibleColumns, hasFilter, selectedFilterId, filterKey]);
+  }, [data, query, visibleColumns, hasFilter, selectedFilterId, filterKey, serverAnswers]);
 
   const sorted = useMemo(() => {
-    if (!sortColumn) return filtered;
+    if (serverAnswers || !sortColumn) return filtered;
     if (!visibleColumns.some((column) => column.key === sortColumn)) return filtered;
 
     return [...filtered].sort((a, b) => {
@@ -226,7 +364,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
       const comparison = l < r ? -1 : l > r ? 1 : 0;
       return sortDirection === 'asc' ? comparison : -comparison;
     });
-  }, [filtered, sortColumn, sortDirection, visibleColumns]);
+  }, [filtered, sortColumn, sortDirection, visibleColumns, serverAnswers]);
 
   const paged = paginate || showPagination;
   // Paging its own rows, the grid counts what matched; paged by the server, what it is told.
@@ -237,6 +375,9 @@ export const DataGrid: React.FC<DataGridProps> = ({
   const currentPage = paginate ? Math.min(ownPage, Math.max(totalPages, 1)) : showPagination ? activePageNumber : 1;
   const rows = paginate ? sorted.slice((currentPage - 1) * pageSize, currentPage * pageSize) : sorted;
   const noResults = query.trim().length > 0 && sorted.length === 0;
+  // Of its own rows, none at all is an empty list whatever is typed. Of a server's, none may
+  // be the search's doing.
+  const isEmpty = data.length === 0 && !(serverAnswers && noResults);
 
   // A new search, filter or order starts from its first page.
   useEffect(() => {
@@ -249,18 +390,18 @@ export const DataGrid: React.FC<DataGridProps> = ({
     return { width: `${width}%` };
   };
 
-  // One press per step: ascending, then descending, then unsorted.
-  const cycleSort = (key: string) => {
-    if (sortColumn !== key) {
-      setSortColumn(key);
-      setSortDirection('asc');
-      return;
-    }
-    if (sortDirection === 'asc') {
-      setSortDirection('desc');
-      return;
-    }
-    setSortColumn(null);
+  const sortBy = (key: string | null, direction: 'asc' | 'desc') => {
+    setSortColumn(key);
+    setSortDirection(direction);
+    report({ sortKey: key, sortDirection: key ? direction : null });
+  };
+
+  // One press per step: the column's first direction (ascending unless it says otherwise),
+  // then the other, then unsorted.
+  const cycleSort = ({ key, sortFirst = 'asc' }: ColumnConfig) => {
+    if (sortColumn !== key) sortBy(key, sortFirst);
+    else if (sortDirection === sortFirst) sortBy(key, sortFirst === 'asc' ? 'desc' : 'asc');
+    else sortBy(null, sortDirection);
   };
 
   const handleRowClick = (row: any, event: React.MouseEvent) => {
@@ -300,7 +441,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
 
   return (
     <div
-      className={['riser-grid', stack === 'md' && 'riser-grid--stack-md', renderRecord && 'riser-grid--records', className]
+      className={['riser-grid', stack === 'md' && 'riser-grid--stack-md', renderRecord && 'riser-grid--records', renderOpen && 'riser-grid--openable', className]
         .filter(Boolean).join(' ')}
     >
       {hasHeader ? (
@@ -313,11 +454,12 @@ export const DataGrid: React.FC<DataGridProps> = ({
         </div>
 
         <div className="riser-grid__controls">
+          {controls}
           {hasFilter ? (
             <Filter
               items={filterOptions}
               selectedId={selectedFilterId}
-              onChange={setSelectedFilterId}
+              onChange={(id) => { setSelectedFilterId(id); report({ filterId: id }); }}
               label={filterLabel}
             />
           ) : null}
@@ -325,7 +467,10 @@ export const DataGrid: React.FC<DataGridProps> = ({
             <SearchInput
               value={query}
               placeholder={searchPlaceholder}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                report({ search: event.target.value.trim() }, SEARCH_DELAY);
+              }}
               aria-label={`Search ${title}`}
             />
           ) : null}
@@ -335,7 +480,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
 
       {notice}
 
-      {data.length === 0 ? (
+      {isEmpty ? (
         <div className="riser-grid__empty">
           <p className="riser-label">{emptyMessage}</p>
         </div>
@@ -369,7 +514,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
                     <button
                       type="button"
                       className="riser-grid__sort-btn"
-                      onClick={() => cycleSort(column.key)}
+                      onClick={() => cycleSort(column)}
                     >
                       <span>{column.label}</span>
                       <span className="riser-grid__sort" aria-hidden>
@@ -388,23 +533,26 @@ export const DataGrid: React.FC<DataGridProps> = ({
                   )}
                 </div>
               ))}
+              {renderOpen ? <div role="columnheader" aria-label="Details" className="riser-grid__toggle-cell" /> : null}
             </div>
 
-            <div className="riser-grid__body">
+            <div className="riser-grid__body" aria-busy={busy || undefined}>
               {rows.map((row, rowIndex) => {
                 const isActive = Boolean(activeId) && row.id === activeId;
                 const clickable = Boolean(onRowClick || row.baseUrl);
-                return (
-                  <div
-                    key={row.id ?? rowIndex}
-                    role="row"
-                    className={[
-                      'riser-grid__row',
-                      clickable && 'riser-grid__row--clickable',
-                      isActive && 'riser-grid__row--active',
-                    ].filter(Boolean).join(' ')}
-                    onClick={(event) => handleRowClick(row, event)}
-                  >
+                const isOpen = Boolean(renderOpen) && openId != null && String(row.id) === openId;
+                const rowProps = {
+                  role: 'row',
+                  className: [
+                    'riser-grid__row',
+                    clickable && 'riser-grid__row--clickable',
+                    isActive && 'riser-grid__row--active',
+                    isOpen && 'riser-grid__row--open',
+                  ].filter(Boolean).join(' '),
+                  onClick: (event: React.MouseEvent) => handleRowClick(row, event),
+                };
+                const cells = (
+                  <>
                     {visibleColumns.map((column) => (
                       <div
                         key={column.key}
@@ -418,7 +566,21 @@ export const DataGrid: React.FC<DataGridProps> = ({
                       </div>
                     ))}
                     {renderRecord ? <div role="cell" className="riser-grid__record">{renderRecord(row)}</div> : null}
-                  </div>
+                  </>
+                );
+                return renderOpen ? (
+                  <OpenableRow
+                    key={row.id ?? rowIndex}
+                    {...rowProps}
+                    open={isOpen}
+                    label={openLabel?.(row) ?? 'Details'}
+                    onToggle={() => onOpenChange?.(isOpen ? null : String(row.id))}
+                    renderPanel={() => renderOpen(row)}
+                  >
+                    {cells}
+                  </OpenableRow>
+                ) : (
+                  <div key={row.id ?? rowIndex} {...rowProps}>{cells}</div>
                 );
               })}
             </div>

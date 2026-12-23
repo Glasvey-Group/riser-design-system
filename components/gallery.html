@@ -637,7 +637,7 @@
 
   <!-- FILTER ITEMS, DATAGRID RECORD -->
   <section class="spec-section">
-    <div class="riser-section-label riser-section-label--ruled"><span class="riser-section-label__index">12 —</span><span>Filter items &amp; DataGrid records</span></div>
+    <div class="riser-section-label riser-section-label--ruled"><span class="riser-section-label__index">12 —</span><span>Filter items, DataGrid records &amp; an open row</span></div>
     <p class="spec-lede">From Promo's list screens. A channel that is coming is listed so the reader knows it exists, and says so in the label style; it is not a button, so it takes no focus and no hover. A grid given <span class="riser-data">renderRecord</span> draws each row on a phone as a record, its name first and its actions last, instead of a column of labelled cells that reads as a form.</p>
     <div class="riser-grid-2" style="align-items:start">
       <div>
@@ -694,6 +694,47 @@
         </div>
         <span class="spec-caption">The phone rendering, in a 360px column: below 500px <span class="riser-data">renderRecord</span> replaces the labelled cells, and a record is still a row between hairlines, not a box. The stacked row is restated inline because its media query does not apply at this width; above 500px the same grid is the table in section 06.</span>
       </div>
+    </div>
+
+    <div class="riser-card" style="margin-top:var(--space-5)">
+      <div class="riser-grid riser-grid--openable">
+        <div class="riser-grid__header">
+          <div class="riser-grid__heading"><h2 class="riser-grid__title">Orders</h2><span class="riser-grid__count">128 orders</span></div>
+          <div class="riser-grid__controls">
+            <button type="button" class="riser-button riser-button--secondary riser-button--lg">Export</button>
+            <div class="riser-search"><input type="search" class="riser-input" placeholder="Name or email" aria-label="Search Orders"></div>
+          </div>
+        </div>
+        <div class="riser-grid__table" role="table">
+          <div class="riser-grid__head-row" role="row">
+            <div class="riser-grid__head-cell" role="columnheader" style="width:40%">Buyer</div>
+            <div class="riser-grid__head-cell riser-grid__head-cell--sortable" role="columnheader" style="width:25%"><button type="button" class="riser-grid__sort-btn"><span>Paid</span><span class="riser-grid__sort" aria-hidden="true"><svg width="9" height="5" viewBox="0 0 9 5"><path d="M0 5 4.5 0 9 5Z" fill="currentColor"/></svg><svg width="9" height="5" viewBox="0 0 9 5"><path d="M0 0 4.5 5 9 0Z" fill="currentColor"/></svg></span></button></div>
+            <div class="riser-grid__head-cell riser-grid__head-cell--sortable" role="columnheader" aria-sort="descending" style="width:35%"><button type="button" class="riser-grid__sort-btn"><span>Ordered</span><span class="riser-grid__sort" aria-hidden="true"><svg width="9" height="5" viewBox="0 0 9 5"><path d="M0 5 4.5 0 9 5Z" fill="currentColor"/></svg><svg class="riser-grid__sort-arrow--active" width="9" height="5" viewBox="0 0 9 5"><path d="M0 0 4.5 5 9 0Z" fill="currentColor"/></svg></span></button></div>
+            <div class="riser-grid__toggle-cell" role="columnheader" aria-label="Details"></div>
+          </div>
+          <div class="riser-grid__body">
+            <div class="riser-grid__row riser-grid__row--open" role="row">
+              <div class="riser-grid__cell" role="cell" style="width:40%" data-label="Buyer">Aye Chan</div>
+              <div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:25%" data-label="Paid">£40.00</div>
+              <div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:35%" data-label="Ordered">12 Dec 18:04</div>
+              <div class="riser-grid__toggle-cell" role="cell"><button type="button" class="riser-grid__toggle" aria-label="Order R-1042" aria-expanded="true" aria-controls="gallery-r-1042"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button></div>
+            </div>
+            <div role="row"><div role="cell">
+              <div class="riser-expander riser-expander--open riser-expander--settled" id="gallery-r-1042"><div class="riser-expander__panel"><div class="riser-expander__content"><div class="riser-grid__open">
+                <span class="riser-label">Attendees</span>
+                <p class="riser-small" style="margin:var(--space-1) 0 0">Aye Chan, Moe Thant</p>
+              </div></div></div></div>
+            </div></div>
+            <div class="riser-grid__row" role="row">
+              <div class="riser-grid__cell" role="cell" style="width:40%" data-label="Buyer">Zaw Min</div>
+              <div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:25%" data-label="Paid">£20.00</div>
+              <div class="riser-grid__cell riser-grid__cell--data" role="cell" style="width:35%" data-label="Ordered">12 Dec 16:31</div>
+              <div class="riser-grid__toggle-cell" role="cell"><button type="button" class="riser-grid__toggle" aria-label="Order R-1041" aria-expanded="false"><svg class="riser-icon riser-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="spec-caption">A row that opens in place (<span class="riser-data">renderOpen</span>), the first one open. The button at its end is 28px here and 44px once the rows have stacked. The list is the server's: it answers the search and the sort through <span class="riser-data">onQueryChange</span>, and Export is the screen's own, passed as <span class="riser-data">controls</span>.</span>
     </div>
   </section>
 

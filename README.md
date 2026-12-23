@@ -266,13 +266,13 @@ is not. The previous violet R monogram is retired, along with its indigo `#554CF
 
 ## Components
 
-33 primitives. Full prop contracts are in `docs/COMPONENTS.md`, and every one carries a
+34 primitives. Full prop contracts are in `docs/COMPONENTS.md`, and every one carries a
 header comment saying which file it came from and what changed.
 
 Layout and identity — `Logo` · `PageHeader` · `SectionLabel` · `Card` · `Expander` · `Segmented` · `Navbar` · `Drawer`
 Action and status — `Button` · `StatusBadge` · `Notice` · `NotificationStack`
-Data — `DataGrid` · `Pagination` · `Filter` · `StatCard` · `Meter` · `BarChart` · `Legend` ·
-`DetailView` · `DetailForm`
+Data — `DataGrid` · `Pagination` · `Filter` · `StatCard` · `Meter` · `BarChart` ·
+`LineChart` · `Legend` · `DetailView` · `DetailForm`
 Input — `Field` · `Input` · `Select` · `Textarea` · `SearchInput` · `Checkbox` · `Dropzone`
 State — `Modal` · `ConfirmModal` · `LoadingModal` · `Loader` · `LoadingScreen` ·
 `Skeleton` · `EmptyState`

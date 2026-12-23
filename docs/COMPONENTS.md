@@ -161,7 +161,7 @@ Bare on the page ground, on the measure: `className="riser-measure riser-page"` 
 is the first block. Not a Card. Below 500px the actions take the page's width under the
 title and share it.
 
-## Meter / BarChart / Legend — P dashboard (v1.32.0)
+## Meter / BarChart / LineChart / Legend — P dashboard (v1.32.0), E organiser's Sales page (v1.37.0)
 
 ```ts
 type ChartTone = 'solid' | 'soft' | 'hollow' | 'open'
@@ -180,7 +180,17 @@ title: string                 // the accessible name; draw the visible heading y
 series: {key, label, tone?}[]
 data: {label, values: Record<key, number>}[]
 periodLabel?: string          // the readout's heading until a column is chosen
-tickEvery?: number            // defaults to five axis labels at most
+tickEvery?: number            // label every nth column; defaults to five labels at most
+formatValue?: (n) => string
+emptyMessage?: string
+
+// LineChart (v1.37.0)
+title: string                 // the accessible name; draw the visible heading yourself
+series: {key, label, tone?: 'solid' | 'soft', dashed?}[]     // dashed: a projection
+data: {label, values: Record<key, number | null>}[]          // zero or more; null breaks the line
+marks?: {index, label}[]      // what happened on a day: "Shared on Instagram"
+periodLabel?: string          // the readout's heading until a point is chosen; default 'Latest'
+tickEvery?: number            // as BarChart's
 formatValue?: (n) => string
 emptyMessage?: string
 
@@ -206,6 +216,50 @@ the arrow keys. A column is far narrower than a 44px control, so the plot is the
 target and the nearest column answers. The figures are also a table for assistive
 technology. Its columns are flex items, not SVG, so thirty of them stay crisp on a 375px
 phone at about 8px each.
+
+A `LineChart` (v1.37.0) is a running figure over time: tickets sold so far, day by day. It
+is `BarChart`'s frame with a line in it, so it is read and chosen the same way, but its
+readout opens on each series' last value, under "Latest", because a running figure does not
+add up. A null breaks the line; it reads "–" on screen and "No value" to a screen reader. A
+`dashed` series takes the `open` swatch. A mark is a small tick under its point, and its name
+is read when that point is chosen.
+
+**One axis a chart.** Two measures, such as tickets and money, are two charts, never two
+axes on one: where the lines cross would be the scales' doing and mean nothing.
+
+**Charts of the same days stack** (v1.37.0). Wrap them in `riser-chart-stack` and their
+plots share both edges, so a day's point is over that day's column:
+
+```tsx
+<div className="riser-chart-stack">
+  <LineChart title="Tickets sold" … />
+  <BarChart title="Tickets a day" … />
+</div>
+```
+
+Each chart is a direct child, with the same number of points and the same `tickEvery`. One
+wrapped in a `div` keeps its own axis, so put a heading in the stack beside the charts, not
+around one; any other child takes the full width. Add no margin between them. A browser
+without subgrid gives each chart its own axis. Up to 200 days a point is within 1.5px of the
+middle of its column; at 400 it can be about 3px off at the far end, because browsers round
+each column's width.
+
+**The labels under a plot** follow one rule in both charts (v1.37.0): every nth place is
+labelled, the first always, and a label with less than a full interval after it is left out.
+BarChart leaves out a last label that has less than a full interval after it. A label must
+fit inside its interval: with a small `tickEvery` one that does not runs into the next, and
+from thirty places the last is cut at the row's end. Keep labels short, like "27 Nov": at
+320px five have about 53px each. A LineChart's label is centred under its point where there
+is room, and in a stack so is a BarChart's; outside one, a BarChart's starts at its column.
+
+**Many columns** (v1.37.0). A chart never outgrows its box: the gap between columns closes
+first. At 320px it starts to close past about 90 columns and is gone by about 265, where the
+columns read as one shape. A column is at least 1px wide. Up to 400 is tested. The box needs
+padding of its own, as `Card` gives: in a scrolling box with none, a `BarChart` of 200 columns
+or more can add 2 to 3px of scroll, and one of 66 or more can add 1px at some widths.
+
+A chart's readout is announced whole when the chosen place changes (v1.37.0), so a figure
+that repeats from one day to the next is still read with its day.
 
 A `Meter` segment with a value is never thinner than 2px, so one failure in ten thousand
 is still drawn. `placeholder` is not a zero: a zero is a solid track with no fill.
@@ -275,6 +329,15 @@ onRowClick?: (row: any) => void      // falls back to row.baseUrl
 notice?: ReactNode                   // ← the Promo difference
 stack?: 'sm' | 'md'                  // stacked records below 500px (default) or 768px (rows of controls)
 renderRecord?: (row) => ReactNode    // how a row is drawn once stacked (v1.32.0)
+// v1.37.0
+onQueryChange?: (query: DataGridQuery) => void   // the caller's server answers search, filter and sort
+defaultSort?: { key: string; direction: 'asc' | 'desc' }   // in force before a header is pressed
+controls?: ReactNode                 // the caller's own, before the filter and the search field
+busy?: boolean                       // aria-busy on the rows while a page loads; they stay drawn
+openId?: string | null               // the open row's id; the caller holds it
+onOpenChange?: (id: string | null) => void
+renderOpen?: (row) => ReactNode      // what a row opens to show, under itself
+openLabel?: (row) => string          // its button's name: "Order R-1042"; default "Details"
 ```
 
 ```ts
@@ -283,8 +346,16 @@ interface ColumnConfig {
   key: string
   render?: (value: any, row: any) => ReactNode
   sortable?: boolean                   // the header is one button: ascending, descending, off
+  sortFirst?: 'asc' | 'desc'           // what a first press gives; default 'asc' (v1.37.0)
   data?: boolean                       // mono, tabular figures
   responsive?: { breakpoint: number; width: number }[]
+}
+
+interface DataGridQuery {
+  search: string                       // trimmed; '' when nothing is searched for
+  filterId: string                     // the chosen filter's id, or ALL
+  sortKey: string | null
+  sortDirection: 'asc' | 'desc' | null // null with sortKey
 }
 ```
 
@@ -311,12 +382,47 @@ filter and sorting act on all of them, then the grid shows one page and counts w
 matched. `showPagination` is for a list the server pages, where the grid only ever holds
 one page, so its search and sort can only reach that page. Promo's campaigns grid did
 exactly that: five rows held, the whole list counted, and a search that looked through the
-five. A sortable column on a server-paged grid has the same fault; leave it unsortable.
+five. A sortable column on a server-paged grid has the same fault: leave it unsortable, or
+give the grid `onQueryChange`.
 Two numbers now sort as numbers.
 
 With `showPagination` the count sits on its own line under the title as a label with its
 noun, "24 CAMPAIGNS", never a bare number beside the title (v1.29.10). Pass `countNoun`;
 a grid without one counts results.
+
+`onQueryChange` (v1.37.0) hands search, the filter and sorting to the caller's server. The
+grid then draws `data` as given and reports what was asked: a search 300ms after the last
+key, a filter or a sort at once, taking a search still waiting with it. It does not report on
+mount, nor the same query twice. Use it with `showPagination`, not `paginate`. Going back to
+page one on a new query is the caller's, because the caller holds the page: the grid does not
+call `onPageChange` for it. With `data` empty the grid says `No results for "…"` while
+something is typed, and `emptyMessage` otherwise.
+
+`defaultSort` only says which order is in force; with `onQueryChange` the first page must
+already come in it. A third press on a header sorts by nothing (`sortKey: null`), and the
+server chooses that order. Give the default's column a `sortFirst` of the same direction, or
+its first press goes straight to unsorted. A stacked grid has no headers, so a phone sorts
+only if `controls` offers it.
+
+`renderOpen` (v1.37.0) opens a row in place under itself (rule 12). Each row ends in a button
+named by `openLabel`: 28px in a table row, 44px at the record's top right once the rows have
+stacked. The caller holds which row is open, so one is open at a time and every row needs an
+`id`. `renderOpen` is called for the open row, and for one still closing, never for the rest,
+so a detail can be fetched when its panel mounts. `onRowClick` still answers a press on the
+rest of the row, never one on the button or in the panel.
+
+```tsx
+<DataGrid
+  title="Orders" columns={columns} data={page.items}
+  showPagination pageSize={25} totalCount={page.total}
+  activePageNumber={pageNumber} onPageChange={setPageNumber}
+  onQueryChange={(next) => { setQuery(next); setPageNumber(1); }}
+  defaultSort={{ key: 'ordered', direction: 'desc' }} busy={loading}
+  openId={openId} onOpenChange={setOpenId}
+  renderOpen={(order) => <OrderDetail id={order.id} />}
+  openLabel={(order) => `Order ${order.reference}`}
+/>
+```
 
 ## Pagination — E `components/ui/Pagination.tsx`
 
@@ -803,7 +909,7 @@ A labelled icon is the glyph and its name as hidden text, side by side, with no 
 its own. `BrandMark` is the same. Hidden text is laid out against the nearest positioned
 box above it, so inside a box you write that scrolls or clips (`overflow`) and is not
 positioned, the names are laid out against the page and can widen it. Give that box
-`position: relative`. `Fact`, `Field`, `BarChart` and a closed `Expander` hold their own
+`position: relative`. `Fact`, `Field`, the charts and a closed `Expander` hold their own
 hidden text (v1.34.0); an icon cannot, having no box to do it with.
 
 ## Fact
@@ -837,7 +943,7 @@ is positioned, so the name is laid out inside it. It used to be laid out against
 page. A row of event cards that scrolled sideways clipped the cards and not their facts'
 names, which widened the page instead: 896px of page on a 360px phone in riser.events'
 dashboard, until the row was given `position: relative` by hand. A `Field`'s
-"(required)" and `BarChart`'s table of figures are held the same way.
+"(required)" and a chart's table of figures are held the same way.
 
 A fact whose meaning is not one of the three keeps `Icon`: a stage time inside a schedule
 is `Clock`, not a `when`. See `docs/ICONS.md`.

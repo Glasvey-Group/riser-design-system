@@ -730,6 +730,64 @@
   .riser-grid--records.riser-grid--stack-md .riser-grid__record { display: block; }
 }
 
+/* A row that opens (`renderOpen`). Its button sits in a strip kept clear at the row's end,
+   outside the width the columns are a percentage of, so the header still lines up with the
+   cells. In a table row it is a grid row's control, 28px; once the rows have stacked it is
+   44px (rule 8), at the top right of its record. */
+.riser-grid--openable { --grid-toggle: var(--control-height-sm); }
+
+.riser-grid--openable .riser-grid__head-row,
+.riser-grid--openable .riser-grid__row {
+  position: relative;
+  padding-right: calc(var(--grid-toggle) + var(--space-2));
+}
+
+.riser-grid__toggle-cell {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+
+.riser-grid__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--grid-toggle);
+  height: var(--grid-toggle);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.riser-grid__toggle:hover { color: var(--text-primary); }
+
+/* An open row and its panel are one record, so the hairline goes under the panel. */
+.riser-grid--openable .riser-grid__row--open { border-bottom-color: transparent; }
+
+/* An email address is one long word, and it wraps rather than widening a phone's page. */
+.riser-grid__open {
+  padding: var(--space-2) var(--space-3) var(--space-5);
+  border-bottom: var(--hairline) solid var(--border-hairline);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+  .riser-grid--openable { --grid-toggle: var(--control-height-lg); }
+  .riser-grid--openable .riser-grid__row { min-height: var(--grid-toggle); }
+  .riser-grid__toggle-cell { inset-block: 0 auto; }
+  .riser-grid__open { padding-right: 0; }
+}
+
+@media (max-width: 768px) {
+  .riser-grid--openable.riser-grid--stack-md { --grid-toggle: var(--control-height-lg); }
+  .riser-grid--openable.riser-grid--stack-md .riser-grid__row { min-height: var(--grid-toggle); }
+  .riser-grid--stack-md .riser-grid__toggle-cell { inset-block: 0 auto; }
+  .riser-grid--stack-md .riser-grid__open { padding-right: 0; }
+}
+
 /* ================================================== Pagination */
 
 .riser-pagination {
@@ -2143,9 +2201,11 @@ a.riser-fact:hover .riser-fact__text { text-decoration: underline; }
 .riser-chart__column:last-of-type { --chart-column-width: 100%; min-width: var(--hairline); }
 
 /* Browsers round every tick to a 64th of a pixel, and over a few hundred that adds up to
-   pixels past the plot. They are clipped from thirty, where the last tick no longer holds
-   a label. The plot is not: the clip would take the latest days, and making room for them
-   would move every column from under its point in a stack. */
+   pixels past the plot. They are clipped from thirty ticks, where at the default spacing
+   the last ones hold no label. With a small `tickEvery` they can, and a label wider than
+   its interval is cut at the row's end. The plot is not clipped: the clip would take the
+   latest days, and making room for them would move every column from under its point in a
+   stack. */
 .riser-chart__ticks:has(> .riser-chart__tick:nth-child(30)) { overflow-x: clip; }
 
 /* The chosen column is marked by a band of ground behind it, not by a colour. */

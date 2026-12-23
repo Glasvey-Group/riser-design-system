@@ -184,7 +184,7 @@ Never: slate as body text (3.9:1) · white on orange (2.6:1) · orange as text o
 ```tsx
 import {
   Button, Card, CardHeader, CardFooter, PageHeader, SectionLabel, StatCard, StatusBadge,
-  Meter, BarChart, Legend,
+  Meter, BarChart, LineChart, Legend,
   Field, Input, Textarea, Select, SearchInput, Checkbox, Dropzone,
   DataGrid, Pagination, Filter, DetailView, DetailForm, Expander, Segmented,
   Modal, ConfirmModal, LoadingModal, Loader, LoadingScreen, Skeleton,
@@ -229,10 +229,16 @@ A chart is ink and slate. A series is told apart by how it is drawn, never by a 
 `solid` is the figure that counts, `soft` the lesser or unconfirmed part, `hollow` what
 did not happen, `open` (dashed) what has not been measured yet. No orange, no error red,
 no gradient, no curve, no animation. `Meter` is one bar, for progress or the parts of a
-whole; `BarChart` is columns over time. Figures are read from the `Legend` under the
-chart, which a `BarChart` updates as a column is pointed at, touched or reached with the
-arrow keys. There is no tooltip: nothing opens over the page (rule 12). Do not add a
-chart library; it brings a palette, a radius and a tooltip the system does not have.
+whole; `BarChart` is columns over time, a count a day; `LineChart` is a running figure over
+time, straight from point to point, `solid` or `soft`, and dashed for a projection. Figures
+are read from the `Legend` under the chart, which a `BarChart` or a `LineChart` updates as a
+column or a point is pointed at, touched or reached with the arrow keys. There is no
+tooltip: nothing opens over the page (rule 12). Do not add a chart library; it brings a
+palette, a radius and a tooltip the system does not have.
+
+Two measures are two charts, never two axes on one. Charts of the same days go in a
+`riser-chart-stack`, each its direct child, so a day's point is over that day's column. Keep
+axis labels short, like "27 Nov": one with less than a full interval after it is left out.
 
 ## Icons
 
@@ -286,6 +292,8 @@ were audited and every one fails the rules above.
 - An ink `Card` with headings or buttons and no `riser-surface-ink`. `tone` paints the
   ground; the class tells what is on it which ground that is. A default `Card` inside
   takes paper back by itself.
+- A `DataGrid` over a server's list with sortable columns and no `onQueryChange`: it sorts
+  and searches the one page it holds.
 - Page CSS that reaches into `EventCard` to change its image. A flyer is `media="flyer"`,
   on the card and on its skeleton.
 - A box that scrolls or clips and is not positioned, holding labelled icons. Their hidden

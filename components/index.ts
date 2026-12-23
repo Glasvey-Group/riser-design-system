@@ -66,7 +66,7 @@ export { Filter, ALL } from './Filter';
 export type { FilterProps, FilterItem } from './Filter';
 
 export { DataGrid, getColumnWidth } from './DataGrid';
-export type { DataGridProps, ColumnConfig, ResponsiveBreakpoint, FilterOption } from './DataGrid';
+export type { DataGridProps, DataGridQuery, ColumnConfig, ResponsiveBreakpoint, FilterOption } from './DataGrid';
 
 export { Pagination } from './Pagination';
 export type { PaginationProps } from './Pagination';
